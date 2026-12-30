@@ -1,7 +1,1 @@
-{
- "origins": [
-  "Milano",
-  "Roma"
- ],
- "keep": 30
-}
+{"origins": ["Bologna"], "keep": 30}

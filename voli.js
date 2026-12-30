@@ -3,8 +3,9 @@ export const wait = ms => new Promise(r => setTimeout(r, ms));
 export const it = s => s.split('-').reverse().join('/');
 export const plus = (s, k) => new Date(Date.parse(s + 'T00:00Z') + k * 864e5).toISOString().slice(0, 10);
 export const adesso = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome', dateStyle: 'short', timeStyle: 'short' }).format(new Date()).replace(' ', 'T');
-const CITTA = { MXP: 'Milano', LIN: 'Milano', BGY: 'Milano', MIL: 'Milano', FCO: 'Roma', CIA: 'Roma', ROM: 'Roma' }, CERCA = { Milano: 'Milan', Roma: 'Rome' };
-export const origini = t => [...new Set((t || '').toUpperCase().split(/[^A-Z]+/).filter(a => /^[A-Z]{3}$/.test(a)).map(a => CITTA[a] || a))];
+const CITTA = { MXP: 'Milano', LIN: 'Milano', BGY: 'Milano', MIL: 'Milano', FCO: 'Roma', CIA: 'Roma', ROM: 'Roma', BLQ: 'Bologna' }, CERCA = { Milano: 'Milan', Roma: 'Rome' };
+export const PARTENZA = 'BLQ';
+export const origini = t => [...new Set((t || PARTENZA).toUpperCase().split(/[^A-Z]+/).filter(a => /^[A-Z]{3}$/.test(a)).map(a => CITTA[a] || a))];
 
 // Su GitHub il programma si presenta con un nome proprio: Kiwi.com rifiuta spesso le ricerche anonime.
 const CHI = typeof window === 'undefined' ? { 'user-agent': 'trip-price-check/1.0' } : {};

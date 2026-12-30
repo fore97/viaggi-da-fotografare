@@ -2,15 +2,15 @@
 import { cerca, plus, wait, it, origini, adesso } from './voli.js';
 const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const CONT = { EU: ['Europa', 'Europe', 50, 15], AF: ['Africa', 'Africa', 4, 20], AS: ['Asia', 'Asia', 38, 88], NA: ['Nord America', 'North America', 42, -100], SA: ['Sud America', 'South America', -14, -58], OC: ['Oceania', 'Oceania', -25, 136] };
-const DA = { Milano: 'Milan', Roma: 'Rome', Bari: 'Bari', Bologna: 'Bologna', Cagliari: 'Cagliari', Catania: 'Catania', Firenze: 'Florence', Genova: 'Genoa', Napoli: 'Naples', Palermo: 'Palermo', Pisa: 'Pisa', Torino: 'Turin', Venezia: 'Venice', Verona: 'Verona' };
+const DA = { Bologna: 'Bologna', Milano: 'Milan', Roma: 'Rome', Bari: 'Bari', Cagliari: 'Cagliari', Catania: 'Catania', Firenze: 'Florence', Genova: 'Genoa', Napoli: 'Naples', Palermo: 'Palermo', Pisa: 'Pisa', Torino: 'Turin', Venezia: 'Venice', Verona: 'Verona' };
 const nomeIt = new Intl.DisplayNames(['it'], { type: 'region' }), nomeEn = new Intl.DisplayNames(['en'], { type: 'region' });
 const PAESE = { GE: 'Tbilisi', CD: 'Kinshasa', CG: 'Brazzaville', HK: 'Hong Kong', MO: 'Macau', MM: 'Myanmar', TR: 'Turkey', CI: 'Ivory Coast' };
 const NOTTE = 864e5, GIORNI = 330, MAXB = 2000;
-let api, map, L, geo, APT, giro = 0, da, going, back, attivo = 'a', budget = 0, citta = new Map(), fatti = new Set(), coda = [], attive = 0, errori = 0, segni = [], hotel = [], hotelDi = null, hTimer, tDate, scelto = null;
+let api, map, L, geo, APT, giro = 0, da, going, back, attivo = 'a', budget = 0, citta = new Map(), fatti = new Set(), visti = new Set(), coda = [], attive = 0, errori = 0, segni = [], hotel = [], hotelDi = null, hTimer, tDate, scelto = null;
 const data = (s, o) => new Date(s + 'T12:00').toLocaleDateString('it-IT', o), notti = () => Math.round((Date.parse(back) - Date.parse(going)) / NOTTE);
 const oggi = () => adesso().slice(0, 10), eur = v => Math.round(v).toLocaleString('it-IT', { useGrouping: true }) + ' €';
 const livello = () => { const z = map.getZoom(); return z < 2.3 ? 0 : z < 4.4 ? 1 : z < 9.5 ? 2 : 3; };
-const NOMI = ['Prezzo più basso per continente', 'Prezzo più basso per paese', 'Prezzo più basso per città', 'Hotel nella zona'];
+const NOMI = ['Prezzo più basso per continente', 'Capitale, e sotto la città più economica', 'Capitali e altre città', 'Hotel nella zona'];
 const quanti = () => api.ppl(), dentro = p => !budget || p <= budget;
 
 const col = { spazio: '#0a2630', mare: '#1c6271', terra: '#f0dfbe', bordo: '#a8674f', testo: '#143b45' };
@@ -37,7 +37,7 @@ const stile = () => ({
 // ---- voli
 function accoda(jobs, davanti) {
   const g = giro; jobs = jobs.filter(j => !fatti.has(j.k) && !coda.some(c => c.k === j.k));
-  coda = davanti ? [...jobs, ...coda] : [...coda, ...jobs]; while (attive < 2 && coda.length) lavora(g);
+  coda = davanti ? [...jobs, ...coda] : [...coda, ...jobs]; while (attive < 3 && coda.length) lavora(g);
   stato();
 }
 async function lavora(g) {
@@ -52,6 +52,7 @@ async function lavora(g) {
         const k = a.cc + '|' + (s?.toCity || a.i), old = citta.get(k);
         if (!old || x.price < old.p) citta.set(k, { k, p: x.price, n: s?.toCity || a.i, a, x });
       }
+      visti.add(j.k); if (j.l) accoda(capitali([j.k]));
       disegna();
     } catch { if (g !== giro) break; errori++; if ((j.r = (j.r || 0) + 1) < 3) { fatti.delete(j.k); coda.push(j); } else if (errori >= 5) fatti.delete(j.k); await wait(1500 * errori); }
     await wait(500);
@@ -59,6 +60,11 @@ async function lavora(g) {
   if (g !== giro) return;
   attive--; if (errori >= 5) coda = []; else if (!attive && livello() === 2) servono(); stato();
 }
+// La capitale di ogni paese: nome, posizione e aeroporti sono in geo.json.
+const cap = cc => { const c = geo.c[cc]?.[4]; return c && { n: c[0], la: c[1], lo: c[2], io: c[3].split(',') }; };
+const minimo = l => l.reduce((a, b) => !a || b.p < a.p ? b : a, null);
+const voloCap = cc => { const c = cap(cc); return c && minimo([...citta.values()].filter(x => x.a.cc === cc && c.io.includes(x.a.i))); };
+const capitali = L => L.filter(cc => visti.has(cc) && cap(cc) && !voloCap(cc)).map(cc => ({ k: '*' + cc, a: geo.c[cc][4][3], l: 1 }));
 function servono() {
   const l = livello();
   if (!da || l === 3) return; if (!attive) errori = 0;
@@ -66,14 +72,14 @@ function servono() {
   if (l === 0) return accoda(Object.entries(CONT).map(([k, v]) => ({ k, a: v[1], l: 0 })));
   const vis = visibile;
   if (l === 1) {
-    const J = Object.entries(geo.c).filter(([, v]) => vis(v[2], v[1])).sort((a, b) => b[1][3] - a[1][3]).slice(0, 24);
-    return accoda(J.map(([cc]) => ({ k: cc, a: PAESE[cc] || nomeEn.of(cc), l: 1 })), true);
+    const J = Object.entries(geo.c).filter(([, v]) => vis(v[2], v[1]) || (v[4] && vis(v[4][2], v[4][1]))).sort((a, b) => b[1][3] - a[1][3]).slice(0, 24);
+    return accoda([...J.map(([cc]) => ({ k: cc, a: PAESE[cc] || nomeEn.of(cc), l: 1 })), ...capitali(J.map(j => j[0]))], true);
   }
   const V = geo.a.filter(a => vis(a[3], a[2])), n = {}; V.forEach(a => n[a[1]] = (n[a[1]] || 0) + a[4]);
   const P = Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 5).map(cc => ({ k: cc, a: PAESE[cc] || nomeEn.of(cc), l: 2 }));
   const S = new Set([...citta.values()].map(c => c.a.la + ',' + c.a.lo)), T = new Set();
   const X = V.sort((a, b) => b[4] - a[4]).filter(a => { const q = a[2] + ',' + a[3]; if (S.has(q) || T.has(q)) return false; T.add(q); return true; }).slice(0, 10).map(a => ({ k: '@' + a[0], a: a[0], l: 2 }));
-  accoda([...P, ...(P.every(p => fatti.has(p.k)) ? X : [])], true);
+  accoda([...P, ...capitali(P.map(p => p.k)), ...(P.every(p => fatti.has(p.k)) ? X : [])], true);
 }
 function visibile(lo, la) {
   const c = map.getCenter(), r = Math.PI / 180, d = Math.sin(c.lat * r) * Math.sin(la * r) + Math.cos(c.lat * r) * Math.cos(la * r) * Math.cos((lo - c.lng) * r);
@@ -115,43 +121,63 @@ async function cercaHotel() {
 const punti = () => {
   const l = livello(), P = quanti(), T = [...citta.values()];
   if (l === 3) return hotel.map(h => { const f = voloVicino(h.la, h.lo); return { t: 'h', k: h.id, la: h.la, lo: h.lo, p: h.p + (f ? f.p * P : 0), s: h.p, n: '', h, f }; });
-  if (l === 2) return T.map(c => ({ t: 'c', k: c.k, la: c.a.la, lo: c.a.lo, p: c.p * P, n: c.n, c }));
-  const m = {}; for (const c of T) { const k = l ? c.a.cc : geo.c[c.a.cc]?.[0]; if (k && (!m[k] || c.p < m[k].p)) m[k] = c; }
-  return Object.entries(m).filter(([k]) => l || CONT[k]).map(([k, c]) => l ? { t: 'p', k, la: geo.c[k][1], lo: geo.c[k][2], p: c.p * P, n: nomeIt.of(k), c } : { t: 'k', k, la: CONT[k][2], lo: CONT[k][3], p: c.p * P, n: CONT[k][0], c });
+  if (l === 0) { const m = {}; for (const c of T) { const k = geo.c[c.a.cc]?.[0]; if (CONT[k] && (!m[k] || c.p < m[k].p)) m[k] = c; }
+    return Object.entries(m).map(([k, c]) => ({ t: 'k', k, la: CONT[k][2], lo: CONT[k][3], p: c.p * P, n: CONT[k][0], c })); }
+  // Capitale sempre in primo piano; se è fuori dallo schermo il cartellino resta sul bordo, dalla sua parte.
+  const per = {}; for (const c of T) (per[c.a.cc] ||= []).push(c);
+  const C = Object.entries(per).filter(([cc]) => cap(cc)).map(([cc, L]) => { const k = cap(cc), c = voloCap(cc), m = minimo(L);
+    return { t: 'p', k: cc, la: k.la, lo: k.lo, n: k.n, c, p: c ? c.p * P : Infinity, m: m.p * P, mc: m, cerca: !c && !visti.has('*' + cc), qui: L.some(x => visibile(x.a.lo, x.a.la)) || visibile(geo.c[cc][2], geo.c[cc][1]) }; });
+  if (l === 1) return C;
+  return [...C, ...T.filter(c => !cap(c.a.cc)?.io.includes(c.a.i)).map(c => ({ t: 'c', k: c.k, la: c.a.la, lo: c.a.lo, p: c.p * P, n: c.n, c }))];
 };
+const SPOSTA = [0, 15, -15, 30, -30, 45, -45, 60, -60].flatMap(x => [0, 14, -14, 28, -28].map(y => [x, y])).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
 function disegna() {
   segni.forEach(s => s.remove()); segni = []; if (!map) return;
-  const pieni = [], tutti = punti().filter(p => dentro(p.p) && visibile(p.lo, p.la)).sort((a, b) => a.p - b.p); let primo = true;
+  const l = livello(), e = map.getContainer(), W = e.clientWidth, H = e.clientHeight, pieni = [{ x: 105, y: 38, w: 210, h: 66 }, { x: W - 32, y: 54, w: 64, h: 108 }], peso = p => p.m ?? p.p;
+  const tutti = punti().filter(p => dentro(peso(p)) && (visibile(p.lo, p.la) || (p.qui && l === 2))).sort((a, b) => (b.t === 'p') - (a.t === 'p') || peso(a) - peso(b)), fatte = [];
+  if (l === 1) { const [q, ...z] = tutti; tutti.splice(0, tutti.length, ...(q ? [q] : []), ...z.sort((a, b) => geo.c[b.k][3] - geo.c[a.k][3])); } // il più economico, poi i paesi più grandi
+  const libero = (x, y, w, h) => !pieni.some(q => Math.abs(q.x - x) < (q.w + w) / 2 && Math.abs(q.y - y) < (q.h + h) / 2);
   for (const p of tutti) {
-    const xy = map.project([p.lo, p.la]), testo = eur(p.s ?? p.p), w = Math.max(testo.length * 10, p.n.length * 7.4) + 24, h = p.n ? 46 : 34;
-    if (p.t !== 'k' && pieni.some(q => Math.abs(q.x - xy.x) < (q.w + w) / 2 && Math.abs(q.y - xy.y) < (q.h + h) / 2)) continue;
-    pieni.push({ x: xy.x, y: xy.y, w, h });
-    const b = document.createElement('button'); b.className = 'bolla' + (primo ? ' min' : ''); b.innerHTML = (p.n ? `<span>${esc(p.n)}</span>` : '') + `<b>${testo}</b>`;
-    b.setAttribute('aria-label', `${p.n || p.h.n}: ${testo}`); b.onclick = e => { e.stopPropagation(); tocca(p); }; primo = false;
-    segni.push(new L.Marker({ element: b, anchor: 'center', opacityWhenCovered: '0' }).setLngLat([p.lo, p.la]).addTo(map));
+    const testo = p.cerca ? '…' : p.p === Infinity ? 'nessun volo' : eur(p.s ?? p.p), due = p.t === 'p', sotto = due ? (p.c === p.mc ? 'più economica' : `${p.mc.n} ${eur(p.m)}`) : '';
+    const w = due ? Math.max((p.n.length + testo.length + 1) * 8.6, sotto.length * 6.8) + 24 : Math.max(testo.length * 10, p.n.length * 7.4) + 24, h = p.n ? 48 : 34;
+    let { x, y } = map.project([p.lo, p.la]), dove = [p.lo, p.la], bordo = '', off = [0, 0];
+    if (due && !visibile(p.lo, p.la)) {
+      const x0 = x, y0 = y; x = Math.min(W - w / 2 - 12, Math.max(w / 2 + 12, x)); y = Math.min(H - 60, Math.max(100, y));
+      bordo = Math.abs(x0 - x) > Math.abs(y0 - y) ? (x0 > x ? '→' : '←') : y0 > y ? '↓' : '↑';
+      const prove = [0, 1, -1, 2, -2, 3, -3, 4, -4].map(k => y + k * (h + 4)).filter(v => v > 95 && v < H - 55), v = prove.find(v => libero(x, v, w + 16, h)); if (v === undefined) continue;
+      y = v; const u = map.unproject([x, y]); dove = [u.lng, u.lat];
+    } else if (due && !libero(x, y, w, h)) { // poco spazio: il cartellino si sposta appena, senza sparire
+      off = SPOSTA.find(o => libero(x + o[0], y + o[1], w, h)); if (!off) continue; x += off[0]; y += off[1];
+    } else if (p.t !== 'k' && !libero(x, y, w, h)) continue;
+    pieni.push({ x, y, w: w + (bordo ? 16 : 0), h });
+    const b = document.createElement('button'); b.className = 'bolla' + (due ? ' cap' : '') + (due && p.p > (budget || Infinity) ? ' oltre' : '');
+    b.innerHTML = due ? `<span class="r1">${esc(p.n)} <b>${testo}</b>${bordo ? ` <i aria-hidden="true">${bordo}</i>` : ''}</span><small>${esc(sotto)}</small>` : (p.n ? `<span>${esc(p.n)}</span>` : '') + `<b>${testo}</b>`;
+    b.setAttribute('aria-label', due ? `${p.n}, capitale: ${testo}. Città più economica: ${p.mc.n}, ${eur(p.m)}` : `${p.n || p.h.n}: ${testo}`); b.onclick = v => { v.stopPropagation(); tocca(p); };
+    fatte.push({ b, v: l === 1 ? peso(p) : p.p }); segni.push(new L.Marker({ element: b, anchor: 'center', offset: off, opacityWhenCovered: '0' }).setLngLat(dove).addTo(map));
     if (segni.length >= 60) break;
   }
+  minimo(fatte.map(f => ({ ...f, p: f.v })))?.b.classList.add('min');
   stato();
 }
 function tocca(p) {
   if (p.t === 'k') return map.flyTo({ center: [p.lo, p.la], zoom: map.getContainer().clientWidth < 600 ? 2.6 : p.k === 'EU' ? 3.6 : 3 });
-  if (p.t === 'p') { const Q = geo.a.filter(a => a[1] === p.k), one = Q.length < 2; if (one) return map.flyTo({ center: [Q[0][3], Q[0][2]], zoom: 7 });
-    const Y = Q.sort((a, b) => b[4] - a[4]).slice(0, 25).map(a => [km(p.la, p.lo, a[2], a[3]), a]).sort((x, y) => x[0] - y[0]), lim = 2.2 * Y[Y.length >> 1][0], X = Y.filter(y => y[0] <= lim).map(y => y[1]), B = new L.LngLatBounds(); X.forEach(a => B.extend([a[3], a[2]]));
+  if (p.t === 'p' && livello() === 1) { const Q = geo.a.filter(a => a[1] === p.k), one = Q.length < 2; if (one) return map.flyTo({ center: [Q[0][3], Q[0][2]], zoom: 7 });
+    const Y = Q.sort((a, b) => b[4] - a[4]).slice(0, 25).map(a => [km(geo.c[p.k][1], geo.c[p.k][2], a[2], a[3]), a]).sort((x, y) => x[0] - y[0]), lim = 2.2 * Y[Y.length >> 1][0], X = Y.filter(y => y[0] <= lim).map(y => y[1]), B = new L.LngLatBounds(); X.forEach(a => B.extend([a[3], a[2]]));
     const z = map.cameraForBounds(B, { padding: 40 })?.zoom ?? 5.2; return map.flyTo({ center: B.getCenter(), zoom: Math.min(7, Math.max(4.6, z)) }); }
   scheda(p);
 }
 function scheda(p) {
-  scelto = p; const P = quanti(), N = notti(), f = p.t === 'c' ? p.c : p.f, o = f?.x.outbound, r = f?.x.inbound, ora = s => `${data(s.slice(0, 10), { day: 'numeric', month: 'short' })}, ${s.slice(11, 16)}`, sc = n => n ? n + (n > 1 ? ' scali' : ' scalo') : 'diretto';
+  scelto = p; const P = quanti(), N = notti(), f = p.t !== 'h' ? p.c : p.f, o = f?.x.outbound, r = f?.x.inbound, ora = s => `${data(s.slice(0, 10), { day: 'numeric', month: 'short' })}, ${s.slice(11, 16)}`, sc = n => n ? n + (n > 1 ? ' scali' : ' scalo') : 'diretto';
   const vu = f && /^https:\/\/(www\.)?kiwi\.com\//.test(f.x.bookingUrl) ? f.x.bookingUrl : '';
-  const volo = f ? `<div class="row"><span>Volo ${esc(da)} – ${esc(f.n)}<br><span class="muted">Andata ${ora(o.departureTime)}, ${sc(o.stops)}. Ritorno ${r ? ora(r.departureTime) + ', ' + sc(r.stops) : '-'}.</span></span><b>${eur(f.p * P)}</b></div>` : '<p class="muted">Nessun volo trovato vicino a questo hotel.</p>';
-  $('sch').innerHTML = `<button class="x" data-m="chiudi" aria-label="Chiudi">×</button><h3>${esc(p.t === 'c' ? p.n : p.h.n)}</h3>` + (p.t === 'c' ? volo
+  const volo = f ? `<div class="row"><span>Volo ${esc(da)} – ${esc(f.n)}<br><span class="muted">Andata ${ora(o.departureTime)}, ${sc(o.stops)}. Ritorno ${r ? ora(r.departureTime) + ', ' + sc(r.stops) : '-'}.</span></span><b>${eur(f.p * P)}</b></div>` : `<p class="muted">${p.cerca ? 'Sto ancora cercando il volo.' : 'Nessun volo trovato per queste date.'}</p>`;
+  $('sch').innerHTML = `<button class="x" data-m="chiudi" aria-label="Chiudi">×</button><h3>${esc(p.t !== 'h' ? p.n : p.h.n)}</h3>` + (p.t !== 'h' ? volo + (p.mc && p.mc !== p.c ? `<div class="row"><span>Città più economica: ${esc(p.mc.n)}</span><b>${eur(p.m)}</b></div><div class="acts"><button class="alt" data-m="min">Vedi ${esc(p.mc.n)}</button></div>` : '')
     : `<p class="muted">${+p.h.v ? `Voto ${esc(String(p.h.v).replace('.', ','))}, ${(+String(p.h.vn).replace(/\D/g, '') || 0).toLocaleString('it-IT')} recensioni. ` : ''}${esc(String(p.h.dove || '').replace(' da: ', ' da '))}</p><div class="row"><span>${N} ${N === 1 ? 'notte' : 'notti'} su ${esc(p.h.chi)}<br><span class="muted">${eur(p.h.pn)} a notte</span></span><b>${eur(p.h.p)}</b></div>${volo}${f ? `<div class="row tot"><b>Volo e hotel</b><b>${eur(p.p)}</b></div>` : ''}`)
-    + `<p class="muted">Per ${P} ${P > 1 ? 'persone' : 'persona'}. ${f && !f.x.baggage?.cabinBag ? 'Bagaglio a mano grande escluso. ' : ''}Controlla il prezzo sul sito prima di comprare.</p><div class="acts">${p.t === 'c' ? '<button data-m="hotel">Vedi gli hotel</button>' : p.h.u ? `<a class="btn" target="_blank" rel="noopener" href="${esc(p.h.u)}">Apri l'hotel</a>` : ''}${vu ? `<a class="btn alt" target="_blank" rel="noopener" href="${esc(vu)}">Apri il volo</a>` : ''}<button class="alt" data-m="viaggio">Aggiungi ai viaggi</button></div>`;
+    + `<p class="muted">Per ${P} ${P > 1 ? 'persone' : 'persona'}. ${f && !f.x.baggage?.cabinBag ? 'Bagaglio a mano grande escluso. ' : ''}Controlla il prezzo sul sito prima di comprare.</p><div class="acts">${p.t !== 'h' ? '<button data-m="hotel">Vedi gli hotel</button>' : p.h.u ? `<a class="btn" target="_blank" rel="noopener" href="${esc(p.h.u)}">Apri l'hotel</a>` : ''}${vu ? `<a class="btn alt" target="_blank" rel="noopener" href="${esc(vu)}">Apri il volo</a>` : ''}<button class="alt" data-m="viaggio">Aggiungi ai viaggi</button></div>`;
   $('sch').hidden = false;
 }
 const chiudi = () => { $('sch').hidden = true; scelto = null; };
 function stato() {
-  if (!map) return; const l = livello(), corso = l === 3 ? hotelDi?.corso : attive && coda.length + attive, T = punti(), n = T.filter(p => !dentro(p.p)).length;
+  if (!map) return; const l = livello(), corso = l === 3 ? hotelDi?.corso : attive && coda.length + attive, T = punti(), n = T.filter(p => !dentro(p.m ?? p.p)).length;
   $('liv').textContent = NOMI[l];
   const cosa = (l === 3 ? `Totale per ${notti()} ${notti() === 1 ? 'notte' : 'notti'}` : 'Volo andata e ritorno') + `, ${quanti()} ${quanti() > 1 ? 'persone' : 'persona'}`;
   $('mst').textContent = l < 3 && errori >= 5 ? 'Kiwi.com ora non risponde. Riprova tra qualche minuto.' : l === 3 && hotelDi?.errore ? 'trivago ora non risponde. Sposta la mappa per riprovare.'
@@ -175,7 +201,7 @@ function scegli(g) {
   else if (g <= going) { going = g; attivo = 'r'; } else { back = g; attivo = 'a'; }
   mostraDate(); clearTimeout(tDate); tDate = setTimeout(daCapo, 900);
 }
-function daCapo() { giro++; citta = new Map(); fatti = new Set(); coda = []; attive = 0; errori = 0; hotel = []; hotelDi = null; chiudi(); salva(); disegna(); muove(); }
+function daCapo() { giro++; citta = new Map(); fatti = new Set(); visti = new Set(); coda = []; attive = 0; errori = 0; hotel = []; hotelDi = null; chiudi(); salva(); disegna(); muove(); }
 const salva = () => { try { localStorage.setItem('viaggi-cerca', JSON.stringify({ da, going, back, budget })); } catch { } };
 function muove() { if (!map) return; disegna(); clearTimeout(hTimer); hTimer = setTimeout(() => livello() === 3 ? cercaHotel() : servono(), 450); }
 const mostraBudget = () => { $('bv').textContent = budget ? eur(budget) : 'nessun limite'; };
@@ -191,8 +217,8 @@ export async function avvia(a) {
   $('tl-').onclick = () => $('tl').scrollBy({ left: -$('tl').clientWidth * .8, behavior: 'smooth' }); $('tl+').onclick = () => $('tl').scrollBy({ left: $('tl').clientWidth * .8, behavior: 'smooth' });
   $('da').onchange = e => { da = e.target.value; daCapo(); };
   $('bu').oninput = e => { budget = +e.target.value >= MAXB ? 0 : +e.target.value; mostraBudget(); disegna(); }; $('bu').onchange = () => { salva(); muove(); };
-  $('sch').onclick = e => { const m = e.target.closest('[data-m]')?.dataset.m, p = scelto; if (m === 'chiudi') chiudi(); if (m === 'hotel') { chiudi(); map.flyTo({ center: [p.lo, p.la], zoom: 12.2 }); }
-    if (m === 'viaggio') { const f = p.t === 'c' ? p.c : p.f, P = quanti(); api.viaggio({ title: f?.n || p.h.n, place: f ? `${f.n}, ${nomeIt.of(f.a.cc)}` : '', start: going, end: back, status: 'Idea', budget: { volo: f ? f.p * P : 0, alloggio: p.h?.p || 0 }, notes: [f && `Volo da ${da}: ${f.x.bookingUrl}`, p.h && `${p.h.n}: ${p.h.u}`].filter(Boolean).join('\n'), shots: [] }); } };
+  $('sch').onclick = e => { const m = e.target.closest('[data-m]')?.dataset.m, p = scelto; if (m === 'chiudi') chiudi(); if (m === 'min') scheda({ t: 'c', la: p.mc.a.la, lo: p.mc.a.lo, n: p.mc.n, c: p.mc, p: p.m }); if (m === 'hotel') { chiudi(); map.flyTo({ center: [p.lo, p.la], zoom: 12.2 }); }
+    if (m === 'viaggio') { const f = p.t !== 'h' ? p.c : p.f, P = quanti(); api.viaggio({ title: (p.t === 'h' ? f?.n : p.n) || p.h.n, place: p.t === 'p' ? `${p.n}, ${nomeIt.of(p.k)}` : f ? `${f.n}, ${nomeIt.of(f.a.cc)}` : '', start: going, end: back, status: 'Idea', budget: { volo: f ? f.p * P : 0, alloggio: p.h?.p || 0 }, notes: [f && `Volo da ${da}: ${f.x.bookingUrl}`, p.h && `${p.h.n}: ${p.h.u}`].filter(Boolean).join('\n'), shots: [] }); } };
   $('mst').textContent = 'Carico il mappamondo…';
   const [m, g] = await Promise.all([import('./vendor/maplibre-gl.mjs'), fetch('geo.json').then(r => { if (!r.ok) throw Error('geo'); return r.json(); })]);
   L = m.default?.Map ? m.default : m; geo = g; APT = new Map(g.a.map(a => [a[0], { i: a[0], cc: a[1], la: a[2], lo: a[3] }]));
