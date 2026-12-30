@@ -7,3 +7,6 @@ App personale: eventi da fotografare in Europa, prezzi dei voli aggiornati ogni 
 - Gli aeroporti stanno in `data/config.json`, gli eventi in `data/events.json`.
 - Quando un volo scende di almeno il 10%, o una scadenza è vicina, apre una issue e GitHub manda una mail.
 - Viaggi, spese e preferenze restano nel browser e non arrivano mai qui.
+
+## Mappamondo (scheda Cerca)
+`mappa.js` cerca dal telefono di chi apre la pagina: voli da Kiwi.com per continente, paese e città, hotel da trivago quando si è vicini. `geo.json` contiene aeroporti e paesi (OurAirports, dominio pubblico; GeoNames, CC BY 4.0). La mappa è MapLibre GL (licenza in `vendor/`) con dati OpenStreetMap, OpenMapTiles e OpenFreeMap.

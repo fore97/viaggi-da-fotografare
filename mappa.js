@@ -1,0 +1,204 @@
+// Pagina Cerca: mappamondo con i voli più economici (Kiwi.com) e gli hotel (trivago), cercati dal telefono.
+import { cerca, plus, wait, it, origini, adesso } from './voli.js';
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const CONT = { EU: ['Europa', 'Europe', 50, 15], AF: ['Africa', 'Africa', 4, 20], AS: ['Asia', 'Asia', 38, 88], NA: ['Nord America', 'North America', 42, -100], SA: ['Sud America', 'South America', -14, -58], OC: ['Oceania', 'Oceania', -25, 136] };
+const DA = { Milano: 'Milan', Roma: 'Rome', Bari: 'Bari', Bologna: 'Bologna', Cagliari: 'Cagliari', Catania: 'Catania', Firenze: 'Florence', Genova: 'Genoa', Napoli: 'Naples', Palermo: 'Palermo', Pisa: 'Pisa', Torino: 'Turin', Venezia: 'Venice', Verona: 'Verona' };
+const nomeIt = new Intl.DisplayNames(['it'], { type: 'region' }), nomeEn = new Intl.DisplayNames(['en'], { type: 'region' });
+const PAESE = { GE: 'Tbilisi', CD: 'Kinshasa', CG: 'Brazzaville', HK: 'Hong Kong', MO: 'Macau', MM: 'Myanmar', TR: 'Turkey', CI: 'Ivory Coast' };
+const NOTTE = 864e5, GIORNI = 330, MAXB = 2000;
+let api, map, L, geo, APT, giro = 0, da, going, back, attivo = 'a', budget = 0, citta = new Map(), fatti = new Set(), coda = [], attive = 0, errori = 0, segni = [], hotel = [], hotelDi = null, hTimer, tDate, scelto = null;
+const data = (s, o) => new Date(s + 'T12:00').toLocaleDateString('it-IT', o), notti = () => Math.round((Date.parse(back) - Date.parse(going)) / NOTTE);
+const oggi = () => adesso().slice(0, 10), eur = v => Math.round(v).toLocaleString('it-IT', { useGrouping: true }) + ' €';
+const livello = () => { const z = map.getZoom(); return z < 2.3 ? 0 : z < 4.4 ? 1 : z < 9.5 ? 2 : 3; };
+const NOMI = ['Prezzo più basso per continente', 'Prezzo più basso per paese', 'Prezzo più basso per città', 'Hotel nella zona'];
+const quanti = () => api.ppl(), dentro = p => !budget || p <= budget;
+
+const col = { spazio: '#0a2630', mare: '#1c6271', terra: '#f0dfbe', bordo: '#a8674f', testo: '#143b45' };
+const nome = ['coalesce', ['get', 'name:it'], ['get', 'name:latin'], ['get', 'name']];
+const stile = () => ({
+  version: 8, projection: { type: 'globe' }, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  sources: { o: { type: 'vector', url: 'https://tiles.openfreemap.org/planet', attribution: '© OpenStreetMap, OpenMapTiles, OpenFreeMap' } },
+  sky: { 'sky-color': col.spazio, 'horizon-color': '#7fb4b8', 'fog-color': '#7fb4b8', 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, .7, 5, 0] },
+  layers: [
+    { id: 'terra', type: 'background', paint: { 'background-color': col.terra } },
+    { id: 'verde', type: 'fill', source: 'o', 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['wood', 'grass']]], minzoom: 6, paint: { 'fill-color': '#d5d6a4', 'fill-opacity': .7 } },
+    { id: 'parchi', type: 'fill', source: 'o', 'source-layer': 'park', minzoom: 10, paint: { 'fill-color': '#d5d6a4', 'fill-opacity': .6 } },
+    { id: 'mare', type: 'fill', source: 'o', 'source-layer': 'water', paint: { 'fill-color': col.mare } },
+    { id: 'case', type: 'fill', source: 'o', 'source-layer': 'building', minzoom: 14, paint: { 'fill-color': '#dfc59a' } },
+    { id: 'strade', type: 'line', source: 'o', 'source-layer': 'transportation', minzoom: 11, filter: ['in', ['get', 'class'], ['literal', ['minor', 'service', 'tertiary']]], paint: { 'line-color': '#fffaf0', 'line-width': ['interpolate', ['linear'], ['zoom'], 11, .4, 16, 6] } },
+    { id: 'viali', type: 'line', source: 'o', 'source-layer': 'transportation', minzoom: 7, filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary']]], paint: { 'line-color': '#fffaf0', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, .6, 16, 10] } },
+    { id: 'confini', type: 'line', source: 'o', 'source-layer': 'boundary', filter: ['all', ['==', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1]], paint: { 'line-color': col.bordo, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, .5, 8, 1.6], 'line-opacity': .7 } },
+    { id: 'vie', type: 'symbol', source: 'o', 'source-layer': 'transportation_name', minzoom: 14, layout: { 'symbol-placement': 'line', 'text-field': nome, 'text-font': ['Noto Sans Regular'], 'text-size': 12 }, paint: { 'text-color': '#5c5140', 'text-halo-color': '#fffaf0', 'text-halo-width': 1 } },
+    { id: 'paesi', type: 'symbol', source: 'o', 'source-layer': 'place', minzoom: 2.3, maxzoom: 6, filter: ['==', ['get', 'class'], 'country'], layout: { 'text-field': nome, 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-max-width': 7 }, paint: { 'text-color': col.testo, 'text-halo-color': col.terra, 'text-halo-width': 1.2 } },
+    { id: 'citta', type: 'symbol', source: 'o', 'source-layer': 'place', minzoom: 5, filter: ['in', ['get', 'class'], ['literal', ['city', 'town', 'suburb']]], layout: { 'text-field': nome, 'text-font': ['Noto Sans Regular'], 'text-size': 13, 'symbol-sort-key': ['get', 'rank'] }, paint: { 'text-color': col.testo, 'text-halo-color': col.terra, 'text-halo-width': 1.2 } }
+  ]
+});
+
+// ---- voli
+function accoda(jobs, davanti) {
+  const g = giro; jobs = jobs.filter(j => !fatti.has(j.k) && !coda.some(c => c.k === j.k));
+  coda = davanti ? [...jobs, ...coda] : [...coda, ...jobs]; while (attive < 2 && coda.length) lavora(g);
+  stato();
+}
+async function lavora(g) {
+  attive++;
+  while (coda.length && g === giro && errori < 5) {
+    const j = coda.shift(); fatti.add(j.k); stato();
+    try {
+      const r = await cerca({ flyFrom: DA[da] || da, flyTo: j.a, departureDate: it(going), returnDate: it(back), adults: 1, currency: 'EUR', locale: 'it', one_for_city: true });
+      if (g !== giro) break; errori = 0;
+      for (const x of r) {
+        const a = APT.get(x.outbound?.to), s = x.outbound?.segments?.at(-1); if (!a || !(x.price > 0)) continue;
+        const k = a.cc + '|' + (s?.toCity || a.i), old = citta.get(k);
+        if (!old || x.price < old.p) citta.set(k, { k, p: x.price, n: s?.toCity || a.i, a, x });
+      }
+      disegna();
+    } catch { if (g !== giro) break; errori++; if ((j.r = (j.r || 0) + 1) < 3) { fatti.delete(j.k); coda.push(j); } else if (errori >= 5) fatti.delete(j.k); await wait(1500 * errori); }
+    await wait(500);
+  }
+  if (g !== giro) return;
+  attive--; if (errori >= 5) coda = []; else if (!attive && livello() === 2) servono(); stato();
+}
+function servono() {
+  const l = livello();
+  if (!da || l === 3) return; if (!attive) errori = 0;
+  coda = coda.filter(j => j.l === 0 && !citta.size);
+  if (l === 0) return accoda(Object.entries(CONT).map(([k, v]) => ({ k, a: v[1], l: 0 })));
+  const vis = visibile;
+  if (l === 1) {
+    const J = Object.entries(geo.c).filter(([, v]) => vis(v[2], v[1])).sort((a, b) => b[1][3] - a[1][3]).slice(0, 24);
+    return accoda(J.map(([cc]) => ({ k: cc, a: PAESE[cc] || nomeEn.of(cc), l: 1 })), true);
+  }
+  const V = geo.a.filter(a => vis(a[3], a[2])), n = {}; V.forEach(a => n[a[1]] = (n[a[1]] || 0) + a[4]);
+  const P = Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 5).map(cc => ({ k: cc, a: PAESE[cc] || nomeEn.of(cc), l: 2 }));
+  const S = new Set([...citta.values()].map(c => c.a.la + ',' + c.a.lo)), T = new Set();
+  const X = V.sort((a, b) => b[4] - a[4]).filter(a => { const q = a[2] + ',' + a[3]; if (S.has(q) || T.has(q)) return false; T.add(q); return true; }).slice(0, 10).map(a => ({ k: '@' + a[0], a: a[0], l: 2 }));
+  accoda([...P, ...(P.every(p => fatti.has(p.k)) ? X : [])], true);
+}
+function visibile(lo, la) {
+  const c = map.getCenter(), r = Math.PI / 180, d = Math.sin(c.lat * r) * Math.sin(la * r) + Math.cos(c.lat * r) * Math.cos(la * r) * Math.cos((lo - c.lng) * r);
+  if (d < .25) return false;
+  const p = map.project([lo, la]), e = map.getContainer(); return p.x > 0 && p.y > 0 && p.x < e.clientWidth && p.y < e.clientHeight;
+}
+
+// ---- hotel
+async function trivago(lat, lon, max) {
+  const P = quanti(), r = await fetch('https://mcp.trivago.com/mcp', {
+    method: 'POST', signal: AbortSignal.timeout(45000), headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'trivago-accommodation-radius-search', arguments: { latitude: lat, longitude: lon, arrival: going, departure: back, adults: P, rooms: Math.ceil(P / 2), country: 'IT', currency: 'EUR', language: 'IT_IT', ...(max ? { price_range: { maxPrice: max, budgetType: 'PRICE_PER_STAY' } } : {}) } } })
+  });
+  if (!r.ok) throw Error(r.status);
+  const t = await r.text(), q = t.split('\n').filter(l => l.startsWith('data:')).pop(), m = JSON.parse(q ? q.slice(5) : t);
+  if (m.error || m.result?.isError) throw Error('trivago');
+  const s = m.result.structuredContent || JSON.parse(m.result.content[0].text), num = v => +String(v).replace(/[^\d]/g, '');
+  return (s.accommodations || []).map(h => {
+    const d = (h.deals || []).filter(d => d.currency === 'EUR' && num(d.price_per_stay) > 0).sort((a, b) => num(a.price_per_stay) - num(b.price_per_stay))[0];
+    return d && { id: h.accommodation_id, n: h.accommodation_name, la: h.latitude, lo: h.longitude, v: h.review_rating, vn: h.review_count, dove: h.distance, p: num(d.price_per_stay), pn: num(d.price_per_night), chi: d.advertiser, u: /^https:\/\/www\.trivago\.it\//.test(d.deal_url) ? d.deal_url : '' };
+  }).filter(Boolean);
+}
+const km = (a, b, c, d) => { const r = Math.PI / 180; return 6371 * Math.hypot((d - b) * r * Math.cos((a + c) / 2 * r), (c - a) * r); };
+function voloVicino(la, lo) { let b = null; for (const c of citta.values()) { const d = km(la, lo, c.a.la, c.a.lo); if (d < 70 && (!b || c.p < b.p)) b = c; } return b; }
+async function cercaHotel() {
+  const c = map.getCenter(), g = giro; if (hotelDi && hotelDi.g === g && hotelDi.b === budget && km(hotelDi.la, hotelDi.lo, c.lat, c.lng) < 3) return;
+  const q = hotelDi = { la: c.lat, lo: c.lng, g, b: budget }; q.corso = true; stato();
+  if (!voloVicino(c.lat, c.lng)) { const a = geo.a.map(a => [km(c.lat, c.lng, a[2], a[3]), a]).filter(x => x[0] < 70).sort((x, y) => y[1][4] - x[1][4])[0]; if (a) accoda([{ k: '@' + a[1][0], a: a[1][0], l: 3 }], true); }
+  try {
+    const metti = l => { if (q !== hotelDi || g !== giro) return false; const m = new Map([...hotel, ...l].map(h => [h.id, h])); hotel = [...m.values()].filter(h => km(h.la, h.lo, c.lat, c.lng) < 25).sort((a, b) => a.p - b.p).slice(0, 80); disegna(); return true; };
+    const f = voloVicino(c.lat, c.lng), tetto = budget ? Math.max(1, Math.round(budget - (f ? f.p * quanti() : 0))) : 0;
+    const uno = await trivago(c.lat, c.lng, tetto); if (!metti(uno)) return;
+    if (uno.length) { const min = Math.min(...uno.map(h => h.p)); await wait(500); if (min > 20) metti(await trivago(c.lat, c.lng, min)); }
+  } catch { if (q === hotelDi) { q.errore = true; } }
+  q.corso = false; if (q === hotelDi) stato();
+}
+
+// ---- disegno
+const punti = () => {
+  const l = livello(), P = quanti(), T = [...citta.values()];
+  if (l === 3) return hotel.map(h => { const f = voloVicino(h.la, h.lo); return { t: 'h', k: h.id, la: h.la, lo: h.lo, p: h.p + (f ? f.p * P : 0), s: h.p, n: '', h, f }; });
+  if (l === 2) return T.map(c => ({ t: 'c', k: c.k, la: c.a.la, lo: c.a.lo, p: c.p * P, n: c.n, c }));
+  const m = {}; for (const c of T) { const k = l ? c.a.cc : geo.c[c.a.cc]?.[0]; if (k && (!m[k] || c.p < m[k].p)) m[k] = c; }
+  return Object.entries(m).filter(([k]) => l || CONT[k]).map(([k, c]) => l ? { t: 'p', k, la: geo.c[k][1], lo: geo.c[k][2], p: c.p * P, n: nomeIt.of(k), c } : { t: 'k', k, la: CONT[k][2], lo: CONT[k][3], p: c.p * P, n: CONT[k][0], c });
+};
+function disegna() {
+  segni.forEach(s => s.remove()); segni = []; if (!map) return;
+  const pieni = [], tutti = punti().filter(p => dentro(p.p) && visibile(p.lo, p.la)).sort((a, b) => a.p - b.p); let primo = true;
+  for (const p of tutti) {
+    const xy = map.project([p.lo, p.la]), testo = eur(p.s ?? p.p), w = Math.max(testo.length * 10, p.n.length * 7.4) + 24, h = p.n ? 46 : 34;
+    if (p.t !== 'k' && pieni.some(q => Math.abs(q.x - xy.x) < (q.w + w) / 2 && Math.abs(q.y - xy.y) < (q.h + h) / 2)) continue;
+    pieni.push({ x: xy.x, y: xy.y, w, h });
+    const b = document.createElement('button'); b.className = 'bolla' + (primo ? ' min' : ''); b.innerHTML = (p.n ? `<span>${esc(p.n)}</span>` : '') + `<b>${testo}</b>`;
+    b.setAttribute('aria-label', `${p.n || p.h.n}: ${testo}`); b.onclick = e => { e.stopPropagation(); tocca(p); }; primo = false;
+    segni.push(new L.Marker({ element: b, anchor: 'center', opacityWhenCovered: '0' }).setLngLat([p.lo, p.la]).addTo(map));
+    if (segni.length >= 60) break;
+  }
+  stato();
+}
+function tocca(p) {
+  if (p.t === 'k') return map.flyTo({ center: [p.lo, p.la], zoom: map.getContainer().clientWidth < 600 ? 2.6 : p.k === 'EU' ? 3.6 : 3 });
+  if (p.t === 'p') { const Q = geo.a.filter(a => a[1] === p.k), one = Q.length < 2; if (one) return map.flyTo({ center: [Q[0][3], Q[0][2]], zoom: 7 });
+    const Y = Q.sort((a, b) => b[4] - a[4]).slice(0, 25).map(a => [km(p.la, p.lo, a[2], a[3]), a]).sort((x, y) => x[0] - y[0]), lim = 2.2 * Y[Y.length >> 1][0], X = Y.filter(y => y[0] <= lim).map(y => y[1]), B = new L.LngLatBounds(); X.forEach(a => B.extend([a[3], a[2]]));
+    const z = map.cameraForBounds(B, { padding: 40 })?.zoom ?? 5.2; return map.flyTo({ center: B.getCenter(), zoom: Math.min(7, Math.max(4.6, z)) }); }
+  scheda(p);
+}
+function scheda(p) {
+  scelto = p; const P = quanti(), N = notti(), f = p.t === 'c' ? p.c : p.f, o = f?.x.outbound, r = f?.x.inbound, ora = s => `${data(s.slice(0, 10), { day: 'numeric', month: 'short' })}, ${s.slice(11, 16)}`, sc = n => n ? n + (n > 1 ? ' scali' : ' scalo') : 'diretto';
+  const vu = f && /^https:\/\/(www\.)?kiwi\.com\//.test(f.x.bookingUrl) ? f.x.bookingUrl : '';
+  const volo = f ? `<div class="row"><span>Volo ${esc(da)} – ${esc(f.n)}<br><span class="muted">Andata ${ora(o.departureTime)}, ${sc(o.stops)}. Ritorno ${r ? ora(r.departureTime) + ', ' + sc(r.stops) : '-'}.</span></span><b>${eur(f.p * P)}</b></div>` : '<p class="muted">Nessun volo trovato vicino a questo hotel.</p>';
+  $('sch').innerHTML = `<button class="x" data-m="chiudi" aria-label="Chiudi">×</button><h3>${esc(p.t === 'c' ? p.n : p.h.n)}</h3>` + (p.t === 'c' ? volo
+    : `<p class="muted">${+p.h.v ? `Voto ${esc(String(p.h.v).replace('.', ','))}, ${(+String(p.h.vn).replace(/\D/g, '') || 0).toLocaleString('it-IT')} recensioni. ` : ''}${esc(String(p.h.dove || '').replace(' da: ', ' da '))}</p><div class="row"><span>${N} ${N === 1 ? 'notte' : 'notti'} su ${esc(p.h.chi)}<br><span class="muted">${eur(p.h.pn)} a notte</span></span><b>${eur(p.h.p)}</b></div>${volo}${f ? `<div class="row tot"><b>Volo e hotel</b><b>${eur(p.p)}</b></div>` : ''}`)
+    + `<p class="muted">Per ${P} ${P > 1 ? 'persone' : 'persona'}. ${f && !f.x.baggage?.cabinBag ? 'Bagaglio a mano grande escluso. ' : ''}Controlla il prezzo sul sito prima di comprare.</p><div class="acts">${p.t === 'c' ? '<button data-m="hotel">Vedi gli hotel</button>' : p.h.u ? `<a class="btn" target="_blank" rel="noopener" href="${esc(p.h.u)}">Apri l'hotel</a>` : ''}${vu ? `<a class="btn alt" target="_blank" rel="noopener" href="${esc(vu)}">Apri il volo</a>` : ''}<button class="alt" data-m="viaggio">Aggiungi ai viaggi</button></div>`;
+  $('sch').hidden = false;
+}
+const chiudi = () => { $('sch').hidden = true; scelto = null; };
+function stato() {
+  if (!map) return; const l = livello(), corso = l === 3 ? hotelDi?.corso : attive && coda.length + attive, T = punti(), n = T.filter(p => !dentro(p.p)).length;
+  $('liv').textContent = NOMI[l];
+  const cosa = (l === 3 ? `Totale per ${notti()} ${notti() === 1 ? 'notte' : 'notti'}` : 'Volo andata e ritorno') + `, ${quanti()} ${quanti() > 1 ? 'persone' : 'persona'}`;
+  $('mst').textContent = l < 3 && errori >= 5 ? 'Kiwi.com ora non risponde. Riprova tra qualche minuto.' : l === 3 && hotelDi?.errore ? 'trivago ora non risponde. Sposta la mappa per riprovare.'
+    : corso ? 'Cerco i prezzi…' : !T.length ? (l === 3 ? 'Nessun hotel trovato qui.' : 'Nessun prezzo trovato in questa zona.') : segni.length ? cosa + (n ? `. ${n} oltre il budget` : '') : n ? 'Tutto oltre il budget in questa zona.' : '';
+}
+// ---- date
+function giorni() {
+  const o = oggi(); let h = '', mese = '';
+  for (let i = 1; i <= GIORNI; i++) { const g = plus(o, i), d = new Date(g + 'T12:00'), m = g.slice(0, 7); if (m !== mese) { if (mese) h += '</div></div>'; mese = m; h += `<div class="mese" data-mese="${m}"><span>${data(g, { month: 'long', year: 'numeric' })}</span><div>`; }
+    h += `<button data-g="${g}" class="${[0, 6].includes(d.getDay()) ? 'we' : ''}" aria-label="${data(g, { weekday: 'long', day: 'numeric', month: 'long' })}"><i>${data(g, { weekday: 'narrow' })}</i>${d.getDate()}</button>`; }
+  $('tl').innerHTML = h + '</div></div>';
+}
+function mostraDate() {
+  document.querySelectorAll('#tl [data-g]').forEach(b => { const g = b.dataset.g, e = g === going || g === back; b.classList.toggle('sel', e); b.classList.toggle('in', g > going && g < back); b.setAttribute('aria-pressed', e); });
+  const f = { weekday: 'short', day: 'numeric', month: 'short' }; $('d-a').innerHTML = `<span>Partenza</span><b>${data(going, f)}</b>`; $('d-r').innerHTML = `<span>Ritorno, ${notti()} ${notti() === 1 ? 'notte' : 'notti'}</span><b>${data(back, f)}</b>`;
+  $('d-a').setAttribute('aria-pressed', attivo === 'a'); $('d-r').setAttribute('aria-pressed', attivo === 'r');
+}
+const vai = (g, s = 'smooth') => { const b = document.querySelector(`#tl [data-g="${g}"]`), t = $('tl'); if (b) t.scrollTo({ left: b.getBoundingClientRect().left - t.getBoundingClientRect().left + t.scrollLeft - t.clientWidth / 3, behavior: s }); };
+function scegli(g) {
+  if (attivo === 'a') { const n = notti(); going = g; if (back <= g || notti() > 60) back = plus(g, Math.min(n, 60)); const lim = plus(oggi(), GIORNI); if (back > lim) back = lim; if (back <= going) going = plus(back, -1); attivo = 'r'; }
+  else if (g <= going) { going = g; attivo = 'r'; } else { back = g; attivo = 'a'; }
+  mostraDate(); clearTimeout(tDate); tDate = setTimeout(daCapo, 900);
+}
+function daCapo() { giro++; citta = new Map(); fatti = new Set(); coda = []; attive = 0; errori = 0; hotel = []; hotelDi = null; chiudi(); salva(); disegna(); muove(); }
+const salva = () => { try { localStorage.setItem('viaggi-cerca', JSON.stringify({ da, going, back, budget })); } catch { } };
+function muove() { if (!map) return; disegna(); clearTimeout(hTimer); hTimer = setTimeout(() => livello() === 3 ? cercaHotel() : servono(), 450); }
+const mostraBudget = () => { $('bv').textContent = budget ? eur(budget) : 'nessun limite'; };
+
+export async function avvia(a) {
+  api = a; let s = {}; try { s = JSON.parse(localStorage.getItem('viaggi-cerca')) || {}; } catch { }
+  const mie = origini(api.air()), nomi = [...new Set([...mie, ...Object.keys(DA)])];
+  $('da').innerHTML = nomi.map(n => `<option>${esc(n)}</option>`).join(''); da = nomi.includes(s.da) ? s.da : nomi[0]; $('da').value = da;
+  const o = oggi(), lim = plus(o, GIORNI); going = s.going > o && s.going < lim ? s.going : plus(o, 45); back = s.back > going && s.back <= lim ? s.back : plus(going, 4);
+  budget = s.budget ?? Math.min(api.max() || 0, MAXB - 25); $('bu').value = budget || MAXB; mostraBudget(); giorni(); mostraDate(); vai(going, 'instant');
+  $('tl').onclick = e => { const b = e.target.closest('[data-g]'); if (b) scegli(b.dataset.g); };
+  $('d-a').onclick = () => { attivo = 'a'; mostraDate(); vai(going); }; $('d-r').onclick = () => { attivo = 'r'; mostraDate(); vai(back); };
+  $('tl-').onclick = () => $('tl').scrollBy({ left: -$('tl').clientWidth * .8, behavior: 'smooth' }); $('tl+').onclick = () => $('tl').scrollBy({ left: $('tl').clientWidth * .8, behavior: 'smooth' });
+  $('da').onchange = e => { da = e.target.value; daCapo(); };
+  $('bu').oninput = e => { budget = +e.target.value >= MAXB ? 0 : +e.target.value; mostraBudget(); disegna(); }; $('bu').onchange = () => { salva(); muove(); };
+  $('sch').onclick = e => { const m = e.target.closest('[data-m]')?.dataset.m, p = scelto; if (m === 'chiudi') chiudi(); if (m === 'hotel') { chiudi(); map.flyTo({ center: [p.lo, p.la], zoom: 12.2 }); }
+    if (m === 'viaggio') { const f = p.t === 'c' ? p.c : p.f, P = quanti(); api.viaggio({ title: f?.n || p.h.n, place: f ? `${f.n}, ${nomeIt.of(f.a.cc)}` : '', start: going, end: back, status: 'Idea', budget: { volo: f ? f.p * P : 0, alloggio: p.h?.p || 0 }, notes: [f && `Volo da ${da}: ${f.x.bookingUrl}`, p.h && `${p.h.n}: ${p.h.u}`].filter(Boolean).join('\n'), shots: [] }); } };
+  $('mst').textContent = 'Carico il mappamondo…';
+  const [m, g] = await Promise.all([import('./vendor/maplibre-gl.mjs'), fetch('geo.json').then(r => { if (!r.ok) throw Error('geo'); return r.json(); })]);
+  L = m.default?.Map ? m.default : m; geo = g; APT = new Map(g.a.map(a => [a[0], { i: a[0], cc: a[1], la: a[2], lo: a[3] }]));
+  const e = $('mappa'); map = new L.Map({ container: e, style: stile(), center: [13, 38], zoom: Math.log2(Math.min(e.clientWidth, e.clientHeight) * .92 / 163), minZoom: .3, maxZoom: 17, attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false });
+  map.touchZoomRotate.disableRotation(); map.addControl(new L.NavigationControl({ showCompass: false }), 'top-right');
+  map.once('load', () => { const a = e.querySelector('.maplibregl-ctrl-attrib'); a?.removeAttribute('open'); a?.classList.remove('maplibregl-compact-show'); });
+  map.on('moveend', muove); map.on('click', chiudi); new ResizeObserver(() => map.resize()).observe(e); muove();
+}
+export const rivedi = () => { if (map) { map.resize(); disegna(); } };

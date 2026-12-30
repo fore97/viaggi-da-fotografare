@@ -4,6 +4,7 @@
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Viaggi">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a2026);--ink:light-dark(#10292f,#eef5f3);--soft:light-dark(#516a70,#a5bdc0);--line:light-dark(#d5dfe0,#21434b);--panel:light-dark(#eaf3f2,#113039);--deep:#0f3d49;--hot:light-dark(#c9371f,#ff8a6e);--btn:#c9371f;--sand:#f3d5a6}
@@ -55,7 +56,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--hot);min-height:44px;
 .exp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
 .empty{background:var(--panel);border-radius:14px;padding:28px 20px;display:grid;gap:12px;justify-items:start}
 nav{position:fixed;inset:auto 0 0;background:var(--deep);z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}
-nav div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav div{max-width:640px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 nav a{color:#c9dfe0;text-decoration:none;text-align:center;padding:12px 2px;min-height:60px;font-weight:600;font-size:15px;display:grid;justify-items:center;gap:3px}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current]{color:#fff;background:#1b5a69}
@@ -63,6 +64,23 @@ dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding
 dialog::backdrop{background:#04161bcc}
 form{display:grid;gap:12px}
 #msg{position:fixed;left:16px;right:16px;bottom:78px;margin:auto;max-width:480px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;z-index:9}#msg[hidden]{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.su-mappa{padding-bottom:0;overflow:hidden}.su-mappa main{max-width:none;padding:0}.su-mappa #state{display:none}
+#s-cerca:not([hidden]){display:flex;flex-direction:column;height:calc(100dvh - 72px - env(safe-area-inset-bottom,0px))}
+.cmd{padding:10px max(12px,2vw) 8px;display:grid;gap:8px;width:100%;max-width:1080px;margin:auto}
+.cmd1,.date{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 14px}.date{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#bu{padding:0;border:0;accent-color:var(--btn);background:none}
+.date button{display:grid;justify-items:start;justify-content:start;text-align:left;padding:5px 12px;line-height:1.25;border:2px solid transparent}.date span{font-size:14px;font-weight:500;color:var(--soft)}.date [aria-pressed=true]{border-color:var(--btn)}
+.tlw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px}.tlw>button{padding:0;width:32px;font-size:22px}
+#tl{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}#tl::-webkit-scrollbar{display:none}
+.mese{flex:none}.mese>span{position:sticky;left:4px;font-size:14px;font-weight:600;padding:0 6px;display:inline-block}.mese>span::first-letter{text-transform:uppercase}.mese>div{display:flex;border-bottom:2px solid var(--line)}
+#tl button{flex:none;width:44px;min-height:48px;padding:2px 0;background:none;color:var(--ink);border-radius:0;display:grid;line-height:1.15;align-content:center;justify-items:center}#tl i{font-style:normal;font-size:13px;font-weight:500;color:var(--soft)}
+#tl .we{color:var(--hot)}#tl .in{background:var(--panel)}#tl .sel{background:var(--btn);color:#fff;border-radius:10px}#tl .sel i{color:#fff}
+.mw{position:relative;flex:1;min-height:0;background:#0a2630}#mappa{position:absolute;inset:0;font:inherit}
+.info{position:absolute;left:10px;top:10px;max-width:calc(100% - 70px);background:var(--bg);border-radius:10px;padding:6px 12px;display:grid;font-size:15px;line-height:1.3;pointer-events:none}.info span{font-size:14px;color:var(--soft)}.info span:empty{display:none}
+.bolla{display:grid;justify-items:center;min-height:0;padding:4px 10px;background:#fff;color:#10292f;line-height:1.15;border-radius:10px;box-shadow:0 2px 6px #0a263066;font-size:16px;white-space:nowrap}.bolla span{font-size:13px;font-weight:500}.bolla.min{background:var(--btn);color:#fff;z-index:2}
+#sch{position:absolute;left:8px;right:8px;bottom:8px;max-width:480px;margin:auto;max-height:calc(100% - 16px);overflow:auto;background:var(--bg);border-radius:14px;padding:16px;display:grid;gap:10px;box-shadow:0 4px 18px #0a263088;z-index:3}#sch[hidden]{display:none}#sch h3{padding-right:40px}#sch>.x{position:absolute;right:4px;top:4px;font-size:24px}#sch .tot{border-top:1px solid var(--line);padding-top:8px}
+.maplibregl-ctrl-attrib{font-size:13px;color:#10292f}.maplibregl-ctrl-attrib summary{min-height:0;padding:0}.maplibregl-ctrl-group button{padding:0;border-radius:0;min-height:0;width:44px;height:44px}
 @media(max-width:640px){header{display:flex;flex-direction:column;background:#0c3440}header>svg{position:static;order:2;height:270px;margin-top:-34px}header .wrap{min-height:0;width:100%;z-index:1;padding-bottom:0}header p{max-width:none}header h1{max-width:none}.ev{grid-template-columns:72px minmax(0,1fr)}.ev .cost{grid-column:2;text-align:left;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}.more{margin-left:-90px}.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters>:first-child{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}.date .num{font-size:28px}form .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style></head><body>
 <header id="hero">
@@ -86,6 +104,11 @@ form{display:grid;gap:12px}
 <label>Tipo<select id="kind"><option value="">Tutti</option><option>Cielo</option><option>Natura</option><option>Medioevo</option><option>Tradizioni</option></select></label>
 <label>Ordina per<select id="sort"><option value="d">Data</option><option value="c">Costo</option><option value="b">Urgenza</option></select></label></div>
 <div id="evs"></div></section>
+<section id="s-cerca" hidden><h2 class="vh">Cerca sul mappamondo</h2>
+<div class="cmd"><div class="cmd1"><label>Parto da<select id="da"></select></label><label><span>Budget massimo: <b id="bv">nessun limite</b></span><input id="bu" type="range" min="25" max="2000" step="25" value="2000"></label></div>
+<div class="date"><button id="d-a" class="alt"></button><button id="d-r" class="alt"></button></div>
+<div class="tlw"><button id="tl-" class="alt" aria-label="Date precedenti">‹</button><div id="tl" tabindex="-1"></div><button id="tl+" class="alt" aria-label="Date successive">›</button></div></div>
+<div class="mw"><div id="mappa"></div><div class="info"><b id="liv"></b><span id="mst" role="status"></span></div><div id="sch" hidden></div></div></section>
 <section id="s-viaggi" hidden><div class="top"><h2>I miei viaggi</h2><button data-do="newtrip">Nuovo viaggio</button></div><div id="trips"></div></section>
 <section id="s-spese" hidden><div class="top"><h2>Spese</h2><button data-do="newexp">Aggiungi spesa</button></div><div id="exps"></div></section>
 <section id="s-avvisi" hidden><div class="top"><h2>Prezzi e avvisi</h2></div><p class="muted" style="margin-bottom:12px">I voli si aggiornano da soli circa ogni ora e anche quando apri l'app. Gli alloggi non si aggiornano: apri il link per il prezzo di oggi.</p><div class="acts" style="align-items:center;margin-bottom:14px"><button id="go">Aggiorna i voli</button><span id="gost" class="muted" role="status"></span></div><div id="deals"></div>
@@ -98,6 +121,7 @@ form{display:grid;gap:12px}
 </main>
 <nav aria-label="Sezioni"><div>
 <a href="#eventi"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M4 7h3l2-3h6l2 3h3v13H4z"/></svg>Eventi</a>
+<a href="#cerca"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9z"/></svg>Cerca</a>
 <a href="#viaggi"><svg viewBox="0 0 24 24"><path d="M9 4 3 7v13l6-3 6 3 6-3V4l-6 3zM9 4v13M15 7v13"/></svg>Viaggi</a>
 <a href="#spese"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6M9 12h6"/></svg>Spese</a>
 <a href="#avvisi"><svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 21h4"/></svg>Avvisi</a></div></nav>
@@ -194,8 +218,11 @@ function rSet(){const s=D.set,m={air:'p-air',people:'p-people',max:'p-max',year:
 const all=()=>{rEv();rTrip();rExp();rDeal();rSet()};
 let tm;function say(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('msg').hidden=true,3500)}
 async function save(fn,ok){if(!db){say('Dati non raggiungibili: non ho salvato.');return false}try{await fn();if(ok)say(ok);return true}catch(e){say('Non sono riuscito a salvare. Riprova.');return false}}
-const views=['eventi','viaggi','spese','avvisi'];
-function route(){let h=location.hash.slice(1);if(!views.includes(h))h='eventi';views.forEach(v=>$('s-'+v).hidden=v!==h);$('hero').hidden=h!=='eventi';$('hero').style.display=h==='eventi'?'':'none';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+const views=['eventi','cerca','viaggi','spese','avvisi'];
+let mappa=null;
+function apriMappa(){if(mappa){mappa.then(m=>m?.rivedi());return}
+ mappa=import('./mappa.js').then(async m=>{await m.avvia({ppl,air:()=>D.set.air,max:()=>n(D.set.max),viaggio:t=>tripForm(t)});return m}).catch(e=>{console.error(e);$('mst').textContent='Il mappamondo non si è aperto. Controlla la connessione e riapri la pagina.';mappa=null})}
+function route(){let h=location.hash.slice(1);if(!views.includes(h))h='eventi';views.forEach(v=>$('s-'+v).hidden=v!==h);$('hero').hidden=h!=='eventi';document.body.classList.toggle('su-mappa',h==='cerca');if(h==='cerca')apriMappa();$('hero').style.display=h==='eventi'?'':'none';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 $('bud').innerHTML=Object.entries(CATS).map(([k,l])=>`<label>${l}<input id="b-${k}" type="number" min="0" step="1" inputmode="numeric"></label>`).join('');
 $('e-cat').innerHTML=Object.entries(CATS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('');

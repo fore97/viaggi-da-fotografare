@@ -8,7 +8,7 @@ export const origini = t => [...new Set((t || '').toUpperCase().split(/[^A-Z]+/)
 
 // Su GitHub il programma si presenta con un nome proprio: Kiwi.com rifiuta spesso le ricerche anonime.
 const CHI = typeof window === 'undefined' ? { 'user-agent': 'trip-price-check/1.0' } : {};
-async function search(args) {
+export async function cerca(args) {
   const r = await fetch('https://mcp.kiwi.com', {
     method: 'POST', signal: AbortSignal.timeout(60000),
     headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...CHI },
@@ -34,9 +34,9 @@ export function lavori(events, names, seen) {
 export async function volo({ e, o, dep, ret }, pausa) {
   const args = { flyFrom: CERCA[o] || o, flyTo: e.iata, departureDate: it(dep), returnDate: it(ret), adults: 1, currency: 'EUR' };
   const good = i => i.price > 0 && i.outbound?.to === e.iata && (!e.arriveBy || i.outbound.arrivalTime.slice(0, 10) <= e.arriveBy);
-  const first = await search({ ...args, one_for_city: true });
+  const first = await cerca({ ...args, one_for_city: true });
   let f = first.find(good);
-  if (!f && first.length) { await wait(pausa); f = (await search(args)).filter(good).sort((a, b) => a.price - b.price)[0]; }
+  if (!f && first.length) { await wait(pausa); f = (await cerca(args)).filter(good).sort((a, b) => a.price - b.price)[0]; }
   if (!f) return null;
   const s = f.outbound.stops + (f.inbound?.stops || 0), at = adesso();
   return { eventId: e.id, kind: 'volo', origin: o, amount: f.price, source: 'Kiwi.com', at, seen: at,
