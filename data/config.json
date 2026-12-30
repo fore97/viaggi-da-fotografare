@@ -1,1 +1,6 @@
-{"origins": ["Bologna"], "keep": 30}
+{
+ "origins": ["Bologna"],
+ "keep": 30,
+ "perRun": 24,
+ "avvisi": ["Fotografia"]
+}

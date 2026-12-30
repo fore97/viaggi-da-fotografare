@@ -1,5 +1,43 @@
 [
  {
+  "id": "mamuthones",
+  "title": "Mamuthones e fuochi di Sant'Antonio",
+  "place": "Mamoiada, Sardegna",
+  "kind": "Rito",
+  "in": [
+   "Riti e tradizioni",
+   "Fotografia"
+  ],
+  "start": "2027-01-16",
+  "end": "2027-01-18",
+  "sure": true,
+  "why": "Falò in ogni rione e la prima uscita dell'anno dei Mamuthones, con maschere nere, pelli e campanacci.",
+  "shots": [
+   "16 gennaio: la benedizione e l'accensione dei fuochi",
+   "17 gennaio, 14:30: la vestizione",
+   "17 gennaio, sera: le danze attorno ai falò"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Serve un'auto da Olbia. Per i ritratti chiedi prima il permesso.",
+  "cost": {
+   "travel": 90,
+   "night": 65,
+   "nights": 2,
+   "day": 30,
+   "local": 70,
+   "extra": 0
+  },
+  "buyBy": "2027-01-03",
+  "url": "https://www.sardegnaturismo.it/it/node/79081",
+  "iata": "OLB",
+  "before": 0,
+  "sleep": "Nuoro"
+ },
+ {
   "id": "carnevale-venezia",
   "title": "Carnevale di Venezia",
   "place": "Venezia",
@@ -31,7 +69,191 @@
   "url": "https://pixidia.com/it/carnevale-venezia-2027-programma/",
   "iata": "",
   "before": -7,
-  "sleep": "Mestre"
+  "sleep": "Mestre",
+  "in": [
+   "Fotografia",
+   "Riti e tradizioni"
+  ]
+ },
+ {
+  "id": "up-helly-aa",
+  "title": "Up Helly Aa, la festa vichinga del fuoco",
+  "place": "Lerwick, Isole Shetland",
+  "kind": "Rito",
+  "in": [
+   "Riti e tradizioni",
+   "Fotografia",
+   "Storia"
+  ],
+  "start": "2027-01-26",
+  "end": "2027-01-26",
+  "sure": true,
+  "why": "Circa mille persone con le torce trascinano una nave vichinga per la città e poi la bruciano.",
+  "shots": [
+   "La marcia del mattino",
+   "La processione con le torce dalle 19:30",
+   "Il rogo della nave"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Viaggio lungo e caro, con posti scarsi: controlla subito gli alloggi. Le feste nelle sale sono quasi tutte private.",
+  "cost": {
+   "travel": 420,
+   "night": 130,
+   "nights": 3,
+   "day": 50,
+   "local": 30,
+   "extra": 0
+  },
+  "buyBy": "2027-01-03",
+  "url": "https://www.shetland.org/visit/events/lerwick-uha",
+  "iata": "LSI",
+  "before": 1,
+  "sleep": "Lerwick"
+ },
+ {
+  "id": "arte-povera-bologna",
+  "title": "Arte Povera 1967/2027",
+  "place": "Bologna, Palazzo Fava",
+  "kind": "Mostra",
+  "in": [
+   "Arte e mostre"
+  ],
+  "start": "2027-01-28",
+  "end": "2027-05-30",
+  "sure": true,
+  "why": "Gli anni di nascita dell'Arte Povera, a sessant'anni dal nome. È sotto casa: nessun viaggio da pagare.",
+  "shots": [
+   "Le opere degli anni di fondazione",
+   "Nello stesso giorno, i portici e il centro"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Costo del biglietto stimato.",
+  "cost": {
+   "travel": 0,
+   "night": 0,
+   "nights": 0,
+   "day": 15,
+   "local": 0,
+   "extra": 15
+  },
+  "buyBy": "2027-05-20",
+  "url": "https://www.panorama.it/tempo-libero/cultura/9-mostre-da-non-perdere-nel-2027-in-italia-e-in-europa",
+  "iata": "",
+  "before": 0,
+  "sleep": "Bologna"
+ },
+ {
+  "id": "ysl-vienna",
+  "title": "Yves Saint Laurent e la fotografia",
+  "place": "Vienna, Foto Arsenal",
+  "kind": "Mostra",
+  "in": [
+   "Fotografia",
+   "Arte e mostre"
+  ],
+  "start": "2027-01-30",
+  "end": "2027-05-23",
+  "sure": true,
+  "why": "Come la fotografia ha costruito l'immagine di Yves Saint Laurent in quarant'anni di moda.",
+  "shots": [
+   "Le stampe dei grandi fotografi di moda",
+   "Vienna all'ora blu"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Date del viaggio proposte: fine febbraio, bassa stagione. Biglietto stimato.",
+  "cost": {
+   "travel": 90,
+   "night": 75,
+   "nights": 2,
+   "day": 40,
+   "local": 15,
+   "extra": 12
+  },
+  "buyBy": "2027-01-31",
+  "url": "https://www.merian.de/europa/kunstausstellungen-2027",
+  "iata": "VIE",
+  "before": -27,
+  "sleep": "Vienna"
+ },
+ {
+  "id": "frida-basilea",
+  "title": "Frida Kahlo alla Fondation Beyeler",
+  "place": "Riehen, Basilea, Svizzera",
+  "kind": "Mostra",
+  "in": [
+   "Arte e mostre"
+  ],
+  "start": "2027-01-31",
+  "end": "2027-05-17",
+  "sure": true,
+  "why": "La prima grande retrospettiva svizzera su Frida Kahlo, con oltre 55 dipinti.",
+  "shots": [
+   "I 55 dipinti",
+   "Il museo di Renzo Piano e il suo parco"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Prenota l'orario. Date del viaggio proposte: metà marzo, per volare con meno richiesta. Biglietto stimato.",
+  "cost": {
+   "travel": 110,
+   "night": 120,
+   "nights": 1,
+   "day": 50,
+   "local": 10,
+   "extra": 30
+  },
+  "buyBy": "2027-02-10",
+  "url": "https://www.merian.de/europa/kunstausstellungen-2027",
+  "iata": "BSL",
+  "before": -44,
+  "sleep": "Basilea"
+ },
+ {
+  "id": "hokusai-modena",
+  "title": "Hokusai e il suo tempo",
+  "place": "Modena, Palazzo dei Musei",
+  "kind": "Mostra",
+  "in": [
+   "Arte e mostre"
+  ],
+  "start": "2027-02-01",
+  "end": "2027-06-30",
+  "sure": true,
+  "why": "Hokusai a mezz'ora di treno da Bologna, con La grande onda in prestito da Cracovia.",
+  "shots": [
+   "La grande onda",
+   "Il confronto con gli altri artisti dell'epoca"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Biglietto stimato.",
+  "cost": {
+   "travel": 10,
+   "night": 0,
+   "nights": 0,
+   "day": 20,
+   "local": 0,
+   "extra": 15
+  },
+  "buyBy": "2027-06-20",
+  "url": "https://www.panorama.it/tempo-libero/cultura/9-mostre-da-non-perdere-nel-2027-in-italia-e-in-europa",
+  "iata": "",
+  "before": 0,
+  "sleep": "Modena"
  },
  {
   "id": "busojaras",
@@ -65,7 +287,81 @@
   "url": "https://pixidia.com/it/busojaras-mohacs-2027-carnevale-maschere-ungheria/",
   "iata": "BUD",
   "before": -2,
-  "sleep": "Mohács"
+  "sleep": "Mohács",
+  "in": [
+   "Fotografia",
+   "Riti e tradizioni"
+  ]
+ },
+ {
+  "id": "arte-fiera",
+  "title": "Arte Fiera e ART CITY",
+  "place": "Bologna, BolognaFiere",
+  "kind": "Fiera",
+  "in": [
+   "Arte e mostre"
+  ],
+  "start": "2027-02-05",
+  "end": "2027-02-07",
+  "sure": true,
+  "why": "Cinquantesima edizione, con 216 espositori. In quei giorni anche la città si riempie di mostre con ART CITY, che parte dal 4 febbraio.",
+  "shots": [
+   "La sezione \"Viaggio in Italia\", con opere su carta",
+   "ART CITY in centro la sera",
+   "La visita guidata delle 17"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Biglietto di un giorno 27 €, con il 25% di sconto fino al 6 gennaio. Venerdì si entra da mezzogiorno.",
+  "cost": {
+   "travel": 0,
+   "night": 0,
+   "nights": 0,
+   "day": 20,
+   "local": 5,
+   "extra": 27
+  },
+  "buyBy": "2027-01-06",
+  "url": "https://pixidia.com/en/arte-fiera-art-city-bologna-2027/",
+  "iata": "",
+  "before": 0,
+  "sleep": "Bologna"
+ },
+ {
+  "id": "slow-wine",
+  "title": "Slow Wine Fair",
+  "place": "Bologna, BolognaFiere",
+  "kind": "Fiera",
+  "in": [
+   "Cibo e vino"
+  ],
+  "start": "2027-02-21",
+  "end": "2027-02-23",
+  "sure": true,
+  "why": "Vini buoni, puliti e giusti da assaggiare con chi li produce, a casa tua.",
+  "shots": [
+   "Gli assaggi con i produttori"
+  ],
+  "shotDays": [
+   null
+  ],
+  "tip": "Controlla sul sito ufficiale in quali giorni entra il pubblico. Prezzo stimato.",
+  "cost": {
+   "travel": 0,
+   "night": 0,
+   "nights": 0,
+   "day": 10,
+   "local": 5,
+   "extra": 35
+  },
+  "buyBy": "2027-02-10",
+  "url": "https://www.bolognawelcome.com/it/eventi/fiere/slow-wine-fair",
+  "iata": "",
+  "before": 0,
+  "sleep": "Bologna"
  },
  {
   "id": "aurora-tromso",
@@ -99,7 +395,45 @@
   "url": "https://tripprof.com/it/blog/northern-lights-2026-trip-cost-guide/",
   "iata": "TOS",
   "before": 0,
-  "sleep": "Tromsø"
+  "sleep": "Tromsø",
+  "in": [
+   "Fotografia"
+  ]
+ },
+ {
+  "id": "velazquez-roma",
+  "title": "Velázquez e l'Italia",
+  "place": "Roma, Palazzo Barberini",
+  "kind": "Mostra",
+  "in": [
+   "Arte e mostre"
+  ],
+  "start": "2027-03-11",
+  "end": "2027-07-11",
+  "sure": true,
+  "why": "Oltre 30 opere sui legami di Velázquez con l'Italia, tra prestiti e capolavori dei musei italiani.",
+  "shots": [
+   "I prestiti dall'estero",
+   "La vicina Galleria Borghese, da prenotare a parte"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Un treno prenotato presto costa meno. In settimana c'è meno folla. Biglietto stimato.",
+  "cost": {
+   "travel": 60,
+   "night": 85,
+   "nights": 1,
+   "day": 35,
+   "local": 10,
+   "extra": 18
+  },
+  "buyBy": "2027-04-01",
+  "url": "https://www.panorama.it/tempo-libero/cultura/9-mostre-da-non-perdere-nel-2027-in-italia-e-in-europa",
+  "iata": "",
+  "before": -40,
+  "sleep": "Roma"
  },
  {
   "id": "fallas",
@@ -133,7 +467,11 @@
   "url": "https://www.visitvalencia.com/agenda-valencia/programa-de-fallas-2027",
   "iata": "VLC",
   "before": -1,
-  "sleep": "Valencia"
+  "sleep": "Valencia",
+  "in": [
+   "Fotografia",
+   "Riti e tradizioni"
+  ]
  },
  {
   "id": "settimana-santa-siviglia",
@@ -167,7 +505,207 @@
   "url": "https://tripprof.com/es/blog/seville-holy-week-2027-cost-guide/",
   "iata": "SVQ",
   "before": 0,
-  "sleep": "Siviglia"
+  "sleep": "Siviglia",
+  "in": [
+   "Fotografia",
+   "Riti e tradizioni"
+  ]
+ },
+ {
+  "id": "misteri-trapani",
+  "title": "Processione dei Misteri",
+  "place": "Trapani, Sicilia",
+  "kind": "Rito",
+  "in": [
+   "Riti e tradizioni",
+   "Fotografia"
+  ],
+  "start": "2027-03-26",
+  "end": "2027-03-27",
+  "sure": true,
+  "why": "I gruppi scultorei dei Misteri portati a spalla per le strade dal Venerdì Santo al giorno dopo.",
+  "shots": [
+   "L'uscita del venerdì pomeriggio",
+   "I volti dei portatori di notte",
+   "Il rientro all'alba del sabato"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Se i voli per Trapani sono cari, guarda anche Palermo e il pullman.",
+  "cost": {
+   "travel": 100,
+   "night": 75,
+   "nights": 2,
+   "day": 35,
+   "local": 20,
+   "extra": 0
+  },
+  "buyBy": "2027-01-31",
+  "url": "https://www.visititaly.eu/exhibitions-events-and-shows/events-in-italy-2027",
+  "iata": "TPS",
+  "before": 0,
+  "sleep": "Trapani"
+ },
+ {
+  "id": "cranes-hornborga",
+  "title": "Danza delle gru",
+  "place": "Lago Hornborga, Svezia",
+  "kind": "Animali selvatici",
+  "in": [
+   "Animali selvatici",
+   "Fotografia"
+  ],
+  "start": "2027-04-03",
+  "end": "2027-04-06",
+  "sure": true,
+  "why": "Migliaia di gru si fermano sui prati attorno al lago e ballano. Il massimo è di solito a inizio aprile.",
+  "shots": [
+   "Le gru nella nebbia all'alba",
+   "Una coppia che balla, con un teleobiettivo",
+   "Gli stormi in arrivo al tramonto"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Porta un teleobiettivo da almeno 400 mm.",
+  "cost": {
+   "travel": 110,
+   "night": 85,
+   "nights": 3,
+   "day": 45,
+   "local": 110,
+   "extra": 0
+  },
+  "buyBy": "2027-02-10",
+  "url": "https://www.vastsverige.com/en/falkoping/produkter/trandansen-vid-hornborgasjon/",
+  "iata": "GOT",
+  "before": 0,
+  "sleep": "Falköping",
+  "spot": true,
+  "season": "Fine marzo e aprile",
+  "how": "Volo per Göteborg, poi circa 150 km in auto. In alternativa treno fino a Falköping o Skövde, a una ventina di chilometri, e taxi. Il punto è Trandansen, dove c'è molto parcheggio.",
+  "rules": "Resta nelle aree di osservazione: le gru si spaventano facilmente.",
+  "dest": "Trandansen, Falköping, Svezia"
+ },
+ {
+  "id": "fenicotteri-comacchio",
+  "title": "Fenicotteri delle Valli di Comacchio",
+  "place": "Comacchio, Delta del Po",
+  "kind": "Animali selvatici",
+  "in": [
+   "Animali selvatici",
+   "Fotografia"
+  ],
+  "start": "2027-04-17",
+  "end": "2027-04-18",
+  "sure": true,
+  "why": "I fenicotteri vivono e nidificano a poco più di un'ora da Bologna. È il posto più economico della lista.",
+  "shots": [
+   "I fenicotteri con i casoni sullo sfondo",
+   "I riflessi all'alba",
+   "Il decollo di un gruppo"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Tra marzo e ottobre ci sono anche le barche nelle valli. Una bici aiuta molto.",
+  "cost": {
+   "travel": 20,
+   "night": 0,
+   "nights": 0,
+   "day": 25,
+   "local": 10,
+   "extra": 0
+  },
+  "buyBy": "2027-04-10",
+  "url": "https://www.birdingplaces.eu/sv/birdingplaces/italy/valli-e-salina-di-comacchio",
+  "iata": "",
+  "before": 0,
+  "sleep": "Comacchio",
+  "spot": true,
+  "season": "Tutto l'anno, meglio in primavera e autunno",
+  "how": "In auto da Bologna circa un'ora e un quarto. Con i mezzi: treno per Ferrara e poi autobus 331, circa un'ora e tre quarti. Dalla Stazione Foce si cammina sull'argine fino alle saline.",
+  "rules": "Resta sugli argini e sui sentieri, soprattutto in primavera quando nidificano.",
+  "dest": "Stazione Foce, Comacchio"
+ },
+ {
+  "id": "sant-jordi",
+  "title": "Sant Jordi, libri e rose",
+  "place": "Barcellona, Spagna",
+  "kind": "Festa",
+  "in": [
+   "Fumetti, giochi e libri",
+   "Riti e tradizioni",
+   "Fotografia"
+  ],
+  "start": "2027-04-23",
+  "end": "2027-04-23",
+  "sure": true,
+  "why": "Ogni 23 aprile la città si riempie di bancarelle di libri e di rose.",
+  "shots": [
+   "La Rambla e Passeig de Gràcia la mattina",
+   "Le rose sui balconi"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "È gratis e nel 2027 cade di venerdì: ci esce un fine settimana.",
+  "cost": {
+   "travel": 80,
+   "night": 95,
+   "nights": 2,
+   "day": 40,
+   "local": 15,
+   "extra": 0
+  },
+  "buyBy": "2027-02-28",
+  "url": "https://www.barcelona.cat/culturapopular/en/festivals-and-traditions/sant-jordi",
+  "iata": "BCN",
+  "before": 0,
+  "sleep": "Barcellona"
+ },
+ {
+  "id": "comicon-napoli",
+  "title": "COMICON Napoli",
+  "place": "Napoli",
+  "kind": "Fiera",
+  "in": [
+   "Fumetti, giochi e libri"
+  ],
+  "start": "2027-04-29",
+  "end": "2027-05-02",
+  "sure": true,
+  "why": "Fumetti, cosplay e serie: una delle fiere più grandi d'Italia.",
+  "shots": [
+   "I cosplayer",
+   "Napoli la sera"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "I biglietti di solito finiscono presto. Prezzo stimato.",
+  "cost": {
+   "travel": 70,
+   "night": 75,
+   "nights": 2,
+   "day": 30,
+   "local": 10,
+   "extra": 20
+  },
+  "buyBy": "2027-03-01",
+  "url": "https://www.napolike.com/comicon-2027-quando-ci-sara-date-e-cosa-aspettarsi",
+  "iata": "",
+  "before": 0,
+  "sleep": "Napoli"
  },
  {
   "id": "calendimaggio",
@@ -201,7 +739,83 @@
   "url": "https://www.umbriatourism.it/en/-/calendimaggio-event",
   "iata": "",
   "before": -1,
-  "sleep": "Assisi"
+  "sleep": "Assisi",
+  "in": [
+   "Fotografia",
+   "Storia"
+  ]
+ },
+ {
+  "id": "motor-valley",
+  "title": "Motor Valley Fest",
+  "place": "Modena",
+  "kind": "Festival",
+  "in": [
+   "Motori e bici"
+  ],
+  "start": "2027-05-06",
+  "end": "2027-05-09",
+  "sure": true,
+  "why": "Ferrari, Lamborghini, Maserati e le altre, nelle strade di Modena.",
+  "shots": [
+   "Le auto in centro",
+   "I dettagli delle carrozzerie all'ora blu"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Mezz'ora di treno da Bologna. Il programma non era ancora uscito.",
+  "cost": {
+   "travel": 10,
+   "night": 0,
+   "nights": 0,
+   "day": 25,
+   "local": 0,
+   "extra": 0
+  },
+  "buyBy": "2027-05-01",
+  "url": "https://motori.quotidiano.net/motor-valley-fest/motor-valley-fest-2027.htm",
+  "iata": "",
+  "before": 0,
+  "sleep": "Modena"
+ },
+ {
+  "id": "biennale-architettura",
+  "title": "Biennale Architettura",
+  "place": "Venezia, Giardini e Arsenale",
+  "kind": "Mostra",
+  "in": [
+   "Arte e mostre"
+  ],
+  "start": "2027-05-08",
+  "end": "2027-11-21",
+  "sure": true,
+  "why": "La ventesima edizione, intitolata Do Architecture. Il biglietto vale una visita per sede, quindi si riesce a fare in giornata da Bologna.",
+  "shots": [
+   "L'Arsenale la mattina presto",
+   "I padiglioni nazionali ai Giardini",
+   "Le sedi gratuite in giro per la città"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Biglietto a 24 € fino al 31 marzo, poi 30 €. Chiusa quasi tutti i lunedì.",
+  "cost": {
+   "travel": 35,
+   "night": 0,
+   "nights": 0,
+   "day": 30,
+   "local": 10,
+   "extra": 24
+  },
+  "buyBy": "2027-03-31",
+  "url": "https://www.labiennale.org/en/architecture/2027/information",
+  "iata": "",
+  "before": -10,
+  "sleep": "Venezia"
  },
  {
   "id": "kattenstoet",
@@ -233,7 +847,164 @@
   "url": "https://en.wikipedia.org/wiki/Kattenstoet",
   "iata": "CRL",
   "before": 1,
-  "sleep": "Ypres"
+  "sleep": "Ypres",
+  "in": [
+   "Fotografia",
+   "Riti e tradizioni"
+  ]
+ },
+ {
+  "id": "salone-libro",
+  "title": "Salone del Libro",
+  "place": "Torino, Lingotto",
+  "kind": "Fiera",
+  "in": [
+   "Fumetti, giochi e libri"
+  ],
+  "start": "2027-05-13",
+  "end": "2027-05-17",
+  "sure": true,
+  "why": "Editori, incontri e autori per cinque giorni.",
+  "shots": [
+   "Gli incontri con gli autori",
+   "Gli editori piccoli"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Possibile anche in giornata con il treno veloce. Prezzo stimato.",
+  "cost": {
+   "travel": 60,
+   "night": 80,
+   "nights": 1,
+   "day": 35,
+   "local": 5,
+   "extra": 20
+  },
+  "buyBy": "2027-04-10",
+  "url": "https://www.salonelibro.it/eng.html",
+  "iata": "",
+  "before": 0,
+  "sleep": "Torino"
+ },
+ {
+  "id": "ceri-gubbio",
+  "title": "Festa dei Ceri",
+  "place": "Gubbio, Umbria",
+  "kind": "Rito",
+  "in": [
+   "Riti e tradizioni",
+   "Fotografia"
+  ],
+  "start": "2027-05-15",
+  "end": "2027-05-15",
+  "sure": true,
+  "why": "Tre strutture di legno da quasi 400 chili portate di corsa fino in cima al monte.",
+  "shots": [
+   "L'alzata in Piazza Grande",
+   "La corsa delle 18 nei vicoli",
+   "La folla dall'alto"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Arriva presto: la piazza si riempie. Per i vicoli serve un grandangolo.",
+  "cost": {
+   "travel": 45,
+   "night": 80,
+   "nights": 1,
+   "day": 35,
+   "local": 0,
+   "extra": 0
+  },
+  "buyBy": "2027-03-15",
+  "url": "https://www.umbriatourism.it/en/-/festa-dei-ceri",
+  "iata": "",
+  "before": 0,
+  "sleep": "Gubbio"
+ },
+ {
+  "id": "mille-miglia",
+  "title": "1000 Miglia del centenario",
+  "place": "Modena e altre città",
+  "kind": "Gara",
+  "in": [
+   "Motori e bici",
+   "Fotografia",
+   "Storia"
+  ],
+  "start": "2027-05-24",
+  "end": "2027-05-29",
+  "sure": true,
+  "why": "Auto d'epoca su strada per i cento anni della corsa. Il 25 maggio passa da Reggio Emilia e si ferma a Modena.",
+  "shots": [
+   "L'arrivo serale a Modena il 25 maggio",
+   "Le auto in curva sui passi della Raticosa e della Futa",
+   "I ritratti degli equipaggi"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Per i passi dell'Appennino serve l'auto, e bisogna arrivare prima delle chiusure. Non paghi nulla per guardare.",
+  "cost": {
+   "travel": 15,
+   "night": 0,
+   "nights": 0,
+   "day": 25,
+   "local": 0,
+   "extra": 0
+  },
+  "buyBy": "2027-05-15",
+  "url": "https://motori.quotidiano.net/motor-valley-fest/1000-miglia-2027.htm",
+  "iata": "",
+  "before": -1,
+  "sleep": "Modena"
+ },
+ {
+  "id": "lince-andujar",
+  "title": "Lince iberica",
+  "place": "Sierra de Andújar, Spagna",
+  "kind": "Animali selvatici",
+  "in": [
+   "Animali selvatici",
+   "Fotografia"
+  ],
+  "start": "2027-05-27",
+  "end": "2027-05-30",
+  "sure": true,
+  "why": "Uno dei pochi posti al mondo dove vedere la lince iberica libera, dai belvedere lungo una strada pubblica.",
+  "shots": [
+   "La lince tra i massi con la prima luce",
+   "I cervi e i rapaci mentre aspetti"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Non è garantita: calcola almeno due giorni pieni, all'alba e nel tardo pomeriggio. Esistono capanni a pagamento su tenute private.",
+  "cost": {
+   "travel": 130,
+   "night": 65,
+   "nights": 3,
+   "day": 40,
+   "local": 120,
+   "extra": 0
+  },
+  "buyBy": "2027-03-31",
+  "url": "https://www.thewildlifediaries.com/iberian-lynx-in-sierra-de-andujar-natural-park/",
+  "iata": "SVQ",
+  "before": 0,
+  "sleep": "Andújar",
+  "spot": true,
+  "season": "Fine maggio e inizio giugno, con i cuccioli",
+  "how": "Volo per Siviglia e auto a noleggio. Da Andújar segui la JH-5002 e poi gira a sinistra sulla strada sterrata di La Lancha: circa 6 km lenti fino ai belvedere.",
+  "rules": "Resta sulla strada e nei belvedere: attorno sono quasi tutte tenute private. Niente richiami e niente cibo.",
+  "dest": "Mirador de La Lancha, Andújar, Spagna"
  },
  {
   "id": "belgioioso",
@@ -267,7 +1038,239 @@
   "url": "https://www.mentelocale.it/pavia/126731-belgioioso-medievale-2026-rievocazione-storica-con-spettacoli-giochi-cibo-e-mercato.htm",
   "iata": "",
   "before": 0,
-  "sleep": "Belgioioso"
+  "sleep": "Belgioioso",
+  "in": [
+   "Fotografia",
+   "Storia"
+  ]
+ },
+ {
+  "id": "cantine-aperte",
+  "title": "Cantine Aperte",
+  "place": "Colli Bolognesi e tutta Italia",
+  "kind": "Festa",
+  "in": [
+   "Cibo e vino"
+  ],
+  "start": "2027-05-29",
+  "end": "2027-05-30",
+  "sure": false,
+  "why": "Le cantine aprono al pubblico con visite e assaggi. Puoi restare sui colli vicino a Bologna.",
+  "shots": [
+   "Le vigne la mattina presto",
+   "Gli assaggi in cantina"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Si tiene di solito nell'ultimo fine settimana di maggio: le date 2027 sono una mia previsione. Prezzo stimato.",
+  "cost": {
+   "travel": 15,
+   "night": 0,
+   "nights": 0,
+   "day": 25,
+   "local": 0,
+   "extra": 20
+  },
+  "buyBy": "2027-05-20",
+  "url": "https://moveo.telepass.com/cantine-aperte-evento/",
+  "iata": "",
+  "before": 0,
+  "sleep": "Bologna"
+ },
+ {
+  "id": "primavera-sound",
+  "title": "Primavera Sound",
+  "place": "Barcellona, Spagna",
+  "kind": "Festival",
+  "in": [
+   "Musica"
+  ],
+  "start": "2027-06-03",
+  "end": "2027-06-05",
+  "sure": true,
+  "why": "Tre giorni di concerti davanti al mare.",
+  "shots": [
+   "I concerti al tramonto",
+   "Barcellona di giorno"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Costo calcolato con un biglietto giornaliero da 135 €. L'abbonamento partiva da 350 €.",
+  "cost": {
+   "travel": 90,
+   "night": 95,
+   "nights": 2,
+   "day": 40,
+   "local": 15,
+   "extra": 135
+  },
+  "buyBy": "2027-03-01",
+  "url": "https://www.technoairlines.com/blog/european-festivals-2027",
+  "iata": "BCN",
+  "before": 0,
+  "sleep": "Barcellona"
+ },
+ {
+  "id": "puffin-skomer",
+  "title": "Pulcinelle di mare",
+  "place": "Isola di Skomer, Galles",
+  "kind": "Animali selvatici",
+  "in": [
+   "Animali selvatici",
+   "Fotografia"
+  ],
+  "start": "2027-06-08",
+  "end": "2027-06-11",
+  "sure": true,
+  "why": "Le pulcinelle di mare ti passano accanto ai piedi: si fotografano anche senza un grande teleobiettivo.",
+  "shots": [
+   "Una pulcinella con i pesci nel becco",
+   "Il ritratto in controluce",
+   "Le scogliere piene di uccelli"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "La barca costa 48 £ più il 6%, e i posti 2027 sono in vendita dal 1° dicembre: compra prima la barca e poi il volo. Tieni un giorno di riserva per il mare mosso.",
+  "cost": {
+   "travel": 120,
+   "night": 95,
+   "nights": 3,
+   "day": 45,
+   "local": 130,
+   "extra": 60
+  },
+  "buyBy": "2027-01-31",
+  "url": "https://www.pembrokeshire-islands.co.uk/boat-trips/land-on-skomer/",
+  "iata": "BRS",
+  "before": 0,
+  "sleep": "Haverfordwest",
+  "spot": true,
+  "season": "Da metà aprile a luglio",
+  "how": "Volo per Bristol e auto fino a Martin's Haven, da dove parte la barca: 15 minuti di traversata e 4 ore e mezza sull'isola. Il lunedì non si parte.",
+  "rules": "Non uscire mai dai sentieri: sotto ci sono le tane.",
+  "dest": "Martin's Haven, Pembrokeshire"
+ },
+ {
+  "id": "documenta",
+  "title": "documenta 16",
+  "place": "Kassel, Germania",
+  "kind": "Mostra",
+  "in": [
+   "Arte e mostre"
+  ],
+  "start": "2027-06-12",
+  "end": "2027-09-19",
+  "sure": true,
+  "why": "Una delle mostre d'arte contemporanea più importanti al mondo: torna ogni cinque anni e invade la città.",
+  "shots": [
+   "Le opere all'aperto",
+   "Il Fridericianum",
+   "Il parco di Wilhelmshöhe"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Si vola a Francoforte e poi treno. Date del viaggio proposte: inizio settembre. Biglietto stimato.",
+  "cost": {
+   "travel": 110,
+   "night": 95,
+   "nights": 3,
+   "day": 45,
+   "local": 60,
+   "extra": 35
+  },
+  "buyBy": "2027-05-31",
+  "url": "https://documenta.de/en/news/documenta-16-findet-vom-12-juni-bis-zum-19-september-2027-statt",
+  "iata": "FRA",
+  "before": -82,
+  "sleep": "Kassel"
+ },
+ {
+  "id": "orso-finlandia",
+  "title": "Orso bruno da un capanno",
+  "place": "Martinselkonen, Finlandia",
+  "kind": "Animali selvatici",
+  "in": [
+   "Animali selvatici",
+   "Fotografia"
+  ],
+  "start": "2027-06-15",
+  "end": "2027-06-18",
+  "sure": true,
+  "why": "Una notte in un capanno al confine con la Russia, con gli orsi davanti e la luce che non finisce mai. A giugno ci sono i cuccioli.",
+  "shots": [
+   "L'orso riflesso nello stagno",
+   "I cuccioli con la madre",
+   "L'orso tra i fiori di cotone a fine giugno"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Il capanno per fotografi parte da 220 € a notte. È il viaggio più caro della lista.",
+  "cost": {
+   "travel": 280,
+   "night": 90,
+   "nights": 3,
+   "day": 45,
+   "local": 150,
+   "extra": 220
+  },
+  "buyBy": "2027-02-28",
+  "url": "https://www.visitfinland.com/en/product/41005b63-6e7f-470f-a4e2-d25aa9862c0d/bear-photography-at-martinselkonen/",
+  "iata": "KAO",
+  "before": 0,
+  "sleep": "Suomussalmi",
+  "spot": true,
+  "season": "Da aprile ad agosto",
+  "how": "Volo per Kuusamo o Kajaani, di solito con scalo a Helsinki, poi auto a noleggio fino a Suomussalmi. Il centro è in Pirttivaarantie 131.",
+  "rules": "Si resta in silenzio nel capanno dalle 16 alle 7: non si esce per nessun motivo.",
+  "dest": "Martinselkonen Wilds Centre, Suomussalmi"
+ },
+ {
+  "id": "sonar",
+  "title": "Sónar",
+  "place": "Barcellona, Spagna",
+  "kind": "Festival",
+  "in": [
+   "Musica"
+  ],
+  "start": "2027-06-17",
+  "end": "2027-06-19",
+  "sure": true,
+  "why": "Musica elettronica di giorno e di notte.",
+  "shots": [
+   "I live di giorno",
+   "La notte"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Prezzo del biglietto stimato.",
+  "cost": {
+   "travel": 80,
+   "night": 95,
+   "nights": 2,
+   "day": 40,
+   "local": 15,
+   "extra": 120
+  },
+  "buyBy": "2027-03-15",
+  "url": "https://www.technoairlines.com/blog/european-festivals-2027",
+  "iata": "BCN",
+  "before": 0,
+  "sleep": "Barcellona"
  },
  {
   "id": "landshut",
@@ -301,7 +1304,11 @@
   "url": "https://rove.me/to/bavaria/landshut-wedding-landshuter-hochzeit",
   "iata": "MUC",
   "before": 0,
-  "sleep": "Landshut"
+  "sleep": "Landshut",
+  "in": [
+   "Fotografia",
+   "Storia"
+  ]
  },
  {
   "id": "castelluccio",
@@ -335,7 +1342,10 @@
   "url": "https://www.lanazione.it/umbria/fioritura-castelluccio-di-norcia-2026-ci-siamo-parcheggi-navette-orari-e-biglietti-cosa-ce-da-sapere-83d8ec05",
   "iata": "",
   "before": 0,
-  "sleep": "Norcia"
+  "sleep": "Norcia",
+  "in": [
+   "Fotografia"
+  ]
  },
  {
   "id": "palio-siena",
@@ -369,7 +1379,120 @@
   "url": "https://www.italia.it/en/tuscany/siena/things-to-do/event-palio-di-siena",
   "iata": "",
   "before": 1,
-  "sleep": "Siena"
+  "sleep": "Siena",
+  "in": [
+   "Fotografia",
+   "Riti e tradizioni"
+  ]
+ },
+ {
+  "id": "bruna-matera",
+  "title": "Festa della Madonna della Bruna",
+  "place": "Matera, Basilicata",
+  "kind": "Rito",
+  "in": [
+   "Riti e tradizioni",
+   "Fotografia"
+  ],
+  "start": "2027-07-02",
+  "end": "2027-07-02",
+  "sure": true,
+  "why": "Processioni dall'alba e un grande carro di cartapesta che la folla distrugge la sera.",
+  "shots": [
+   "I pastori all'alba",
+   "Il carro in mezzo alla folla",
+   "I fuochi sopra i Sassi"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Si vola a Bari e poi treno o pullman.",
+  "cost": {
+   "travel": 90,
+   "night": 90,
+   "nights": 2,
+   "day": 35,
+   "local": 20,
+   "extra": 0
+  },
+  "buyBy": "2027-05-01",
+  "url": "https://www.visititaly.eu/exhibitions-events-and-shows/events-in-italy-2027",
+  "iata": "BRI",
+  "before": 1,
+  "sleep": "Matera"
+ },
+ {
+  "id": "kappa-futur",
+  "title": "Kappa FuturFestival",
+  "place": "Torino, Parco Dora",
+  "kind": "Festival",
+  "in": [
+   "Musica"
+  ],
+  "start": "2027-07-02",
+  "end": "2027-07-04",
+  "sure": true,
+  "why": "Elettronica sotto le strutture di una vecchia acciaieria.",
+  "shots": [
+   "Parco Dora al tramonto"
+  ],
+  "shotDays": [
+   null
+  ],
+  "tip": "Tre giorni da 180 €. In treno da Bologna.",
+  "cost": {
+   "travel": 60,
+   "night": 80,
+   "nights": 2,
+   "day": 35,
+   "local": 10,
+   "extra": 180
+  },
+  "buyBy": "2027-03-01",
+  "url": "https://www.technoairlines.com/blog/european-festivals-2027",
+  "iata": "",
+  "before": 0,
+  "sleep": "Torino"
+ },
+ {
+  "id": "arles",
+  "title": "Les Rencontres d'Arles",
+  "place": "Arles, Francia",
+  "kind": "Festival",
+  "in": [
+   "Fotografia",
+   "Arte e mostre"
+  ],
+  "start": "2027-07-05",
+  "end": "2027-10-03",
+  "sure": true,
+  "why": "Il festival di fotografia più famoso d'Europa: decine di mostre in chiese, chiostri e capannoni di tutta la città.",
+  "shots": [
+   "Le mostre nelle chiese",
+   "Le proiezioni della settimana di apertura",
+   "La luce della Camargue al tramonto"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Date del viaggio proposte: metà settembre, quando costa meno. Vicino c'è il parco dei fenicotteri di Pont de Gau.",
+  "cost": {
+   "travel": 90,
+   "night": 85,
+   "nights": 2,
+   "day": 40,
+   "local": 25,
+   "extra": 35
+  },
+  "buyBy": "2027-07-15",
+  "url": "https://www.france.fr/fr/evenement/rencontres-darles/",
+  "iata": "MRS",
+  "before": -72,
+  "sleep": "Arles"
  },
  {
   "id": "monteriggioni",
@@ -403,7 +1526,49 @@
   "url": "https://www.visittuscany.com/it/eventi/monteriggioni-di-torri-si-corona/",
   "iata": "",
   "before": 0,
-  "sleep": "Monteriggioni"
+  "sleep": "Monteriggioni",
+  "in": [
+   "Fotografia",
+   "Storia"
+  ]
+ },
+ {
+  "id": "santa-rosalia",
+  "title": "Festino di Santa Rosalia",
+  "place": "Palermo, Sicilia",
+  "kind": "Rito",
+  "in": [
+   "Riti e tradizioni",
+   "Fotografia"
+  ],
+  "start": "2027-07-14",
+  "end": "2027-07-15",
+  "sure": true,
+  "why": "Il carro della santa attraversa il centro nella notte del 14 luglio, poi fuochi sul mare.",
+  "shots": [
+   "Il carro ai Quattro Canti",
+   "I fuochi dal Foro Italico",
+   "I mercati la mattina dopo"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Fa molto caldo: tieni libere le ore centrali.",
+  "cost": {
+   "travel": 100,
+   "night": 70,
+   "nights": 2,
+   "day": 35,
+   "local": 10,
+   "extra": 0
+  },
+  "buyBy": "2027-05-10",
+  "url": "https://www.visititaly.eu/exhibitions-events-and-shows/events-in-italy-2027",
+  "iata": "PMO",
+  "before": 0,
+  "sleep": "Palermo"
  },
  {
   "id": "grunwald",
@@ -437,7 +1602,11 @@
   "url": "https://www.pap.pl/aktualnosci/15-tys-rekonstruktorow-wzielo-udzial-w-inscenizacji-bitwy-pod-grunwaldem-0",
   "iata": "WAW",
   "before": 2,
-  "sleep": "Olsztynek"
+  "sleep": "Olsztynek",
+  "in": [
+   "Fotografia",
+   "Storia"
+  ]
  },
  {
   "id": "eclissi-spagna",
@@ -475,7 +1644,10 @@
   ],
   "why": "A Marbella il buio totale dura 3 minuti e 16 secondi, dalle 10:46. Più a sud dura di più: 4 minuti e 26 ad Algeciras e 4 minuti e 38 a Tarifa, ma lì dormire costa molto.",
   "tip": "Dormi verso Málaga e la mattina spostati a ovest molto presto: a Málaga la totalità dura solo 1 minuto e 49. Aspettati traffico e autobus pieni. Serve un filtro solare davanti all'obiettivo per le fasi parziali: si toglie solo durante la totalità.",
-  "url": "https://www.astronomiavisioncertificada.com/blog/hora-exacta-eclipse-solar-ciudades-espana"
+  "url": "https://www.astronomiavisioncertificada.com/blog/hora-exacta-eclipse-solar-ciudades-espana",
+  "in": [
+   "Fotografia"
+  ]
  },
  {
   "id": "visby",
@@ -509,7 +1681,354 @@
   "url": "https://www.medeltidsveckan.se/en/about-medieval-week",
   "iata": "VBY",
   "before": 0,
-  "sleep": "Visby"
+  "sleep": "Visby",
+  "in": [
+   "Fotografia",
+   "Storia"
+  ]
+ },
+ {
+  "id": "sziget",
+  "title": "Sziget Festival",
+  "place": "Budapest, Ungheria",
+  "kind": "Festival",
+  "in": [
+   "Musica"
+  ],
+  "start": "2027-08-10",
+  "end": "2027-08-14",
+  "sure": true,
+  "why": "Cinque giorni di musica su un'isola del Danubio.",
+  "shots": [
+   "I palchi grandi la sera",
+   "I bagni termali la mattina"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Costo calcolato con l'abbonamento di cinque giorni, da 349 €.",
+  "cost": {
+   "travel": 110,
+   "night": 45,
+   "nights": 5,
+   "day": 30,
+   "local": 20,
+   "extra": 349
+  },
+  "buyBy": "2027-05-01",
+  "url": "https://www.technoairlines.com/blog/european-festivals-2027",
+  "iata": "BUD",
+  "before": 0,
+  "sleep": "Budapest"
+ },
+ {
+  "id": "street-parade",
+  "title": "Street Parade",
+  "place": "Zurigo, Svizzera",
+  "kind": "Festival",
+  "in": [
+   "Musica"
+  ],
+  "start": "2027-08-14",
+  "end": "2027-08-14",
+  "sure": true,
+  "why": "Carri e musica techno attorno al lago, gratis.",
+  "shots": [
+   "I costumi",
+   "Il lago pieno di gente"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "L'ingresso è gratuito, ma dormire a Zurigo costa: valuta il rientro in treno la notte.",
+  "cost": {
+   "travel": 90,
+   "night": 130,
+   "nights": 1,
+   "day": 50,
+   "local": 10,
+   "extra": 0
+  },
+  "buyBy": "2027-06-01",
+  "url": "https://www.technoairlines.com/blog/european-festivals-2027",
+  "iata": "ZRH",
+  "before": 0,
+  "sleep": "Zurigo"
+ },
+ {
+  "id": "gamescom",
+  "title": "gamescom",
+  "place": "Colonia, Germania",
+  "kind": "Fiera",
+  "in": [
+   "Fumetti, giochi e libri"
+  ],
+  "start": "2027-08-23",
+  "end": "2027-08-29",
+  "sure": true,
+  "why": "La fiera di videogiochi più grande d'Europa.",
+  "shots": [
+   "Le prove dei giochi in uscita",
+   "I cosplayer"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "Punta ai giorni aperti al pubblico, verso il fine settimana: il calendario preciso non l'ho trovato. Biglietto stimato.",
+  "cost": {
+   "travel": 90,
+   "night": 110,
+   "nights": 2,
+   "day": 40,
+   "local": 10,
+   "extra": 35
+  },
+  "buyBy": "2027-05-15",
+  "url": "https://games.gg/news/gamescom-2027-dates-confirmed/",
+  "iata": "CGN",
+  "before": -4,
+  "sleep": "Colonia"
+ },
+ {
+  "id": "fenicotteri-camargue",
+  "title": "Fenicotteri della Camargue",
+  "place": "Pont de Gau, Francia",
+  "kind": "Animali selvatici",
+  "in": [
+   "Animali selvatici",
+   "Fotografia"
+  ],
+  "start": "2027-09-15",
+  "end": "2027-09-17",
+  "sure": true,
+  "why": "Centinaia di fenicotteri selvatici a pochi metri da sentieri facili. Si abbina bene al festival di Arles.",
+  "shots": [
+   "I fenicotteri in volo contro il sole basso",
+   "I riflessi rosa al tramonto",
+   "I cavalli bianchi della Camargue"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Ingresso 8,50 € nel 2026. È aperto ogni giorno tranne il 25 dicembre.",
+  "cost": {
+   "travel": 90,
+   "night": 80,
+   "nights": 2,
+   "day": 40,
+   "local": 80,
+   "extra": 9
+  },
+  "buyBy": "2027-07-15",
+  "url": "https://birdingplaces.eu/fr/birdingplaces/france/parc-ornithologique-de-pont-de-gau",
+  "iata": "MRS",
+  "before": 0,
+  "sleep": "Arles",
+  "spot": true,
+  "season": "Tutto l'anno",
+  "how": "Volo per Marsiglia e auto. Il parco è sulla D570, circa 30 km a sud di Arles e 4 km prima di Saintes-Maries-de-la-Mer.",
+  "rules": "Resta sui sentieri e non fare rumore vicino agli stagni.",
+  "dest": "Parc ornithologique de Pont de Gau"
+ },
+ {
+  "id": "cheese-bra",
+  "title": "Cheese",
+  "place": "Bra, Piemonte",
+  "kind": "Fiera",
+  "in": [
+   "Cibo e vino"
+  ],
+  "start": "2027-09-17",
+  "end": "2027-09-20",
+  "sure": false,
+  "why": "La grande fiera dei formaggi di Slow Food, ogni due anni nelle strade di Bra.",
+  "shots": [
+   "Il mercato dei formaggi",
+   "I laboratori di assaggio",
+   "Le colline delle Langhe"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Si tiene ogni due anni e l'ultima è stata nel 2025. Le date 2027 non sono ancora pubblicate: queste sono una mia previsione.",
+  "cost": {
+   "travel": 60,
+   "night": 80,
+   "nights": 1,
+   "day": 40,
+   "local": 0,
+   "extra": 10
+  },
+  "buyBy": "2027-07-15",
+  "url": "https://www.visitlmr.it/de/events/top-events/cheese",
+  "iata": "",
+  "before": 0,
+  "sleep": "Bra"
+ },
+ {
+  "id": "stambecchi-sella",
+  "title": "Stambecchi del Gran Paradiso",
+  "place": "Valnontey, Cogne, Valle d'Aosta",
+  "kind": "Animali selvatici",
+  "in": [
+   "Animali selvatici",
+   "Fotografia"
+  ],
+  "start": "2027-09-17",
+  "end": "2027-09-19",
+  "sure": true,
+  "why": "Stambecchi e camosci vicino al rifugio Vittorio Sella, a 2.584 metri. In autunno scendono più in basso.",
+  "shots": [
+   "Lo stambecco in controluce al tramonto",
+   "Gli scontri tra maschi",
+   "Il branco vicino ai laghi del Lauson"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Dormi in rifugio per avere tramonto e alba, e prenotalo presto. Controlla la data di chiusura, perché fuori stagione resta aperto solo il locale invernale.",
+  "cost": {
+   "travel": 75,
+   "night": 65,
+   "nights": 2,
+   "day": 40,
+   "local": 0,
+   "extra": 0
+  },
+  "buyBy": "2027-07-15",
+  "url": "https://www.montagna.tv/227536/cogne-al-rifugio-sella-tra-stambecchi-e-camosci",
+  "iata": "",
+  "before": 0,
+  "sleep": "Cogne",
+  "spot": true,
+  "season": "Settembre e autunno",
+  "how": "In auto da Bologna fino a Cogne e poi Valnontey, circa quattro ore. Da lì sentiero segnato: 918 metri di salita, circa due ore e mezza.",
+  "rules": "Tieniti a distanza e non tagliare i sentieri.",
+  "dest": "Valnontey, Cogne"
+ },
+ {
+  "id": "oktoberfest",
+  "title": "Oktoberfest",
+  "place": "Monaco di Baviera, Germania",
+  "kind": "Festa",
+  "in": [
+   "Cibo e vino"
+  ],
+  "start": "2027-09-18",
+  "end": "2027-10-03",
+  "sure": true,
+  "why": "La festa della birra più famosa del mondo. Si entra gratis, tende comprese.",
+  "shots": [
+   "La sfilata del primo fine settimana",
+   "Le tende di giorno, in settimana",
+   "Le giostre all'ora blu"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Date del viaggio proposte: in settimana, quando hotel e tende sono meno pieni.",
+  "cost": {
+   "travel": 70,
+   "night": 120,
+   "nights": 2,
+   "day": 55,
+   "local": 20,
+   "extra": 0
+  },
+  "buyBy": "2027-04-30",
+  "url": "https://www.muenchen.de/node/18657",
+  "iata": "MUC",
+  "before": -3,
+  "sleep": "Monaco di Baviera"
+ },
+ {
+  "id": "basquiat-firenze",
+  "title": "Basquiat. In Italian",
+  "place": "Firenze, Palazzo Strozzi",
+  "kind": "Mostra",
+  "in": [
+   "Arte e mostre"
+  ],
+  "start": "2027-09-25",
+  "end": "2028-01-23",
+  "sure": true,
+  "why": "Oltre 60 opere sul rapporto di Basquiat con la cultura italiana.",
+  "shots": [
+   "Le grandi tele",
+   "La città fuori stagione"
+  ],
+  "shotDays": [
+   null,
+   null
+  ],
+  "tip": "In giornata da Bologna con il treno veloce. Biglietto stimato.",
+  "cost": {
+   "travel": 35,
+   "night": 0,
+   "nights": 0,
+   "day": 30,
+   "local": 0,
+   "extra": 18
+  },
+  "buyBy": "2027-10-15",
+  "url": "https://www.panorama.it/tempo-libero/cultura/9-mostre-da-non-perdere-nel-2027-in-italia-e-in-europa",
+  "iata": "",
+  "before": -40,
+  "sleep": "Firenze"
+ },
+ {
+  "id": "cervi-casentino",
+  "title": "Bramito del cervo in Casentino",
+  "place": "Camaldoli, Foreste Casentinesi",
+  "kind": "Animali selvatici",
+  "in": [
+   "Animali selvatici",
+   "Fotografia"
+  ],
+  "start": "2027-09-25",
+  "end": "2027-09-26",
+  "sure": true,
+  "why": "Tra fine settembre e i primi di ottobre i maschi si sfidano a voce nei boschi. È a due ore da Bologna.",
+  "shots": [
+   "Il cervo nella nebbia all'alba",
+   "Le sagome al tramonto a Prato alla Penna",
+   "La foresta che cambia colore"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Il parco organizza uscite guidate serali: è il modo più sicuro di sentirli.",
+  "cost": {
+   "travel": 35,
+   "night": 70,
+   "nights": 1,
+   "day": 35,
+   "local": 0,
+   "extra": 15
+  },
+  "buyBy": "2027-08-31",
+  "url": "https://www.viaggiando-italia.it/foreste-casentinesi-bramito-del-cervo-tra-camaldoli-e-badia-prataglia/",
+  "iata": "",
+  "before": 0,
+  "sleep": "Badia Prataglia",
+  "spot": true,
+  "season": "Da metà settembre a metà ottobre",
+  "how": "In auto da Bologna circa due ore fino all'Eremo di Camaldoli. Il percorso verso Prato alla Penna e Badia Prataglia è di circa 8 km, con 720 metri di salita.",
+  "rules": "Niente flash né torce forti, resta sui sentieri e lontano dai cervi.",
+  "dest": "Eremo di Camaldoli"
  },
  {
   "id": "aurora-autunno",
@@ -543,6 +2062,324 @@
   "url": "https://tripprof.com/it/blog/northern-lights-2026-trip-cost-guide/",
   "iata": "KRN",
   "before": 0,
-  "sleep": "Abisko"
+  "sleep": "Abisko",
+  "in": [
+   "Fotografia"
+  ]
+ },
+ {
+  "id": "cervi-abruzzo",
+  "title": "Cervi di Villetta Barrea",
+  "place": "Villetta Barrea, Parco d'Abruzzo",
+  "kind": "Animali selvatici",
+  "in": [
+   "Animali selvatici",
+   "Fotografia"
+  ],
+  "start": "2027-10-01",
+  "end": "2027-10-03",
+  "sure": true,
+  "why": "I cervi girano tra le case e lungo il fiume Sangro: raro vederli così da vicino. Nel parco vive anche l'orso marsicano, che però si vede poco.",
+  "shots": [
+   "Il cervo che attraversa il Sangro",
+   "I maschi in amore all'alba",
+   "I cervi nel paese la sera"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Per l'orso affidati a una guida del posto. Guida piano al tramonto, perché attraversano la strada.",
+  "cost": {
+   "travel": 90,
+   "night": 65,
+   "nights": 2,
+   "day": 35,
+   "local": 0,
+   "extra": 20
+  },
+  "buyBy": "2027-08-31",
+  "url": "https://travel.thewom.it/italia/abruzzo/villetta-barrea.html",
+  "iata": "",
+  "before": 0,
+  "sleep": "Villetta Barrea",
+  "spot": true,
+  "season": "Da metà settembre a metà ottobre, e in inverno",
+  "how": "In auto da Bologna circa cinque ore. Con i mezzi: treno per Roma, pullman per Avezzano e poi la linea TUA 2049 per Pescasseroli, con pochissime corse nel fine settimana.",
+  "rules": "Non dare cibo e non avvicinarti, anche se sembrano abituati alle persone.",
+  "dest": "Villetta Barrea"
+ },
+ {
+  "id": "eroica",
+  "title": "L'Eroica",
+  "place": "Gaiole in Chianti, Toscana",
+  "kind": "Gara",
+  "in": [
+   "Motori e bici",
+   "Fotografia",
+   "Storia"
+  ],
+  "start": "2027-10-02",
+  "end": "2027-10-04",
+  "sure": true,
+  "why": "Biciclette e maglie d'epoca sulle strade bianche del Chianti. Trentesimo anniversario.",
+  "shots": [
+   "I ciclisti nella polvere all'alba",
+   "Le maglie di lana e i ristori",
+   "Il mercatino di ricambi"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "La giornata principale è domenica 3 ottobre. Per i punti panoramici serve l'auto.",
+  "cost": {
+   "travel": 40,
+   "night": 95,
+   "nights": 1,
+   "day": 35,
+   "local": 20,
+   "extra": 0
+  },
+  "buyBy": "2027-06-30",
+  "url": "https://www.visititaly.eu/exhibitions-events-and-shows/events-in-italy-2027",
+  "iata": "",
+  "before": 0,
+  "sleep": "Gaiole in Chianti"
+ },
+ {
+  "id": "bisonti-bialowieza",
+  "title": "Bisonti europei",
+  "place": "Białowieża, Polonia",
+  "kind": "Animali selvatici",
+  "in": [
+   "Animali selvatici",
+   "Fotografia"
+  ],
+  "start": "2027-10-07",
+  "end": "2027-10-10",
+  "sure": true,
+  "why": "L'ultima foresta primaria d'Europa e i bisonti liberi che escono nei prati all'alba.",
+  "shots": [
+   "Il branco nella nebbia dell'alba",
+   "Il fiato del bisonte in controluce",
+   "La foresta in autunno"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Un'uscita all'alba con una guida aumenta molto le possibilità. Vicino al paese c'è anche una riserva recintata.",
+  "cost": {
+   "travel": 90,
+   "night": 55,
+   "nights": 3,
+   "day": 30,
+   "local": 90,
+   "extra": 50
+  },
+  "buyBy": "2027-07-31",
+  "url": "https://departly.pages.dev/to/poland/bialowieza-forest/",
+  "iata": "WAW",
+  "before": 0,
+  "sleep": "Białowieża",
+  "spot": true,
+  "season": "Fine settembre e ottobre, o pieno inverno",
+  "how": "Volo per Varsavia, poi circa tre ore e mezza in auto. Con i mezzi 4 o 5 ore: treno verso Białystok o Hajnówka e autobus fino a Białowieża.",
+  "rules": "Nella riserva integrale si entra solo con una guida. Tieniti lontano: un bisonte pesa anche 800 chili.",
+  "dest": "Białowieża, Polonia"
+ },
+ {
+  "id": "cervi-richmond",
+  "title": "Cervi di Richmond Park",
+  "place": "Londra",
+  "kind": "Animali selvatici",
+  "in": [
+   "Animali selvatici",
+   "Fotografia"
+  ],
+  "start": "2027-10-12",
+  "end": "2027-10-14",
+  "sure": true,
+  "why": "Cervi in amore con la nebbia, dentro Londra e raggiungibili in metropolitana. Entrare non costa nulla.",
+  "shots": [
+   "Il cervo con la nebbia e il sole basso",
+   "Il bramito con il fiato visibile",
+   "Le sagome tra le felci"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Arriva prima dell'alba. Un teleobiettivo da 300-400 mm basta.",
+  "cost": {
+   "travel": 70,
+   "night": 95,
+   "nights": 2,
+   "day": 45,
+   "local": 25,
+   "extra": 0
+  },
+  "buyBy": "2027-08-15",
+  "url": "https://www.royalparks.org.uk/deer-safety-advice",
+  "iata": "STN",
+  "before": 0,
+  "sleep": "Richmond, Londra",
+  "spot": true,
+  "season": "Ottobre",
+  "how": "Volo per Londra, poi metro District o treno fino a Richmond e 15-25 minuti a piedi. I cancelli pedonali sono aperti giorno e notte, tranne nei periodi di abbattimento selettivo.",
+  "rules": "Almeno 50 metri di distanza e mai in gruppo attorno a un cervo: lo chiede il parco.",
+  "dest": "Richmond Park, Londra"
+ },
+ {
+  "id": "spiel-essen",
+  "title": "SPIEL, giochi da tavolo",
+  "place": "Essen, Germania",
+  "kind": "Fiera",
+  "in": [
+   "Fumetti, giochi e libri"
+  ],
+  "start": "2027-10-21",
+  "end": "2027-10-24",
+  "sure": true,
+  "why": "La fiera di giochi da tavolo più importante, con migliaia di giochi da provare.",
+  "shots": [
+   "Le novità da provare ai tavoli"
+  ],
+  "shotDays": [
+   null
+  ],
+  "tip": "Lascia posto in valigia. Biglietto stimato.",
+  "cost": {
+   "travel": 90,
+   "night": 95,
+   "nights": 2,
+   "day": 40,
+   "local": 20,
+   "extra": 25
+  },
+  "buyBy": "2027-07-31",
+  "url": "https://spiel-essen.de/en",
+  "iata": "DUS",
+  "before": 0,
+  "sleep": "Essen"
+ },
+ {
+  "id": "c2c-torino",
+  "title": "C2C Festival",
+  "place": "Torino",
+  "kind": "Festival",
+  "in": [
+   "Musica"
+  ],
+  "start": "2027-10-28",
+  "end": "2027-10-31",
+  "sure": true,
+  "why": "Musica elettronica e sperimentale in autunno.",
+  "shots": [
+   "I concerti al Lingotto"
+  ],
+  "shotDays": [
+   null
+  ],
+  "tip": "Nello stesso periodo c'è Artissima, dal 29 al 31 ottobre. Prezzo del biglietto stimato.",
+  "cost": {
+   "travel": 60,
+   "night": 85,
+   "nights": 2,
+   "day": 35,
+   "local": 10,
+   "extra": 110
+  },
+  "buyBy": "2027-08-31",
+  "url": "https://www.technoairlines.com/blog/european-festivals-2027",
+  "iata": "",
+  "before": 0,
+  "sleep": "Torino"
+ },
+ {
+  "id": "lucca-comics",
+  "title": "Lucca Comics & Games",
+  "place": "Lucca, Toscana",
+  "kind": "Fiera",
+  "in": [
+   "Fumetti, giochi e libri",
+   "Fotografia"
+  ],
+  "start": "2027-10-28",
+  "end": "2027-11-01",
+  "sure": true,
+  "why": "Una città murata piena di cosplayer: perfetta anche per i ritratti.",
+  "shots": [
+   "I cosplayer sulle mura",
+   "Ritratti con luce morbida la mattina presto",
+   "Le piazze la sera"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Dormire in città costa tanto: guarda Pisa, Viareggio o Montecatini. Biglietto stimato.",
+  "cost": {
+   "travel": 40,
+   "night": 90,
+   "nights": 1,
+   "day": 35,
+   "local": 10,
+   "extra": 28
+  },
+  "buyBy": "2027-08-31",
+  "url": "https://senalnews.com/en/events/lucca-comics-games-closes-diamond-edition-with-800000-visitors-and-announces-2027-dates",
+  "iata": "",
+  "before": 0,
+  "sleep": "Montecatini Terme"
+ },
+ {
+  "id": "foche-donna-nook",
+  "title": "Foche grigie con i cuccioli",
+  "place": "Donna Nook, Inghilterra",
+  "kind": "Animali selvatici",
+  "in": [
+   "Animali selvatici",
+   "Fotografia"
+  ],
+  "start": "2027-11-19",
+  "end": "2027-11-21",
+  "sure": true,
+  "why": "Ogni autunno le foche grigie partoriscono sulla spiaggia, a pochi metri dalla recinzione.",
+  "shots": [
+   "Il cucciolo bianco rasoterra",
+   "Madre e cucciolo",
+   "I maschi che lottano"
+  ],
+  "shotDays": [
+   null,
+   null,
+   null
+  ],
+  "tip": "Meglio un giorno feriale. Parcheggio 5 £.",
+  "cost": {
+   "travel": 70,
+   "night": 75,
+   "nights": 2,
+   "day": 40,
+   "local": 100,
+   "extra": 6
+  },
+  "buyBy": "2027-09-15",
+  "url": "https://www.lincstrust.org.uk/node/451",
+  "iata": "STN",
+  "before": 0,
+  "sleep": "Louth",
+  "spot": true,
+  "season": "Novembre e dicembre",
+  "how": "Volo per Londra Stansted e auto a noleggio, circa tre ore. Il parcheggio principale è in Marsh Lane, vicino a North Somercotes.",
+  "rules": "Resta dietro la recinzione, senza cani. Non entrare nella zona militare con le bandiere rosse.",
+  "dest": "Donna Nook National Nature Reserve"
  }
 ]

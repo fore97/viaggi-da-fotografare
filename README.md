@@ -10,3 +10,6 @@ App personale: eventi da fotografare in Europa, prezzi dei voli aggiornati ogni 
 
 ## Mappamondo (scheda Cerca)
 `mappa.js` cerca dal telefono di chi apre la pagina: voli da Kiwi.com per continente, paese e città, hotel da trivago quando si è vicini. `geo.json` contiene aeroporti e paesi (OurAirports, dominio pubblico; GeoNames, CC BY 4.0). La mappa è MapLibre GL (licenza in `vendor/`) con dati OpenStreetMap, OpenMapTiles e OpenFreeMap.
+
+## Interessi
+Ogni voce di `data/events.json` ha in `in` gli interessi in cui compare. Le voci con `spot: true` sono posti per fotografare animali selvatici: `season` è il periodo, `how` come arrivarci, `rules` le regole. In `data/config.json`, `avvisi` elenca gli interessi per cui partono le mail e `perRun` quanti voli si cercano a ogni giro.
