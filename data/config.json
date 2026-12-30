@@ -1,13 +1,7 @@
 {
  "origins": [
-  {
-   "name": "Milano",
-   "search": "Milan"
-  },
-  {
-   "name": "Roma",
-   "search": "Rome"
-  }
+  "Milano",
+  "Roma"
  ],
  "keep": 30
 }

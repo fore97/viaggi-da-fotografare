@@ -88,7 +88,7 @@ form{display:grid;gap:12px}
 <div id="evs"></div></section>
 <section id="s-viaggi" hidden><div class="top"><h2>I miei viaggi</h2><button data-do="newtrip">Nuovo viaggio</button></div><div id="trips"></div></section>
 <section id="s-spese" hidden><div class="top"><h2>Spese</h2><button data-do="newexp">Aggiungi spesa</button></div><div id="exps"></div></section>
-<section id="s-avvisi" hidden><div class="top"><h2>Prezzi e avvisi</h2></div><p class="muted" style="margin-bottom:12px">I voli da Milano e Roma si aggiornano ogni ora su Kiwi.com. Gli alloggi non si aggiornano da soli: apri il link per il prezzo di oggi.</p><div id="deals"></div>
+<section id="s-avvisi" hidden><div class="top"><h2>Prezzi e avvisi</h2></div><p class="muted" style="margin-bottom:12px">I voli si aggiornano da soli circa ogni ora e anche quando apri l'app. Gli alloggi non si aggiornano: apri il link per il prezzo di oggi.</p><div class="acts" style="align-items:center;margin-bottom:14px"><button id="go">Aggiorna i voli</button><span id="gost" class="muted" role="status"></span></div><div id="deals"></div>
 <h2 style="margin:34px 0 14px">Preferenze</h2>
 <form id="fset"><div class="two"><label>Aeroporti di partenza<input id="p-air" placeholder="Es. MXP, BGY"></label><label>Persone<input id="p-people" type="number" min="1" max="12" value="1" inputmode="numeric"></label>
 <label>Massimo per viaggio (€)<input id="p-max" type="number" min="0" inputmode="numeric"></label><label>Budget per anno (€)<input id="p-year" type="number" min="0" inputmode="numeric"></label></div>
@@ -124,11 +124,13 @@ const D={events:[],trips:[],expenses:[],prices:[],set:{},check:null};
 const store=(()=>{const K='viaggi-foto',L=[],M={fromCache:false};let S={};
  const read=()=>{try{S=JSON.parse(localStorage.getItem(K))||{}}catch{S={}}},put=()=>{localStorage.setItem(K,JSON.stringify(S));fire()},fire=()=>L.forEach(f=>f());
  read();addEventListener('storage',()=>{read();fire()});
- const F={};const file=async n=>{const x=await fetch('data/'+n+'.json?'+Date.now(),{cache:'no-store'});if(!x.ok)throw Error(n);return x.json()};
+ const F={},Q='viaggi-voli';let base=[],mine=[];try{mine=JSON.parse(localStorage.getItem(Q))||[]}catch{}
+ const mix=()=>F.prices=[...base,...mine].map((d,i)=>['p'+i,d]);
+ const file=async n=>{const x=await fetch('data/'+n+'.json?'+Date.now(),{cache:'no-store'});if(!x.ok)throw Error(n);return x.json()};
  const load=async()=>{const[e,p,c]=await Promise.all([file('events'),file('prices'),file('status').catch(()=>null)]);
-  F.events=e.map(({id,...d})=>[id,d]);F.prices=p.map((d,i)=>['p'+i,d]);F.check=c;fire()};
+  F.events=e.map(({id,...d})=>[id,d]);base=p;mix();F.check=c;fire()};
  const snap=(id,d)=>({id,exists:!!d,data:()=>d,metadata:M});
- return{load,raw:()=>S,restore:o=>{const c={};for(const[k,v]of Object.entries(o))if(/^(trips|expenses|settings)\/[\w-]+$/.test(k)&&v&&typeof v==='object')c[k]=v;S=c;put()},
+ return{load,mine:()=>mine,keep:m=>{mine=m;localStorage.setItem(Q,JSON.stringify(m));mix();fire()},raw:()=>S,restore:o=>{const c={};for(const[k,v]of Object.entries(o))if(/^(trips|expenses|settings)\/[\w-]+$/.test(k)&&v&&typeof v==='object')c[k]=v;S=c;put()},
   doc:p=>({set:async d=>{read();S[p]=JSON.parse(JSON.stringify(d));put()},update:async d=>{read();S[p]={...S[p],...JSON.parse(JSON.stringify(d))};put()},delete:async()=>{read();delete S[p];put()},
    onSnapshot:f=>{const g=()=>f(snap(p.split('/')[1],p==='meta/check'?F.check:S[p]));L.push(g);g()}}),
   collection:c=>({limit(){return this},onSnapshot:f=>{const g=()=>{if((c==='events'||c==='prices')&&!F[c])return;f({docs:(F[c]||Object.entries(S).filter(([k])=>k.startsWith(c+'/')).map(([k,d])=>[k.split('/')[1],d])).map(([i,d])=>snap(i,d)),metadata:M})};L.push(g);g()}})}})();
@@ -140,9 +142,9 @@ const fd=(s,o={day:'numeric',month:'long',year:'numeric'})=>s&&!isNaN(dt(s))?dt(
 const days=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
 const span=(a,b)=>a===b?fd(a):(a.slice(0,7)===b.slice(0,7)?`${dt(a).getDate()}–${fd(b)}`:`${fd(a,{day:'numeric',month:'long'})} – ${fd(b)}`);
 const ppl=()=>Math.max(1,n(D.set.people)||1);
-const CITY={MXP:'Milano',LIN:'Milano',BGY:'Milano',MIL:'Milano',FCO:'Roma',CIA:'Roma',ROM:'Roma'};
-const last=(id,kind)=>{const by={};D.prices.filter(p=>p.eventId===id&&p.kind===kind).sort((a,b)=>a.at<b.at?1:-1).forEach(p=>by[p.origin||'']??=p);
- const L=Object.values(by),my=(D.set.air||'').toUpperCase().split(/[ ,;]+/).map(a=>CITY[a]).filter(Boolean),M=L.filter(p=>my.includes(p.origin));return(M.length?M:L).sort((a,b)=>a.amount-b.amount)[0]};
+let V=null;
+const last=(id,kind)=>{const by={};D.prices.filter(p=>p.eventId===id&&p.kind===kind).sort((a,b)=>(a.seen||a.at)<(b.seen||b.at)?1:-1).forEach(p=>by[p.origin||'']??=p);
+ const L=Object.values(by),my=V?V.origini(D.set.air):[],M=L.filter(p=>my.includes(p.origin));return(M.length?M:L).sort((a,b)=>a.amount-b.amount)[0]};
 function cost(e){const c=e.cost||{},p=ppl(),f=last(e.id,'volo'),h=last(e.id,'alloggio'),N=n(c.nights);
  const b={volo:(f?n(f.amount):n(c.travel))*p,alloggio:(h?n(h.amount):n(c.night))*N*Math.ceil(p/2),cibo:n(c.day)*(N+1)*p,trasporti:n(c.local)*p,biglietti:n(c.extra)*p,altro:0};
  return{b,tot:Object.values(b).reduce((a,x)=>a+x,0),real:!!f&&(!!h||!N),some:!!(f||h)}}
@@ -187,7 +189,7 @@ function rExp(){const y=today().slice(0,4),ty=n(D.set.year),s=sum(D.expenses.fil
  [...D.expenses].sort((a,b)=>a.date<b.date?1:-1).map(x=>`<div class="exp"><div><b>${esc(x.note||CATS[x.cat]||x.cat)}</b><p class="muted">${fd(x.date)} · ${esc(D.trips.find(t=>t.id===x.tripId)?.title||'Viaggio eliminato')}</p></div><b>${eur2(x.amount)}</b><div><button class="lnk" data-do="edexp" data-id="${esc(x.id)}">Modifica</button><button class="x" data-do="delexp" data-id="${esc(x.id)}" aria-label="Elimina spesa">×</button></div></div>`).join('')}
 function rDeal(){const L=[...D.prices].sort((a,b)=>a.at<b.at?1:-1).slice(0,40);
  $('deals').innerHTML=(D.check?.at?`<p style="margin-bottom:14px"><b>Ultimo controllo ${fd(String(D.check.at).slice(0,10))} alle ${esc(String(D.check.at).slice(11,16))}.</b> ${esc(D.check.summary)}</p>`:'')+(L.map(p=>{const e=D.events.find(e=>e.id===p.eventId)||{},prev=D.prices.filter(o=>o.eventId===p.eventId&&o.kind===p.kind&&o.origin===p.origin&&o.at<p.at).sort((a,b)=>a.at<b.at?1:-1)[0],df=prev?n(p.amount)-n(prev.amount):0;
- return`<div class="exp"><div><b>${esc(e.title||p.eventId)}</b><p class="muted">${p.kind==='volo'?'Volo andata e ritorno a persona':'Camera a notte'} · ${esc(p.source)} · ${fd(String(p.at).slice(0,10))}${p.note?' · '+esc(p.note):''}</p></div><b>${eur(p.amount)}${df?`<br><span class="muted">${df<0?'−':'+'}${eur(Math.abs(df))}</span>`:''}</b>${link(p.url)?`<a class="btn alt" target="_blank" rel="noopener" href="${link(p.url)}">Apri</a>`:'<span></span>'}</div>`}).join('')||'<div class="empty"><h3>Nessun prezzo trovato ancora</h3><p>Qui compaiono i prezzi dei voli, aggiornati ogni ora. Finché è vuoto, i costi degli eventi sono stime.</p></div>')}
+ return`<div class="exp"><div><b>${esc(e.title||p.eventId)}</b><p class="muted">${p.kind==='volo'?'Volo andata e ritorno a persona':'Camera a notte'} · ${esc(p.source)} · ${fd(String(p.at).slice(0,10))}${p.note?' · '+esc(p.note):''}</p></div><b>${eur(p.amount)}${df?`<br><span class="muted">${df<0?'−':'+'}${eur(Math.abs(df))}</span>`:''}</b>${link(p.url)?`<a class="btn alt" target="_blank" rel="noopener" href="${link(p.url)}">Apri</a>`:'<span></span>'}</div>`}).join('')||'<div class="empty"><h3>Nessun prezzo trovato ancora</h3><p>Premi Aggiorna i voli per cercarli. Finché è vuoto, i costi degli eventi sono stime.</p></div>')}
 function rSet(){const s=D.set,m={air:'p-air',people:'p-people',max:'p-max',year:'p-year',like:'p-like'};for(const k in m){const i=$(m[k]);if(document.activeElement!==i&&!i.dataset.dirty&&s[k]!=null)i.value=s[k]}}
 const all=()=>{rEv();rTrip();rExp();rDeal();rSet()};
 let tm;function say(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('msg').hidden=true,3500)}
@@ -233,7 +235,18 @@ const got=(k,s)=>{if(!s.metadata.fromCache)live.add(k);if(live.size>=6){clearTim
 const bad=()=>{clearTimeout(timer);$('state').hidden=false;$('state').textContent='Dati non raggiungibili. Riapri la pagina tra poco.'};
 (async()=>{const d=db=store;
  for(const c of['events','trips','expenses','prices'])d.collection(c).limit(1000).onSnapshot(s=>{D[c]=s.docs.map(x=>({...x.data(),id:x.id}));got(c,s)},bad);
- d.doc('settings/main').onSnapshot(s=>{D.set=s.data()||{};got('set',s)},bad);d.doc('meta/check').onSnapshot(s=>{D.check=s.data()||null;got('check',s)},bad);await d.load();setInterval(()=>d.load().catch(()=>{}),6e5)})().catch(bad);
+ d.doc('settings/main').onSnapshot(s=>{D.set=s.data()||{};got('set',s)},bad);d.doc('meta/check').onSnapshot(s=>{D.check=s.data()||null;got('check',s)},bad);V=await import('./voli.js');await d.load();voli(false);setInterval(()=>d.load().catch(()=>{}),6e5)})().catch(bad);
+// Il telefono cerca i voli da solo quando apri l'app, al massimo una volta all'ora, o quando premi il pulsante.
+let busy=false;const T='viaggi-ultima';
+async function voli(now){if(busy||!V)return;let last=0;try{last=+localStorage.getItem(T)||0}catch{}if(!now&&Date.now()-last<36e5)return;busy=true;$('go').disabled=true;
+ const names=V.origini(D.set.air).slice(0,3),seen={};D.prices.forEach(p=>{const k=p.eventId+'|'+p.origin,s=p.seen||p.at;if(!seen[k]||seen[k]<s)seen[k]=s});
+ const L=V.lavori(D.events,names.length?names:['Milano','Roma'],seen);let ok=0,row=0,i=0;
+ for(const j of L){$('gost').textContent=`Cerco i voli: ${++i} di ${L.length}. Tieni aperta l'app.`;
+  try{const p=await V.volo(j,8000);row=0;if(p){const m=store.mine();V.registra(m,p);store.keep(V.taglia(m,10));ok++}}catch{if(++row===4)break}
+  if(i<L.length)await V.wait(8000)}
+ try{localStorage.setItem(T,Date.now())}catch{}
+ busy=false;$('go').disabled=false;$('gost').textContent=row===4?`Kiwi.com ora non risponde. Voli aggiornati: ${ok}. Riprova più tardi.`:`Voli aggiornati adesso: ${ok}.`}
+$('go').onclick=()=>voli(true);
 $('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(store.raw())],{type:'application/json'}));a.download='viaggi-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
 $('rs').onclick=()=>$('rf').click();
 $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||typeof o!=='object'||Array.isArray(o))throw 0;ask('I viaggi e le spese su questo telefono saranno sostituiti da quelli della copia.',()=>save(async()=>store.restore(o),'Copia ripristinata.'))}catch{say('Questo file non è una copia valida.')}};
