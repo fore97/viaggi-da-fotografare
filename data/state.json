@@ -11,6 +11,12 @@
   "fallas|Bologna": {
    "amount": 160,
    "at": "2026-12-30T15:11"
+  },
+  "entro|mamuthones|2027-01-03": {
+   "at": "2026-12-30T17:36"
+  },
+  "entro|up-helly-aa|2027-01-03": {
+   "at": "2026-12-30T17:36"
   }
  },
  "seen": {
@@ -43,7 +49,31 @@
   "grunwald|Bologna": "2026-12-30T15:13",
   "eclissi-spagna|Bologna": "2026-12-30T15:13",
   "visby|Bologna": "2026-12-30T15:14",
-  "aurora-autunno|Bologna": "2026-12-30T15:14"
+  "aurora-autunno|Bologna": "2026-12-30T15:14",
+  "mamuthones|Bologna": "2026-12-30T17:36",
+  "up-helly-aa|Bologna": "2026-12-30T17:36",
+  "ysl-vienna|Bologna": "2026-12-30T17:36",
+  "frida-basilea|Bologna": "2026-12-30T17:37",
+  "misteri-trapani|Bologna": "2026-12-30T17:37",
+  "cranes-hornborga|Bologna": "2026-12-30T17:37",
+  "sant-jordi|Bologna": "2026-12-30T17:37",
+  "lince-andujar|Bologna": "2026-12-30T17:38",
+  "primavera-sound|Bologna": "2026-12-30T17:38",
+  "puffin-skomer|Bologna": "2026-12-30T17:38",
+  "documenta|Bologna": "2026-12-30T17:39",
+  "orso-finlandia|Bologna": "2026-12-30T17:39",
+  "sonar|Bologna": "2026-12-30T17:39",
+  "bruna-matera|Bologna": "2026-12-30T17:40",
+  "arles|Bologna": "2026-12-30T17:40",
+  "santa-rosalia|Bologna": "2026-12-30T17:40",
+  "sziget|Bologna": "2026-12-30T17:40",
+  "street-parade|Bologna": "2026-12-30T17:41",
+  "gamescom|Bologna": "2026-12-30T17:41",
+  "fenicotteri-camargue|Bologna": "2026-12-30T17:41",
+  "oktoberfest|Bologna": "2026-12-30T17:42",
+  "bisonti-bialowieza|Bologna": "2026-12-30T17:42",
+  "cervi-richmond|Bologna": "2026-12-30T17:42",
+  "spiel-essen|Bologna": "2026-12-30T17:42"
  },
- "lastOk": "2026-12-30T15:11"
+ "lastOk": "2026-12-30T17:36"
 }
