@@ -3,6 +3,33 @@
   "fallas|Milano": {
    "amount": 42,
    "at": "2026-12-30T09:16"
+  },
+  "fallas|Roma": {
+   "amount": 99,
+   "at": "2026-12-30T09:41"
   }
- }
+ },
+ "seen": {
+  "busojaras|Milano": "2026-12-30T09:41",
+  "busojaras|Roma": "2026-12-30T09:41",
+  "aurora-tromso|Milano": "2026-12-30T09:42",
+  "aurora-tromso|Roma": "2026-12-30T09:42",
+  "fallas|Milano": "2026-12-30T09:42",
+  "fallas|Roma": "2026-12-30T09:43",
+  "settimana-santa-siviglia|Milano": "2026-12-30T09:43",
+  "settimana-santa-siviglia|Roma": "2026-12-30T09:43",
+  "kattenstoet|Milano": "2026-12-30T09:43",
+  "kattenstoet|Roma": "2026-12-30T09:44",
+  "landshut|Milano": "2026-12-30T09:44",
+  "landshut|Roma": "2026-12-30T09:44",
+  "grunwald|Milano": "2026-12-30T09:45",
+  "grunwald|Roma": "2026-12-30T09:45",
+  "eclissi-spagna|Milano": "2026-12-30T09:46",
+  "eclissi-spagna|Roma": "2026-12-30T09:46",
+  "visby|Milano": "2026-12-30T09:46",
+  "visby|Roma": "2026-12-30T09:47",
+  "aurora-autunno|Milano": "2026-12-30T09:47",
+  "aurora-autunno|Roma": "2026-12-30T09:47"
+ },
+ "lastOk": "2026-12-30T09:41"
 }
