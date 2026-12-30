@@ -133,7 +133,7 @@ function servonoH(fermo) {
   else for (const c of T) if (l === 1 ? visibile(geo.c[c.a.cc][2], geo.c[c.a.cc][1]) || (cap(c.a.cc) && visibile(cap(c.a.cc).lo, cap(c.a.cc).la)) : visibile(c.a.lo, c.a.la)) (per[c.a.cc] ||= []).push(c);
   if (l) for (const cc in per) { const c = voloCap(cc); if (c) L.push(c); }
   // un giro alla volta: prima la città con il volo più economico di ogni zona, poi le altre
-  const quante = l === 0 ? 4 : l === 1 ? 3 : 10; for (let i = 0; i < quante; i++) for (const k in per) if (per[k][i]) L.push(per[k][i]);
+  const quante = l === 0 ? 6 : l === 1 ? 3 : 10; for (let i = 0; i < quante; i++) for (const k in per) if (per[k][i]) L.push(per[k][i]);
   codaH = [...new Set(L)].filter(c => !alb.has(c.k) && !c.h);
   if (!fermo) while (attiveH < 6 && codaH.length) lavoraH(giro);
 }
@@ -156,7 +156,7 @@ const punti = () => {
   if (l === 3) return hotel.map(h => { const f = voloVicino(h.la, h.lo); return { t: 'h', k: h.id, la: h.la, lo: h.lo, p: h.p + (f ? f.p * P : 0), n: '', h, f }; });
   const cerca = c => tot(c) === undefined, meglio = L => minimo(L.filter(c => tot(c)).map(c => ({ c, p: tot(c) })));
   if (l === 0) { const m = {}; for (const c of T) { const k = geo.c[c.a.cc]?.[0]; if (CONT[k]) (m[k] ||= []).push(c); }
-    return Object.entries(m).map(([k, L]) => { const b = meglio(L); return { t: 'k', k, la: CONT[k][2], lo: CONT[k][3], p: b?.p, n: CONT[k][0], c: b?.c, cerca: !b }; }); }
+    return Object.entries(m).map(([k, L]) => { const x = meglio(L), b = x && !dentro(x.p) && [...L].sort((a, b) => a.p - b.p).slice(0, 6).some(cerca) ? null : x; return { t: 'k', k, la: CONT[k][2], lo: CONT[k][3], p: b?.p, n: CONT[k][0], c: b?.c, cerca: !b }; }); }
   // Capitale sempre in primo piano; se è fuori dallo schermo il cartellino resta sul bordo, dalla sua parte.
   const per = {}; for (const c of T) (per[c.a.cc] ||= []).push(c);
   const C = Object.entries(per).filter(([cc]) => cap(cc)).map(([cc, L]) => { const k = cap(cc), c = voloCap(cc), m = meglio(L);
@@ -168,7 +168,7 @@ const SPOSTA = [0, 15, -15, 30, -30, 45, -45, 60, -60].flatMap(x => [0, 14, -14,
 function disegna() {
   segni.forEach(s => s.remove()); segni = []; if (!map) return;
   const l = livello(), e = map.getContainer(), W = e.clientWidth, H = e.clientHeight, pieni = [{ x: 105, y: 38, w: 210, h: 66 }, { x: W - 32, y: 54, w: 64, h: 108 }], peso = p => p.m ?? p.p ?? 1e9;
-  const tutti = punti().filter(p => dentro(peso(p)) && (visibile(p.lo, p.la) || (p.qui && l === 2))).sort((a, b) => (b.t === 'p') - (a.t === 'p') || peso(a) - peso(b)), fatte = [];
+  const tutti = punti().filter(p => (dentro(peso(p)) || p.resta) && (visibile(p.lo, p.la) || (p.qui && l === 2))).sort((a, b) => (b.t === 'p') - (a.t === 'p') || peso(a) - peso(b)), fatte = [];
   if (l === 1) { const [q, ...z] = tutti; tutti.splice(0, tutti.length, ...(q ? [q] : []), ...z.sort((a, b) => geo.c[b.k][3] - geo.c[a.k][3])); } // il più economico, poi i paesi più grandi
   const libero = (x, y, w, h) => !pieni.some(q => Math.abs(q.x - x) < (q.w + w) / 2 && Math.abs(q.y - y) < (q.h + h) / 2);
   for (const p of tutti) {
