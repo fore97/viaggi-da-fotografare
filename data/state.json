@@ -1,1 +1,8 @@
-{"alerts":{}}
+{
+ "alerts": {
+  "fallas|Milano": {
+   "amount": 42,
+   "at": "2026-12-30T09:16"
+  }
+ }
+}

@@ -11,11 +11,7 @@ const plus = (s, k) => new Date(Date.parse(s + 'T00:00Z') + k * 864e5).toISOStri
 const it = s => s.split('-').reverse().join('/');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-// Kiwi.com a volte risponde con un errore generico: riprova due volte, con pause sempre più lunghe.
 async function search(args) {
-  for (let i = 0; ; i++) try { return await once(args); } catch (e) { if (i === 2) throw e; await wait([10000, 30000][i]); }
-}
-async function once(args) {
   const r = await fetch('https://mcp.kiwi.com', {
     method: 'POST', signal: AbortSignal.timeout(60000),
     headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
@@ -30,16 +26,22 @@ async function once(args) {
   return d.itineraries || [];
 }
 
-let ok = 0, none = 0, failed = 0; const alerts = [];
+let ok = 0, none = 0, failed = 0; const alerts = [], jobs = [];
 for (const e of events) {
   const dep = plus(e.start, -(e.before || 0)), ret = plus(dep, e.cost?.nights || 0);
   if (!e.iata || dep <= today) continue;
-  for (const origin of cfg.origins || []) {
+  for (const origin of cfg.origins || []) jobs.push({ e, origin, dep, ret });
+}
+// Kiwi.com dà errori se le ricerche sono troppo ravvicinate: una ogni 15 secondi, e chi fallisce si riprova una volta sola alla fine.
+for (let i = 0; i < jobs.length; i++) {
+  const { e, origin, dep, ret, again } = jobs[i];
+  if (again === 1 && !jobs[i - 1].again) await wait(30000);
+  {
     const args = { flyFrom: origin.search, flyTo: e.iata, departureDate: it(dep), returnDate: it(ret), adults: 1, currency: 'EUR' };
     const good = i => i.price > 0 && i.outbound?.to === e.iata && (!e.arriveBy || i.outbound.arrivalTime.slice(0, 10) <= e.arriveBy);
     try {
       let f = (await search({ ...args, one_for_city: true })).find(good);
-      if (!f) { await wait(2000); f = (await search(args)).filter(good).sort((a, b) => a.price - b.price)[0]; }
+      if (!f) { await wait(15000); f = (await search(args)).filter(good).sort((a, b) => a.price - b.price)[0]; }
       if (!f) { none++; continue; }
       ok++;
       const key = e.id + '|' + origin.name, same = prices.filter(p => p.eventId === e.id && p.kind === 'volo' && p.origin === origin.name).sort((a, b) => a.at < b.at ? 1 : -1), last = same[0];
@@ -53,8 +55,10 @@ for (const e of events) {
         alerts.push(`**${e.title}**: volo da ${origin.name} sceso da ${Math.round(ref)} € a ${Math.round(p.amount)} €. [Apri su Kiwi.com](${url})`);
         state.alerts[key] = { amount: p.amount, at: rome };
       }
-    } catch (err) { failed++; console.log(`${e.id} da ${origin.name}: ${err.message}`); }
-    await wait(2000);
+    } catch (err) {
+      if (again) { failed++; console.log(`${e.id} da ${origin.name}: ${err.message}`); } else jobs.push({ e, origin, dep, ret, again: 1 });
+    }
+    await wait(15000);
   }
 }
 for (const e of events) if (e.buyBy >= today && e.buyBy <= plus(today, 7) && !state.alerts['entro|' + e.id + '|' + e.buyBy]) {
@@ -72,7 +76,7 @@ if (alerts.length && process.env.GITHUB_TOKEN && process.env.GITHUB_REPOSITORY) 
 } else if (alerts.length) console.log(alerts.join('\n'));
 
 await write('data/prices.json', prices); await write('data/state.json', state);
-if (ok) await write('data/status.json', { at: rome, summary: `Trovati ${ok} voli${none ? `, ${none} ricerche senza risultati` : ''}${failed ? `, ${failed} non riuscite` : ''}.` });
+if (ok) await write('data/status.json', { at: rome, summary: `Trovati ${ok} voli${none ? `, ${none} ricerche senza risultati` : ''}${failed ? `, ${failed} non riuscite, per cui vale l'ultimo prezzo` : ''}.` });
 console.log(`trovati ${ok}, senza risultati ${none}, errori ${failed}, avvisi ${alerts.length}`);
 if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, `Trovati ${ok}, senza risultati ${none}, errori ${failed}, avvisi ${alerts.length}\n`);
 if (!ok && failed) process.exitCode = 1;
