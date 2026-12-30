@@ -1,53 +1,13 @@
 [
  {
-  "eventId": "visby",
-  "kind": "volo",
-  "origin": "Roma",
-  "amount": 437,
-  "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/3yy29ddcfs",
-  "at": "2026-12-29T23:52",
-  "note": "da Roma (FCO), 08/08/2027 - 11/08/2027, 2 scali in tutto, arrivo il 08/08/2027 alle 20:40"
- },
- {
   "eventId": "eclissi-spagna",
   "kind": "volo",
   "origin": "Roma",
-  "amount": 274,
+  "amount": 271,
   "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/qvn5ws42pu",
-  "at": "2026-12-29T23:52",
+  "url": "https://kiwi.com/u/49kpxb55k2",
+  "at": "2026-12-30T09:22",
   "note": "da Roma (FCO), 31/07/2027 - 03/08/2027, 2 scali in tutto, arrivo il 31/07/2027 alle 12:10"
- },
- {
-  "eventId": "eclissi-spagna",
-  "kind": "volo",
-  "origin": "Milano",
-  "amount": 281,
-  "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/vxhmj8b8dj",
-  "at": "2026-12-29T23:52",
-  "note": "da Milano (MXP), 31/07/2027 - 03/08/2027, 1 scalo in tutto, arrivo il 01/08/2027 alle 00:20"
- },
- {
-  "eventId": "grunwald",
-  "kind": "volo",
-  "origin": "Roma",
-  "amount": 118,
-  "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/n9y62hdduv",
-  "at": "2026-12-29T23:52",
-  "note": "da Roma (FCO), 15/07/2027 - 18/07/2027, diretto, arrivo il 15/07/2027 alle 11:35"
- },
- {
-  "eventId": "grunwald",
-  "kind": "volo",
-  "origin": "Milano",
-  "amount": 88,
-  "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/bkyus6pmng",
-  "at": "2026-12-29T23:52",
-  "note": "da Milano (MXP), 15/07/2027 - 18/07/2027, diretto, arrivo il 15/07/2027 alle 09:10"
  },
  {
   "eventId": "fallas",
@@ -60,114 +20,54 @@
   "note": "da Milano (MXP), 17/03/2027 - 20/03/2027, diretto, arrivo il 17/03/2027 alle 10:50"
  },
  {
-  "eventId": "busojaras",
+  "eventId": "grunwald",
   "kind": "volo",
   "origin": "Milano",
-  "amount": 105,
+  "amount": 88,
   "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/xyt4vujnzy",
-  "at": "2026-12-29T23:50",
-  "note": "da Milano (MXP), 06/02/2027 - 09/02/2027, 1 scalo in tutto, arrivo il 06/02/2027 alle 23:45"
+  "url": "https://kiwi.com/u/bkyus6pmng",
+  "at": "2026-12-29T23:52",
+  "note": "da Milano (MXP), 15/07/2027 - 18/07/2027, diretto, arrivo il 15/07/2027 alle 09:10"
  },
  {
-  "eventId": "busojaras",
+  "eventId": "grunwald",
   "kind": "volo",
   "origin": "Roma",
-  "amount": 62,
+  "amount": 118,
   "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/rgz6txzsrf",
-  "at": "2026-12-29T23:50",
-  "note": "da Roma (FCO), 06/02/2027 - 09/02/2027, diretto, arrivo il 06/02/2027 alle 10:25"
+  "url": "https://kiwi.com/u/n9y62hdduv",
+  "at": "2026-12-29T23:52",
+  "note": "da Roma (FCO), 15/07/2027 - 18/07/2027, diretto, arrivo il 15/07/2027 alle 11:35"
  },
  {
-  "eventId": "aurora-tromso",
+  "eventId": "eclissi-spagna",
   "kind": "volo",
   "origin": "Milano",
-  "amount": 152,
+  "amount": 281,
   "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/6tyvht93km",
-  "at": "2026-12-29T23:50",
-  "note": "da Milano (MXP), 06/03/2027 - 10/03/2027, 2 scali in tutto, arrivo il 07/03/2027 alle 08:25"
+  "url": "https://kiwi.com/u/vxhmj8b8dj",
+  "at": "2026-12-29T23:52",
+  "note": "da Milano (MXP), 31/07/2027 - 03/08/2027, 1 scalo in tutto, arrivo il 01/08/2027 alle 00:20"
  },
  {
-  "eventId": "aurora-tromso",
+  "eventId": "eclissi-spagna",
   "kind": "volo",
   "origin": "Roma",
-  "amount": 236,
+  "amount": 274,
   "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/d5qyprfdr4",
-  "at": "2026-12-29T23:50",
-  "note": "da Roma (CIA), 06/03/2027 - 10/03/2027, 2 scali in tutto, arrivo il 06/03/2027 alle 20:25"
+  "url": "https://kiwi.com/u/qvn5ws42pu",
+  "at": "2026-12-29T23:52",
+  "note": "da Roma (FCO), 31/07/2027 - 03/08/2027, 2 scali in tutto, arrivo il 31/07/2027 alle 12:10"
  },
  {
-  "eventId": "fallas",
+  "eventId": "visby",
   "kind": "volo",
   "origin": "Roma",
-  "amount": 113,
+  "amount": 437,
   "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/c8htw5xx46",
-  "at": "2026-12-29T23:50",
-  "note": "da Roma (FCO), 17/03/2027 - 20/03/2027, diretto, arrivo il 17/03/2027 alle 14:45"
- },
- {
-  "eventId": "settimana-santa-siviglia",
-  "kind": "volo",
-  "origin": "Milano",
-  "amount": 110,
-  "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/2f63bsz7uy",
-  "at": "2026-12-29T23:50",
-  "note": "da Milano (MXP), 24/03/2027 - 27/03/2027, diretto, arrivo il 24/03/2027 alle 09:25"
- },
- {
-  "eventId": "settimana-santa-siviglia",
-  "kind": "volo",
-  "origin": "Roma",
-  "amount": 87,
-  "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/b7rtrn42vt",
-  "at": "2026-12-29T23:50",
-  "note": "da Roma (FCO), 24/03/2027 - 27/03/2027, diretto, arrivo il 24/03/2027 alle 08:30"
- },
- {
-  "eventId": "kattenstoet",
-  "kind": "volo",
-  "origin": "Milano",
-  "amount": 107,
-  "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/x43ynjdc3b",
-  "at": "2026-12-29T23:50",
-  "note": "da Milano (BGY), 08/05/2027 - 10/05/2027, diretto, arrivo il 08/05/2027 alle 07:20"
- },
- {
-  "eventId": "kattenstoet",
-  "kind": "volo",
-  "origin": "Roma",
-  "amount": 231,
-  "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/tjbuccfnpu",
-  "at": "2026-12-29T23:50",
-  "note": "da Roma (CIA), 08/05/2027 - 10/05/2027, 1 scalo in tutto, arrivo il 08/05/2027 alle 15:20"
- },
- {
-  "eventId": "landshut",
-  "kind": "volo",
-  "origin": "Milano",
-  "amount": 135,
-  "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/33nfftm3yy",
-  "at": "2026-12-29T23:50",
-  "note": "da Milano (MXP), 25/06/2027 - 27/06/2027, diretto, arrivo il 25/06/2027 alle 07:25"
- },
- {
-  "eventId": "landshut",
-  "kind": "volo",
-  "origin": "Roma",
-  "amount": 163,
-  "source": "Kiwi.com",
-  "url": "https://kiwi.com/u/cfzwqg7383",
-  "at": "2026-12-29T23:50",
-  "note": "da Roma (FCO), 25/06/2027 - 27/06/2027, diretto, arrivo il 25/06/2027 alle 18:15"
+  "url": "https://kiwi.com/u/3yy29ddcfs",
+  "at": "2026-12-29T23:52",
+  "note": "da Roma (FCO), 08/08/2027 - 11/08/2027, 2 scali in tutto, arrivo il 08/08/2027 alle 20:40"
  },
  {
   "eventId": "visby",
@@ -180,31 +80,123 @@
   "note": "da Milano (BGY), 08/08/2027 - 11/08/2027, 2 scali in tutto, arrivo il 08/08/2027 alle 15:20"
  },
  {
-  "eventId": "fallas",
-  "kind": "alloggio",
-  "amount": 42.07,
-  "source": "Booking.com",
-  "url": "https://www.booking.com/hotel/es/nest-youth-hostel.html?checkin=2027-03-17&checkout=2027-03-20&no_rooms=1&group_adults=1&selected_currency=EUR",
-  "at": "2026-12-29T22:25",
-  "note": "Red Nest Hostel, 126 € per 3 notti. È un ostello: controlla se la camera è condivisa"
+  "eventId": "landshut",
+  "kind": "volo",
+  "origin": "Roma",
+  "amount": 163,
+  "source": "Kiwi.com",
+  "url": "https://kiwi.com/u/cfzwqg7383",
+  "at": "2026-12-29T23:50",
+  "note": "da Roma (FCO), 25/06/2027 - 27/06/2027, diretto, arrivo il 25/06/2027 alle 18:15"
+ },
+ {
+  "eventId": "landshut",
+  "kind": "volo",
+  "origin": "Milano",
+  "amount": 135,
+  "source": "Kiwi.com",
+  "url": "https://kiwi.com/u/33nfftm3yy",
+  "at": "2026-12-29T23:50",
+  "note": "da Milano (MXP), 25/06/2027 - 27/06/2027, diretto, arrivo il 25/06/2027 alle 07:25"
+ },
+ {
+  "eventId": "kattenstoet",
+  "kind": "volo",
+  "origin": "Roma",
+  "amount": 231,
+  "source": "Kiwi.com",
+  "url": "https://kiwi.com/u/d2d6xhcvrq",
+  "at": "2026-12-29T23:50",
+  "note": "da Roma (CIA), 08/05/2027 - 10/05/2027, 1 scalo in tutto, arrivo il 08/05/2027 alle 15:20"
+ },
+ {
+  "eventId": "kattenstoet",
+  "kind": "volo",
+  "origin": "Milano",
+  "amount": 107,
+  "source": "Kiwi.com",
+  "url": "https://kiwi.com/u/x43ynjdc3b",
+  "at": "2026-12-29T23:50",
+  "note": "da Milano (BGY), 08/05/2027 - 10/05/2027, diretto, arrivo il 08/05/2027 alle 07:20"
  },
  {
   "eventId": "settimana-santa-siviglia",
-  "kind": "alloggio",
-  "amount": 52.36,
-  "source": "Booking.com",
-  "url": "https://www.booking.com/hotel/es/oasis-backpackers-hostel-sevilla.html?checkin=2027-03-24&checkout=2027-03-27&no_rooms=1&group_adults=1&selected_currency=EUR",
-  "at": "2026-12-29T22:25",
-  "note": "JOY Setas Coworking, 157 € per 3 notti in centro. È un ostello: controlla se la camera è condivisa"
+  "kind": "volo",
+  "origin": "Roma",
+  "amount": 87,
+  "source": "Kiwi.com",
+  "url": "https://kiwi.com/u/b7rtrn42vt",
+  "at": "2026-12-29T23:50",
+  "note": "da Roma (FCO), 24/03/2027 - 27/03/2027, diretto, arrivo il 24/03/2027 alle 08:30"
+ },
+ {
+  "eventId": "settimana-santa-siviglia",
+  "kind": "volo",
+  "origin": "Milano",
+  "amount": 110,
+  "source": "Kiwi.com",
+  "url": "https://kiwi.com/u/2f63bsz7uy",
+  "at": "2026-12-29T23:50",
+  "note": "da Milano (MXP), 24/03/2027 - 27/03/2027, diretto, arrivo il 24/03/2027 alle 09:25"
+ },
+ {
+  "eventId": "fallas",
+  "kind": "volo",
+  "origin": "Roma",
+  "amount": 113,
+  "source": "Kiwi.com",
+  "url": "https://kiwi.com/u/c8htw5xx46",
+  "at": "2026-12-29T23:50",
+  "note": "da Roma (FCO), 17/03/2027 - 20/03/2027, diretto, arrivo il 17/03/2027 alle 14:45"
  },
  {
   "eventId": "aurora-tromso",
+  "kind": "volo",
+  "origin": "Roma",
+  "amount": 236,
+  "source": "Kiwi.com",
+  "url": "https://kiwi.com/u/d5qyprfdr4",
+  "at": "2026-12-29T23:50",
+  "note": "da Roma (CIA), 06/03/2027 - 10/03/2027, 2 scali in tutto, arrivo il 06/03/2027 alle 20:25"
+ },
+ {
+  "eventId": "aurora-tromso",
+  "kind": "volo",
+  "origin": "Milano",
+  "amount": 152,
+  "source": "Kiwi.com",
+  "url": "https://kiwi.com/u/6tyvht93km",
+  "at": "2026-12-29T23:50",
+  "note": "da Milano (MXP), 06/03/2027 - 10/03/2027, 2 scali in tutto, arrivo il 07/03/2027 alle 08:25"
+ },
+ {
+  "eventId": "busojaras",
+  "kind": "volo",
+  "origin": "Roma",
+  "amount": 62,
+  "source": "Kiwi.com",
+  "url": "https://kiwi.com/u/rgz6txzsrf",
+  "at": "2026-12-29T23:50",
+  "note": "da Roma (FCO), 06/02/2027 - 09/02/2027, diretto, arrivo il 06/02/2027 alle 10:25"
+ },
+ {
+  "eventId": "busojaras",
+  "kind": "volo",
+  "origin": "Milano",
+  "amount": 105,
+  "source": "Kiwi.com",
+  "url": "https://kiwi.com/u/xyt4vujnzy",
+  "at": "2026-12-29T23:50",
+  "note": "da Milano (MXP), 06/02/2027 - 09/02/2027, 1 scalo in tutto, arrivo il 06/02/2027 alle 23:45"
+ },
+ {
+  "eventId": "eclissi-spagna",
   "kind": "alloggio",
-  "amount": 137.7,
+  "amount": 73,
   "source": "Booking.com",
-  "url": "https://www.booking.com/hotel/no/citycamp-tromso.html?checkin=2027-03-06&checkout=2027-03-10&no_rooms=1&group_adults=1&selected_currency=EUR",
+  "url": "https://www.booking.com/hotel/es/bienvenido-a-tu-habitacion.html?checkin=2027-07-31&checkout=2027-08-03&no_rooms=1&group_adults=1&selected_currency=EUR",
   "at": "2026-12-29T22:25",
-  "note": "The Tromso Hostel, 551 € per 4 notti, voto 8. Controlla se la camera è condivisa"
+  "note": "Bienvenido a tu habitacion a Calahonda, 219 € per 3 notti. È un ostello senza voto visibile"
  },
  {
   "eventId": "landshut",
@@ -216,12 +208,30 @@
   "note": "Hotel Bettstadl, 218 € per 2 notti"
  },
  {
-  "eventId": "eclissi-spagna",
+  "eventId": "aurora-tromso",
   "kind": "alloggio",
-  "amount": 73,
+  "amount": 137.7,
   "source": "Booking.com",
-  "url": "https://www.booking.com/hotel/es/bienvenido-a-tu-habitacion.html?checkin=2027-07-31&checkout=2027-08-03&no_rooms=1&group_adults=1&selected_currency=EUR",
+  "url": "https://www.booking.com/hotel/no/citycamp-tromso.html?checkin=2027-03-06&checkout=2027-03-10&no_rooms=1&group_adults=1&selected_currency=EUR",
   "at": "2026-12-29T22:25",
-  "note": "Bienvenido a tu habitacion a Calahonda, 219 € per 3 notti. È un ostello senza voto visibile"
+  "note": "The Tromso Hostel, 551 € per 4 notti, voto 8. Controlla se la camera è condivisa"
+ },
+ {
+  "eventId": "settimana-santa-siviglia",
+  "kind": "alloggio",
+  "amount": 52.36,
+  "source": "Booking.com",
+  "url": "https://www.booking.com/hotel/es/oasis-backpackers-hostel-sevilla.html?checkin=2027-03-24&checkout=2027-03-27&no_rooms=1&group_adults=1&selected_currency=EUR",
+  "at": "2026-12-29T22:25",
+  "note": "JOY Setas Coworking, 157 € per 3 notti in centro. È un ostello: controlla se la camera è condivisa"
+ },
+ {
+  "eventId": "fallas",
+  "kind": "alloggio",
+  "amount": 42.07,
+  "source": "Booking.com",
+  "url": "https://www.booking.com/hotel/es/nest-youth-hostel.html?checkin=2027-03-17&checkout=2027-03-20&no_rooms=1&group_adults=1&selected_currency=EUR",
+  "at": "2026-12-29T22:25",
+  "note": "Red Nest Hostel, 126 € per 3 notti. È un ostello: controlla se la camera è condivisa"
  }
 ]
