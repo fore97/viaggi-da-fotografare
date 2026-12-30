@@ -7,6 +7,10 @@
   "fallas|Roma": {
    "amount": 99,
    "at": "2026-12-30T09:41"
+  },
+  "fallas|Bologna": {
+   "amount": 160,
+   "at": "2026-12-30T15:11"
   }
  },
  "seen": {
@@ -30,16 +34,16 @@
   "visby|Roma": "2026-12-30T10:45",
   "aurora-autunno|Milano": "2026-12-30T10:45",
   "aurora-autunno|Roma": "2026-12-30T10:46",
-  "busojaras|Bologna": "2026-12-30T11:36",
-  "aurora-tromso|Bologna": "2026-12-30T11:36",
-  "fallas|Bologna": "2026-12-30T11:36",
-  "settimana-santa-siviglia|Bologna": "2026-12-30T11:37",
-  "kattenstoet|Bologna": "2026-12-30T11:37",
-  "landshut|Bologna": "2026-12-30T11:37",
-  "grunwald|Bologna": "2026-12-30T11:38",
-  "eclissi-spagna|Bologna": "2026-12-30T11:38",
-  "visby|Bologna": "2026-12-30T11:38",
-  "aurora-autunno|Bologna": "2026-12-30T11:38"
+  "busojaras|Bologna": "2026-12-30T15:11",
+  "aurora-tromso|Bologna": "2026-12-30T15:12",
+  "fallas|Bologna": "2026-12-30T15:12",
+  "settimana-santa-siviglia|Bologna": "2026-12-30T15:12",
+  "kattenstoet|Bologna": "2026-12-30T15:12",
+  "landshut|Bologna": "2026-12-30T15:13",
+  "grunwald|Bologna": "2026-12-30T15:13",
+  "eclissi-spagna|Bologna": "2026-12-30T15:13",
+  "visby|Bologna": "2026-12-30T15:14",
+  "aurora-autunno|Bologna": "2026-12-30T15:14"
  },
- "lastOk": "2026-12-30T11:36"
+ "lastOk": "2026-12-30T15:11"
 }
