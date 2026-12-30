@@ -1,0 +1,548 @@
+[
+ {
+  "id": "carnevale-venezia",
+  "title": "Carnevale di Venezia",
+  "place": "Venezia",
+  "kind": "Tradizioni",
+  "start": "2027-01-23",
+  "end": "2027-02-09",
+  "sure": true,
+  "why": "Maschere e costumi in posa tra canali e nebbia: ritratti eccezionali anche con poca attrezzatura.",
+  "shots": [
+   "Maschere all'alba a San Marco, prima della folla",
+   "Ritratti a San Giorgio o alla Salute con luce morbida",
+   "Riflessi e lampioni all'ora blu"
+  ],
+  "shotDays": [
+   8,
+   8,
+   8
+  ],
+  "tip": "Dormire a Mestre costa molto meno. Meglio un giorno feriale. Il programma dettagliato non era ancora pubblicato al 24 ottobre.",
+  "cost": {
+   "travel": 60,
+   "night": 85,
+   "nights": 1,
+   "day": 30,
+   "local": 10,
+   "extra": 0
+  },
+  "buyBy": "2027-01-10",
+  "url": "https://pixidia.com/it/carnevale-venezia-2027-programma/",
+  "iata": "",
+  "before": -7,
+  "sleep": "Mestre"
+ },
+ {
+  "id": "busojaras",
+  "title": "Busójárás, i mostri di Mohács",
+  "place": "Mohács, Ungheria",
+  "kind": "Tradizioni",
+  "start": "2027-02-04",
+  "end": "2027-02-09",
+  "sure": true,
+  "why": "Uomini con maschere di legno e pellicce attraversano il Danubio in barca e accendono falò. Quasi tutto è gratis.",
+  "shots": [
+   "Domenica: traversata del Danubio e sfilata",
+   "Ritratti ravvicinati delle maschere",
+   "Falò alla sera con tempi lenti"
+  ],
+  "shotDays": [
+   3,
+   3,
+   3
+  ],
+  "tip": "Il giorno principale è domenica 7 febbraio. Si arriva da Budapest in autobus in circa 3 ore, con biglietto da comprare prima.",
+  "cost": {
+   "travel": 80,
+   "night": 60,
+   "nights": 3,
+   "day": 30,
+   "local": 35,
+   "extra": 0
+  },
+  "buyBy": "2027-01-08",
+  "url": "https://pixidia.com/it/busojaras-mohacs-2027-carnevale-maschere-ungheria/",
+  "iata": "BUD",
+  "before": -2,
+  "sleep": "Mohács"
+ },
+ {
+  "id": "aurora-tromso",
+  "title": "Aurora boreale con luna nuova",
+  "place": "Tromsø, Norvegia",
+  "kind": "Cielo",
+  "start": "2027-03-06",
+  "end": "2027-03-10",
+  "sure": false,
+  "why": "Attorno alla luna nuova dell'8 marzo il cielo è più buio, e vicino all'equinozio le aurore sono più frequenti.",
+  "shots": [
+   "Aurora con montagne o fiordo in primo piano",
+   "Ora blu sulla città innevata",
+   "Autoritratto sotto l'aurora"
+  ],
+  "shotDays": [
+   1,
+   2,
+   3
+  ],
+  "tip": "L'aurora non è garantita: ho messo le notti attorno alla luna nuova. Porta treppiede e batterie di scorta. Con un'auto divisa in più persone si evitano i tour cari.",
+  "cost": {
+   "travel": 220,
+   "night": 130,
+   "nights": 4,
+   "day": 45,
+   "local": 90,
+   "extra": 0
+  },
+  "buyBy": "2027-01-10",
+  "url": "https://tripprof.com/it/blog/northern-lights-2026-trip-cost-guide/",
+  "iata": "TOS",
+  "before": 0,
+  "sleep": "Tromsø"
+ },
+ {
+  "id": "fallas",
+  "title": "Fallas di Valencia",
+  "place": "Valencia, Spagna",
+  "kind": "Tradizioni",
+  "start": "2027-03-16",
+  "end": "2027-03-19",
+  "sure": true,
+  "why": "Sculture alte come palazzi bruciate in strada nella notte del 19 marzo, con fuochi e abiti tradizionali.",
+  "shots": [
+   "Offerta dei fiori in abito tradizionale",
+   "Mascletà delle 14:00 in Plaza del Ayuntamiento",
+   "Cremà: roghi dalle 22:00, l'ultimo alle 23:00"
+  ],
+  "shotDays": [
+   2,
+   3,
+   3
+  ],
+  "tip": "Per la Cremà arriva almeno due ore prima e proteggi l'attrezzatura da cenere e scintille.",
+  "cost": {
+   "travel": 80,
+   "night": 110,
+   "nights": 3,
+   "day": 35,
+   "local": 15,
+   "extra": 0
+  },
+  "buyBy": "2027-01-10",
+  "url": "https://www.visitvalencia.com/agenda-valencia/programa-de-fallas-2027",
+  "iata": "VLC",
+  "before": -1,
+  "sleep": "Valencia"
+ },
+ {
+  "id": "settimana-santa-siviglia",
+  "title": "Settimana Santa a Siviglia",
+  "place": "Siviglia, Spagna",
+  "kind": "Tradizioni",
+  "start": "2027-03-24",
+  "end": "2027-03-26",
+  "sure": true,
+  "why": "Incappucciati, candele e incenso nei vicoli. La notte tra il 25 e il 26 marzo è la più intensa.",
+  "shots": [
+   "Processioni con luce laterale nel pomeriggio",
+   "Candele e volti nella notte della Madrugá",
+   "Dettagli: mani, cera, tuniche"
+  ],
+  "shotDays": [
+   0,
+   1,
+   1
+  ],
+  "tip": "Obiettivo luminoso e niente flash. È uno dei periodi più cari a Siviglia, quindi conviene bloccare subito una camera cancellabile.",
+  "cost": {
+   "travel": 110,
+   "night": 162,
+   "nights": 3,
+   "day": 45,
+   "local": 10,
+   "extra": 0
+  },
+  "buyBy": "2026-12-29",
+  "url": "https://tripprof.com/es/blog/seville-holy-week-2027-cost-guide/",
+  "iata": "SVQ",
+  "before": 0,
+  "sleep": "Siviglia"
+ },
+ {
+  "id": "calendimaggio",
+  "title": "Calendimaggio di Assisi",
+  "place": "Assisi, Umbria",
+  "kind": "Medioevo",
+  "start": "2027-05-05",
+  "end": "2027-05-08",
+  "sure": false,
+  "why": "Quattro giorni di cortei e scene di vita medievale tra le pietre di Assisi, con costumi curatissimi e fiaccole.",
+  "shots": [
+   "Cortei storici con luce del tramonto",
+   "Scene di vita medievale nei vicoli, di notte",
+   "Ritratti in costume prima delle sfilate"
+  ],
+  "shotDays": [
+   1,
+   1,
+   2
+  ],
+  "tip": "Date ricavate dalla regola ufficiale: da mercoledì a sabato dopo il primo maggio. Da confermare.",
+  "cost": {
+   "travel": 60,
+   "night": 75,
+   "nights": 2,
+   "day": 35,
+   "local": 0,
+   "extra": 30
+  },
+  "buyBy": "2027-03-15",
+  "url": "https://www.umbriatourism.it/en/-/calendimaggio-event",
+  "iata": "",
+  "before": -1,
+  "sleep": "Assisi"
+ },
+ {
+  "id": "kattenstoet",
+  "title": "Kattenstoet, la parata dei gatti",
+  "place": "Ypres, Belgio",
+  "kind": "Tradizioni",
+  "start": "2027-05-09",
+  "end": "2027-05-09",
+  "sure": true,
+  "why": "Corteo in costume con carri e gatti giganti in una città fiamminga. Si tiene ogni tre anni.",
+  "shots": [
+   "Corteo e carri sulla Grote Markt",
+   "Ritratti dei figuranti in costume"
+  ],
+  "shotDays": [
+   0,
+   0
+  ],
+  "tip": "La prossima edizione dopo questa sarà probabilmente nel 2030.",
+  "cost": {
+   "travel": 70,
+   "night": 90,
+   "nights": 2,
+   "day": 40,
+   "local": 40,
+   "extra": 0
+  },
+  "buyBy": "2027-02-28",
+  "url": "https://en.wikipedia.org/wiki/Kattenstoet",
+  "iata": "CRL",
+  "before": 1,
+  "sleep": "Ypres"
+ },
+ {
+  "id": "belgioioso",
+  "title": "Belgioioso Medievale",
+  "place": "Belgioioso, Pavia",
+  "kind": "Medioevo",
+  "start": "2027-05-29",
+  "end": "2027-05-30",
+  "sure": false,
+  "why": "Torneo di cavalieri, falconieri, corteo con le fiaccole e spettacoli di fuoco attorno a un castello. Si può fare in giornata.",
+  "shots": [
+   "Torneo dei cavalieri: congela l'azione a 1/1000",
+   "Falchi in volo",
+   "Corteo con le fiaccole e fuoco la sera"
+  ],
+  "shotDays": [
+   0,
+   1,
+   0
+  ],
+  "tip": "Date stimate sull'edizione 2026, che era il 30 e 31 maggio. Contatta l'organizzazione prima di muoverti.",
+  "cost": {
+   "travel": 30,
+   "night": 0,
+   "nights": 0,
+   "day": 25,
+   "local": 0,
+   "extra": 15
+  },
+  "buyBy": "2027-05-01",
+  "url": "https://www.mentelocale.it/pavia/126731-belgioioso-medievale-2026-rievocazione-storica-con-spettacoli-giochi-cibo-e-mercato.htm",
+  "iata": "",
+  "before": 0,
+  "sleep": "Belgioioso"
+ },
+ {
+  "id": "landshut",
+  "title": "Landshuter Hochzeit, nozze del 1475",
+  "place": "Landshut, Baviera",
+  "kind": "Medioevo",
+  "start": "2027-06-25",
+  "end": "2027-07-18",
+  "sure": true,
+  "why": "La grande rievocazione medievale che torna solo ogni quattro anni: oltre 2.000 figuranti in costume per le strade della città.",
+  "shots": [
+   "Corteo nuziale per le vie della città",
+   "Cavalieri e giochi storici",
+   "Ritratti dei figuranti e degli accampamenti"
+  ],
+  "shotDays": [
+   2,
+   1,
+   1
+  ],
+  "tip": "La prossima volta sarà nel 2031. Controlla sul sito ufficiale giorni del corteo e vendita dei biglietti prima di comprare il volo. Da Monaco si arriva in treno.",
+  "cost": {
+   "travel": 110,
+   "night": 110,
+   "nights": 2,
+   "day": 45,
+   "local": 30,
+   "extra": 40
+  },
+  "buyBy": "2027-01-31",
+  "url": "https://rove.me/to/bavaria/landshut-wedding-landshuter-hochzeit",
+  "iata": "MUC",
+  "before": 0,
+  "sleep": "Landshut"
+ },
+ {
+  "id": "castelluccio",
+  "title": "Fioritura di Castelluccio",
+  "place": "Castelluccio di Norcia",
+  "kind": "Natura",
+  "start": "2027-06-26",
+  "end": "2027-07-04",
+  "sure": false,
+  "why": "Lenticchie, papaveri e fiordalisi colorano l'altopiano a strisce sotto i Monti Sibillini.",
+  "shots": [
+   "Alba dall'alto con nebbia sull'altopiano",
+   "Geometrie dei campi con teleobiettivo",
+   "Via Lattea sopra il borgo"
+  ],
+  "shotDays": [
+   1,
+   1,
+   1
+  ],
+  "tip": "Il picco cambia ogni anno con il meteo, quindi aspetta le notizie di giugno. Nei fine settimana del 2026 le auto erano limitate e c'erano navette.",
+  "cost": {
+   "travel": 60,
+   "night": 75,
+   "nights": 1,
+   "day": 30,
+   "local": 15,
+   "extra": 5
+  },
+  "buyBy": "2027-05-31",
+  "url": "https://www.lanazione.it/umbria/fioritura-castelluccio-di-norcia-2026-ci-siamo-parcheggi-navette-orari-e-biglietti-cosa-ce-da-sapere-83d8ec05",
+  "iata": "",
+  "before": 0,
+  "sleep": "Norcia"
+ },
+ {
+  "id": "palio-siena",
+  "title": "Palio di Siena",
+  "place": "Siena",
+  "kind": "Tradizioni",
+  "start": "2027-07-02",
+  "end": "2027-07-02",
+  "sure": true,
+  "why": "Corteo storico con armature e sbandieratori, poi la corsa. Dal centro della piazza si assiste gratis.",
+  "shots": [
+   "Prove dei giorni prima, con meno folla",
+   "Corteo storico in costume",
+   "Cavalli alla curva di San Martino con panning"
+  ],
+  "shotDays": [
+   -1,
+   0,
+   0
+  ],
+  "tip": "Si corre anche il 16 agosto. Per il centro della piazza bisogna arrivare con ore di anticipo e lo spazio per l'attrezzatura è poco.",
+  "cost": {
+   "travel": 60,
+   "night": 110,
+   "nights": 2,
+   "day": 35,
+   "local": 0,
+   "extra": 0
+  },
+  "buyBy": "2027-03-01",
+  "url": "https://www.italia.it/en/tuscany/siena/things-to-do/event-palio-di-siena",
+  "iata": "",
+  "before": 1,
+  "sleep": "Siena"
+ },
+ {
+  "id": "monteriggioni",
+  "title": "Monteriggioni di Torri si Corona",
+  "place": "Monteriggioni, Siena",
+  "kind": "Medioevo",
+  "start": "2027-07-09",
+  "end": "2027-07-18",
+  "sure": false,
+  "why": "Armati, artigiani e musici dentro una cerchia di mura medievali intatta. Biglietto d'ingresso basso.",
+  "shots": [
+   "Mura e torri all'ora dorata",
+   "Armati e duelli in piazza",
+   "Fiaccole e musici di notte"
+  ],
+  "shotDays": [
+   0,
+   0,
+   0
+  ],
+  "tip": "Si tiene a luglio, ma le date 2027 non sono pubblicate: queste sono indicative.",
+  "cost": {
+   "travel": 60,
+   "night": 75,
+   "nights": 1,
+   "day": 30,
+   "local": 0,
+   "extra": 15
+  },
+  "buyBy": "2027-06-01",
+  "url": "https://www.visittuscany.com/it/eventi/monteriggioni-di-torri-si-corona/",
+  "iata": "",
+  "before": 0,
+  "sleep": "Monteriggioni"
+ },
+ {
+  "id": "grunwald",
+  "title": "Battaglia di Grunwald",
+  "place": "Grunwald, Polonia",
+  "kind": "Medioevo",
+  "start": "2027-07-17",
+  "end": "2027-07-17",
+  "sure": false,
+  "why": "Circa 1.500 rievocatori in armatura si scontrano in campo aperto: la foto di massa di cavalieri che cerchi.",
+  "shots": [
+   "Accampamenti e vestizione delle armature al mattino",
+   "Scontro in campo con teleobiettivo",
+   "Ritratti dei cavalieri sporchi di polvere dopo la battaglia"
+  ],
+  "shotDays": [
+   -1,
+   0,
+   0
+  ],
+  "tip": "Data stimata: il sabato più vicino al 15 luglio. Conviene un'auto da Varsavia o Danzica e dormire in zona.",
+  "cost": {
+   "travel": 90,
+   "night": 55,
+   "nights": 3,
+   "day": 25,
+   "local": 70,
+   "extra": 10
+  },
+  "buyBy": "2027-03-31",
+  "url": "https://www.pap.pl/aktualnosci/15-tys-rekonstruktorow-wzielo-udzial-w-inscenizacji-bitwy-pod-grunwaldem-0",
+  "iata": "WAW",
+  "before": 2,
+  "sleep": "Olsztynek"
+ },
+ {
+  "id": "eclissi-spagna",
+  "title": "Eclissi totale in Costa del Sol",
+  "place": "Marbella, Spagna",
+  "kind": "Cielo",
+  "start": "2027-08-02",
+  "end": "2027-08-02",
+  "before": 2,
+  "arriveBy": "2027-08-01",
+  "buyBy": "2027-01-15",
+  "iata": "AGP",
+  "sleep": "Marbella",
+  "star": true,
+  "sure": true,
+  "cost": {
+   "travel": 274,
+   "night": 73,
+   "nights": 3,
+   "day": 30,
+   "local": 50,
+   "extra": 0
+  },
+  "shotDays": [
+   -1,
+   0,
+   0,
+   0
+  ],
+  "shots": [
+   "Sopralluogo sulla spiaggia alla stessa ora del giorno dopo",
+   "Corona solare con teleobiettivo da 400 mm o più",
+   "Grandangolo con spiaggia, folla e cielo buio",
+   "Silhouette delle persone che guardano il cielo"
+  ],
+  "why": "A Marbella il buio totale dura 3 minuti e 16 secondi, dalle 10:46. Più a sud dura di più: 4 minuti e 26 ad Algeciras e 4 minuti e 38 a Tarifa, ma lì dormire costa molto.",
+  "tip": "Dormi verso Málaga e la mattina spostati a ovest molto presto: a Málaga la totalità dura solo 1 minuto e 49. Aspettati traffico e autobus pieni. Serve un filtro solare davanti all'obiettivo per le fasi parziali: si toglie solo durante la totalità.",
+  "url": "https://www.astronomiavisioncertificada.com/blog/hora-exacta-eclipse-solar-ciudades-espana"
+ },
+ {
+  "id": "visby",
+  "title": "Settimana medievale di Visby",
+  "place": "Visby, Svezia",
+  "kind": "Medioevo",
+  "start": "2027-08-08",
+  "end": "2027-08-15",
+  "sure": false,
+  "why": "Un'intera città murata sul Baltico vive in costume per una settimana, con tornei e mercato.",
+  "shots": [
+   "Tornei",
+   "Vita in costume tra le mura",
+   "Tramonto sul mare con figuranti"
+  ],
+  "shotDays": [
+   1,
+   2,
+   2
+  ],
+  "tip": "Date ricavate dalla regola del festival (domenica della settimana 31 fino alla 32). L'alloggio è la spesa che pesa di più: valuta il campeggio.",
+  "cost": {
+   "travel": 200,
+   "night": 120,
+   "nights": 3,
+   "day": 45,
+   "local": 50,
+   "extra": 35
+  },
+  "buyBy": "2027-02-28",
+  "url": "https://www.medeltidsveckan.se/en/about-medieval-week",
+  "iata": "VBY",
+  "before": 0,
+  "sleep": "Visby"
+ },
+ {
+  "id": "aurora-autunno",
+  "title": "Aurora d'autunno in Lapponia",
+  "place": "Abisko, Svezia",
+  "kind": "Cielo",
+  "start": "2027-09-28",
+  "end": "2027-10-02",
+  "sure": false,
+  "why": "Luna nuova tra il 29 e il 30 settembre, laghi non ancora ghiacciati e boschi gialli: aurora riflessa senza il gelo dell'inverno.",
+  "shots": [
+   "Aurora riflessa nel lago Torneträsk",
+   "Betulle gialle nel parco di Abisko",
+   "Panorama di Lapporten al tramonto"
+  ],
+  "shotDays": [
+   1,
+   2,
+   3
+  ],
+  "tip": "L'aurora non è garantita. Ostelli e cucina comune abbassano molto la spesa.",
+  "cost": {
+   "travel": 260,
+   "night": 75,
+   "nights": 4,
+   "day": 35,
+   "local": 60,
+   "extra": 0
+  },
+  "buyBy": "2027-05-15",
+  "url": "https://tripprof.com/it/blog/northern-lights-2026-trip-cost-guide/",
+  "iata": "KRN",
+  "before": 0,
+  "sleep": "Abisko"
+ }
+]
