@@ -178,10 +178,9 @@ const urg=e=>{const k=days(today(),e.buyBy||e.start);return k<=0?0:k<=45?1:2};
 const buy=e=>['Compra adesso','Compra entro il '+fd(e.buyBy,{day:'numeric',month:'long'}),"C'è tempo fino al "+fd(e.buyBy,{day:'numeric',month:'long'})][urg(e)];
 const link=u=>/^https:\/\//.test(u||'')?esc(u):'';
 function links(e){const s=plus(e.start,-n(e.before)),x=plus(s,n(e.cost?.nights)),a=(D.set.air||'BLQ').split(/[ ,;]+/)[0].toUpperCase();
- const L=[];if(e.iata){L.push(['Skyscanner',/^[A-Z]{3}$/.test(a)?`https://www.skyscanner.it/trasporti/voli/${a}/${e.iata}/${s.slice(2).replace(/-/g,'')}/${x.slice(2).replace(/-/g,'')}/`:'https://www.skyscanner.it/']);
- L.push(['Google Voli','https://www.google.com/travel/flights?q='+encodeURIComponent(`voli da ${a||'Italia'} a ${e.iata} dal ${s} al ${x}`)])}
+ const L=[];if(e.iata){L.push(['Skyscanner',/^[A-Z]{3}$/.test(a)?`https://www.skyscanner.it/trasporti/voli/${a}/${e.iata}/${s.slice(2).replace(/-/g,'')}/${x.slice(2).replace(/-/g,'')}/`:'https://www.skyscanner.it/']);}
  if(n(e.cost?.nights))L.push(['Booking',`https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(e.sleep||e.place)}&checkin=${s}&checkout=${x}&group_adults=${ppl()}&no_rooms=${Math.ceil(ppl()/2)}`]);
- L.push(['lastminute.com','https://www.it.lastminute.com/']);return L.map(([t,u])=>`<a class="btn alt" target="_blank" rel="noopener" href="${esc(u)}">${t}</a>`).join('')}
+ return L.map(([t,u])=>`<a class="btn alt" target="_blank" rel="noopener" href="${esc(u)}">${t}</a>`).join('')}
 // Interessi: ogni evento ha l'elenco dei suoi in "in". L'ultimo scelto resta su questo telefono.
 const INT={'Fotografia':'Eventi scelti apposta per le foto: cieli, natura, rievocazioni, riti e animali.','Animali selvatici':'Posti dove fotografare animali liberi, con il periodo migliore e la strada per arrivarci. Le date sono quelle che ti consiglio.','Arte e mostre':'Mostre e fiere d\'arte. Se durano mesi, costi e voli valgono per le date che ti propongo.','Musica':'Festival in Europa.','Cibo e vino':'Fiere, feste e assaggi.','Fumetti, giochi e libri':'Fiere e feste per lettori e giocatori.','Riti e tradizioni':'Feste, processioni e carnevali.','Storia':'Rievocazioni, medioevo e corse d\'epoca.','Motori e bici':'Auto e biciclette, moderne e d\'epoca.','Tutti':'Tutto quello che c\'è in elenco.'};
 let inter='Fotografia';try{const x=localStorage.getItem('viaggi-interesse');if(INT[x])inter=x}catch{}
