@@ -7,6 +7,9 @@ const cfg = await read('data/config.json', {}), events = await read('data/events
 let prices = await read('data/prices.json', []);
 state.seen ||= {};
 const rome = adesso(), today = rome.slice(0, 10);
+if (process.env.GITHUB_EVENT_NAME === 'schedule' && state.lastOk && Date.parse(rome + 'Z') - Date.parse(state.lastOk + 'Z') < 40 * 6e4) {
+  console.log('Prezzi già controllati alle ' + state.lastOk.slice(11) + '.'); process.exit(0);
+}
 let ok = 0, none = 0, failed = 0, row = 0; const alerts = [];
 // Una ricerca ogni 15 secondi per non pesare su Kiwi.com, e dopo 8 rifiuti di fila si aspetta l'ora dopo.
 for (const j of lavori(events, cfg.origins || [], state.seen)) {
