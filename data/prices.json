@@ -1,30 +1,111 @@
 [
  {
+  "eventId": "visby",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 412,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T11:38",
+  "seen": "2026-12-30T11:38",
+  "url": "https://kiwi.com/u/7bf7wzj5fv",
+  "note": "da Bologna (BLQ), 08/08/2027 - 11/08/2027, 4 scali in tutto, arrivo il 08/08/2027 alle 20:40"
+ },
+ {
   "eventId": "eclissi-spagna",
-  "kind": "alloggio",
-  "amount": 73,
-  "source": "Booking.com",
-  "url": "https://www.booking.com/hotel/es/bienvenido-a-tu-habitacion.html?checkin=2027-07-31&checkout=2027-08-03&no_rooms=1&group_adults=1&selected_currency=EUR",
-  "at": "2026-12-29T22:25",
-  "note": "Bienvenido a tu habitacion a Calahonda, 219 € per 3 notti. È un ostello senza voto visibile"
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 277,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T11:38",
+  "seen": "2026-12-30T11:38",
+  "url": "https://kiwi.com/u/ny6psh9c6k",
+  "note": "da Bologna (BLQ), 31/07/2027 - 03/08/2027, 3 scali in tutto, arrivo il 31/07/2027 alle 23:00"
+ },
+ {
+  "eventId": "grunwald",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 110,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T11:38",
+  "seen": "2026-12-30T11:38",
+  "url": "https://kiwi.com/u/qcuzc3865v",
+  "note": "da Bologna (BLQ), 15/07/2027 - 18/07/2027, diretto, arrivo il 15/07/2027 alle 21:55"
  },
  {
   "eventId": "landshut",
-  "kind": "alloggio",
-  "amount": 109,
-  "source": "Booking.com",
-  "url": "https://www.booking.com/hotel/de/bettstadl.html?checkin=2027-06-25&checkout=2027-06-27&no_rooms=1&group_adults=1&selected_currency=EUR",
-  "at": "2026-12-29T22:25",
-  "note": "Hotel Bettstadl, 218 € per 2 notti"
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 328,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T11:37",
+  "seen": "2026-12-30T11:37",
+  "url": "https://kiwi.com/u/fgv5jk8gd7",
+  "note": "da Bologna (BLQ), 25/06/2027 - 27/06/2027, 2 scali in tutto, arrivo il 25/06/2027 alle 10:10"
+ },
+ {
+  "eventId": "kattenstoet",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 133,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T11:37",
+  "seen": "2026-12-30T11:37",
+  "url": "https://kiwi.com/u/8bp36zwbg2",
+  "note": "da Bologna (BLQ), 08/05/2027 - 10/05/2027, diretto, arrivo il 08/05/2027 alle 07:50"
+ },
+ {
+  "eventId": "settimana-santa-siviglia",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 219,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T11:37",
+  "seen": "2026-12-30T11:37",
+  "url": "https://kiwi.com/u/cnsbbbkpur",
+  "note": "da Bologna (BLQ), 24/03/2027 - 27/03/2027, diretto, arrivo il 24/03/2027 alle 15:25"
+ },
+ {
+  "eventId": "fallas",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 187,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T11:36",
+  "seen": "2026-12-30T11:36",
+  "url": "https://kiwi.com/u/6sppqd2cvf",
+  "note": "da Bologna (BLQ), 17/03/2027 - 20/03/2027, 2 scali in tutto, arrivo il 18/03/2027 alle 09:15"
  },
  {
   "eventId": "aurora-tromso",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 178,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T11:36",
+  "seen": "2026-12-30T11:36",
+  "url": "https://kiwi.com/u/vgdvmz7ubj",
+  "note": "da Bologna (BLQ), 06/03/2027 - 10/03/2027, 2 scali in tutto, arrivo il 07/03/2027 alle 19:40"
+ },
+ {
+  "eventId": "busojaras",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 101,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T11:36",
+  "seen": "2026-12-30T11:36",
+  "url": "https://kiwi.com/u/vdhyn6885v",
+  "note": "da Bologna (BLQ), 06/02/2027 - 09/02/2027, 1 scalo in tutto, arrivo il 06/02/2027 alle 13:15"
+ },
+ {
+  "eventId": "fallas",
   "kind": "alloggio",
-  "amount": 137.7,
+  "amount": 42.07,
   "source": "Booking.com",
-  "url": "https://www.booking.com/hotel/no/citycamp-tromso.html?checkin=2027-03-06&checkout=2027-03-10&no_rooms=1&group_adults=1&selected_currency=EUR",
+  "url": "https://www.booking.com/hotel/es/nest-youth-hostel.html?checkin=2027-03-17&checkout=2027-03-20&no_rooms=1&group_adults=1&selected_currency=EUR",
   "at": "2026-12-29T22:25",
-  "note": "The Tromso Hostel, 551 € per 4 notti, voto 8. Controlla se la camera è condivisa"
+  "note": "Red Nest Hostel, 126 € per 3 notti. È un ostello: controlla se la camera è condivisa"
  },
  {
   "eventId": "settimana-santa-siviglia",
@@ -36,12 +117,30 @@
   "note": "JOY Setas Coworking, 157 € per 3 notti in centro. È un ostello: controlla se la camera è condivisa"
  },
  {
-  "eventId": "fallas",
+  "eventId": "aurora-tromso",
   "kind": "alloggio",
-  "amount": 42.07,
+  "amount": 137.7,
   "source": "Booking.com",
-  "url": "https://www.booking.com/hotel/es/nest-youth-hostel.html?checkin=2027-03-17&checkout=2027-03-20&no_rooms=1&group_adults=1&selected_currency=EUR",
+  "url": "https://www.booking.com/hotel/no/citycamp-tromso.html?checkin=2027-03-06&checkout=2027-03-10&no_rooms=1&group_adults=1&selected_currency=EUR",
   "at": "2026-12-29T22:25",
-  "note": "Red Nest Hostel, 126 € per 3 notti. È un ostello: controlla se la camera è condivisa"
+  "note": "The Tromso Hostel, 551 € per 4 notti, voto 8. Controlla se la camera è condivisa"
+ },
+ {
+  "eventId": "landshut",
+  "kind": "alloggio",
+  "amount": 109,
+  "source": "Booking.com",
+  "url": "https://www.booking.com/hotel/de/bettstadl.html?checkin=2027-06-25&checkout=2027-06-27&no_rooms=1&group_adults=1&selected_currency=EUR",
+  "at": "2026-12-29T22:25",
+  "note": "Hotel Bettstadl, 218 € per 2 notti"
+ },
+ {
+  "eventId": "eclissi-spagna",
+  "kind": "alloggio",
+  "amount": 73,
+  "source": "Booking.com",
+  "url": "https://www.booking.com/hotel/es/bienvenido-a-tu-habitacion.html?checkin=2027-07-31&checkout=2027-08-03&no_rooms=1&group_adults=1&selected_currency=EUR",
+  "at": "2026-12-29T22:25",
+  "note": "Bienvenido a tu habitacion a Calahonda, 219 € per 3 notti. È un ostello senza voto visibile"
  }
 ]
