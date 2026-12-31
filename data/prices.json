@@ -1,5 +1,60 @@
 [
  {
+  "eventId": "up-helly-aa",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 771,
+  "source": "Kiwi.com",
+  "at": "2026-12-31T01:33",
+  "seen": "2026-12-31T01:33",
+  "url": "https://kiwi.com/u/juzbfdrf2r",
+  "note": "da Bologna (BLQ), 25/01/2027 - 28/01/2027, 5 scali in tutto, arrivo il 27/01/2027 alle 07:35"
+ },
+ {
+  "eventId": "mamuthones",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 126,
+  "source": "Kiwi.com",
+  "at": "2026-12-31T01:32",
+  "seen": "2026-12-31T01:32",
+  "url": "https://kiwi.com/u/37948j3twq",
+  "note": "da Bologna (BLQ), 16/01/2027 - 18/01/2027, 2 scali in tutto, arrivo il 16/01/2027 alle 11:00"
+ },
+ {
+  "eventId": "fallas",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 182,
+  "source": "Kiwi.com",
+  "at": "2026-12-31T01:31",
+  "seen": "2026-12-31T01:31",
+  "url": "https://kiwi.com/u/wg3jckp7wd",
+  "note": "da Bologna (BLQ), 17/03/2027 - 20/03/2027, 2 scali in tutto, arrivo il 18/03/2027 alle 09:15"
+ },
+ {
+  "eventId": "aurora-tromso",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 216,
+  "source": "Kiwi.com",
+  "at": "2026-12-31T01:31",
+  "seen": "2026-12-31T01:31",
+  "url": "https://kiwi.com/u/jmrcpnhfuq",
+  "note": "da Bologna (BLQ), 06/03/2027 - 10/03/2027, 3 scali in tutto, arrivo il 07/03/2027 alle 08:25"
+ },
+ {
+  "eventId": "gamescom",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 181,
+  "source": "Kiwi.com",
+  "at": "2026-12-31T01:29",
+  "seen": "2026-12-31T01:29",
+  "url": "https://kiwi.com/u/35quk3bd59",
+  "note": "da Bologna (BLQ), 27/08/2027 - 29/08/2027, diretto, arrivo il 27/08/2027 alle 22:45"
+ },
+ {
   "eventId": "cranes-hornborga",
   "kind": "volo",
   "origin": "Bologna",
@@ -39,20 +94,9 @@
   "amount": 354,
   "source": "Kiwi.com",
   "at": "2026-12-30T19:44",
-  "seen": "2026-12-30T19:44",
-  "url": "https://kiwi.com/u/ufhw4whsvs",
+  "seen": "2026-12-31T01:32",
+  "url": "https://kiwi.com/u/7gj6zpy64n",
   "note": "da Bologna (BLQ), 25/06/2027 - 27/06/2027, 1 scalo in tutto, arrivo il 25/06/2027 alle 16:50"
- },
- {
-  "eventId": "fallas",
-  "kind": "volo",
-  "origin": "Bologna",
-  "amount": 154,
-  "source": "Kiwi.com",
-  "at": "2026-12-30T19:43",
-  "seen": "2026-12-30T19:43",
-  "url": "https://kiwi.com/u/wg8w65qt39",
-  "note": "da Bologna (BLQ), 17/03/2027 - 20/03/2027, 2 scali in tutto, arrivo il 18/03/2027 alle 09:15"
  },
  {
   "eventId": "aurora-tromso",
@@ -66,48 +110,26 @@
   "note": "da Bologna (BLQ), 06/03/2027 - 10/03/2027, 3 scali in tutto, arrivo il 07/03/2027 alle 08:25"
  },
  {
+  "eventId": "fallas",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 154,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T19:43",
+  "seen": "2026-12-30T19:43",
+  "url": "https://kiwi.com/u/wg8w65qt39",
+  "note": "da Bologna (BLQ), 17/03/2027 - 20/03/2027, 2 scali in tutto, arrivo il 18/03/2027 alle 09:15"
+ },
+ {
   "eventId": "foche-donna-nook",
   "kind": "volo",
   "origin": "Bologna",
   "amount": 160,
   "source": "Kiwi.com",
   "at": "2026-12-30T19:42",
-  "seen": "2026-12-30T19:42",
-  "url": "https://kiwi.com/u/nycnqxj6jr",
+  "seen": "2026-12-31T01:30",
+  "url": "https://kiwi.com/u/mfqq424w4p",
   "note": "da Bologna (BLQ), 19/11/2027 - 21/11/2027, diretto, arrivo il 19/11/2027 alle 22:10"
- },
- {
-  "eventId": "oktoberfest",
-  "kind": "volo",
-  "origin": "Bologna",
-  "amount": 311,
-  "source": "Kiwi.com",
-  "at": "2026-12-30T17:42",
-  "seen": "2026-12-30T17:42",
-  "url": "https://kiwi.com/u/t3bjb762xt",
-  "note": "da Bologna (BLQ), 21/09/2027 - 23/09/2027, 1 scalo in tutto, arrivo il 21/09/2027 alle 18:20"
- },
- {
-  "eventId": "bisonti-bialowieza",
-  "kind": "volo",
-  "origin": "Bologna",
-  "amount": 87,
-  "source": "Kiwi.com",
-  "at": "2026-12-30T17:42",
-  "seen": "2026-12-30T17:42",
-  "url": "https://kiwi.com/u/kzkbyrntgw",
-  "note": "da Bologna (BLQ), 07/10/2027 - 10/10/2027, diretto, arrivo il 07/10/2027 alle 21:55"
- },
- {
-  "eventId": "cervi-richmond",
-  "kind": "volo",
-  "origin": "Bologna",
-  "amount": 122,
-  "source": "Kiwi.com",
-  "at": "2026-12-30T17:42",
-  "seen": "2026-12-30T17:42",
-  "url": "https://kiwi.com/u/uzum33juqn",
-  "note": "da Bologna (BLQ), 12/10/2027 - 14/10/2027, diretto, arrivo il 12/10/2027 alle 07:50"
  },
  {
   "eventId": "spiel-essen",
@@ -116,20 +138,53 @@
   "amount": 261,
   "source": "Kiwi.com",
   "at": "2026-12-30T17:42",
-  "seen": "2026-12-30T17:42",
-  "url": "https://kiwi.com/u/y583c9sbq3",
+  "seen": "2026-12-31T01:30",
+  "url": "https://kiwi.com/u/kb27ubuzmd",
   "note": "da Bologna (BLQ), 21/10/2027 - 23/10/2027, 2 scali in tutto, arrivo il 21/10/2027 alle 21:35"
  },
  {
-  "eventId": "street-parade",
+  "eventId": "cervi-richmond",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 257,
+  "amount": 122,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T17:42",
+  "seen": "2026-12-31T01:30",
+  "url": "https://kiwi.com/u/nmb8rvnc7s",
+  "note": "da Bologna (BLQ), 12/10/2027 - 14/10/2027, diretto, arrivo il 12/10/2027 alle 07:50"
+ },
+ {
+  "eventId": "bisonti-bialowieza",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 87,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T17:42",
+  "seen": "2026-12-31T01:29",
+  "url": "https://kiwi.com/u/yy7w7z36y8",
+  "note": "da Bologna (BLQ), 07/10/2027 - 10/10/2027, diretto, arrivo il 07/10/2027 alle 21:55"
+ },
+ {
+  "eventId": "oktoberfest",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 311,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T17:42",
+  "seen": "2026-12-31T01:29",
+  "url": "https://kiwi.com/u/7mp5h7djtf",
+  "note": "da Bologna (BLQ), 21/09/2027 - 23/09/2027, 1 scalo in tutto, arrivo il 21/09/2027 alle 07:10"
+ },
+ {
+  "eventId": "fenicotteri-camargue",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 121,
   "source": "Kiwi.com",
   "at": "2026-12-30T17:41",
-  "seen": "2026-12-30T17:41",
-  "url": "https://kiwi.com/u/sr8kxjsrgk",
-  "note": "da Bologna (BLQ), 14/08/2027 - 15/08/2027, 2 scali in tutto, arrivo il 14/08/2027 alle 21:20"
+  "seen": "2026-12-31T01:29",
+  "url": "https://kiwi.com/u/22s7bzbbyg",
+  "note": "da Bologna (BLQ), 15/09/2027 - 17/09/2027, 1 scalo in tutto, arrivo il 15/09/2027 alle 09:00"
  },
  {
   "eventId": "gamescom",
@@ -143,14 +198,47 @@
   "note": "da Bologna (BLQ), 27/08/2027 - 29/08/2027, diretto, arrivo il 27/08/2027 alle 22:45"
  },
  {
-  "eventId": "fenicotteri-camargue",
+  "eventId": "street-parade",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 257,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T17:41",
+  "seen": "2026-12-31T01:28",
+  "url": "https://kiwi.com/u/sfcsgn2nbj",
+  "note": "da Bologna (BLQ), 14/08/2027 - 15/08/2027, 2 scali in tutto, arrivo il 14/08/2027 alle 21:20"
+ },
+ {
+  "eventId": "sziget",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 190,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T17:40",
+  "seen": "2026-12-31T01:28",
+  "url": "https://kiwi.com/u/gsfbyfmjrt",
+  "note": "da Bologna (BLQ), 10/08/2027 - 15/08/2027, 1 scalo in tutto, arrivo il 10/08/2027 alle 21:35"
+ },
+ {
+  "eventId": "santa-rosalia",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 80,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T17:40",
+  "seen": "2026-12-31T01:28",
+  "url": "https://kiwi.com/u/gdzx42f34x",
+  "note": "da Bologna (BLQ), 14/07/2027 - 16/07/2027, diretto, arrivo il 14/07/2027 alle 19:00"
+ },
+ {
+  "eventId": "arles",
   "kind": "volo",
   "origin": "Bologna",
   "amount": 121,
   "source": "Kiwi.com",
-  "at": "2026-12-30T17:41",
-  "seen": "2026-12-30T17:41",
-  "url": "https://kiwi.com/u/yh2yx67m2k",
+  "at": "2026-12-30T17:40",
+  "seen": "2026-12-31T01:27",
+  "url": "https://kiwi.com/u/ctyhm592vv",
   "note": "da Bologna (BLQ), 15/09/2027 - 17/09/2027, 1 scalo in tutto, arrivo il 15/09/2027 alle 09:00"
  },
  {
@@ -160,64 +248,9 @@
   "amount": 128,
   "source": "Kiwi.com",
   "at": "2026-12-30T17:40",
-  "seen": "2026-12-30T17:40",
-  "url": "https://kiwi.com/u/tkpxx3fzzf",
+  "seen": "2026-12-31T01:27",
+  "url": "https://kiwi.com/u/u594kbt5rx",
   "note": "da Bologna (BLQ), 01/07/2027 - 03/07/2027, 1 scalo in tutto, arrivo il 01/07/2027 alle 18:40"
- },
- {
-  "eventId": "arles",
-  "kind": "volo",
-  "origin": "Bologna",
-  "amount": 121,
-  "source": "Kiwi.com",
-  "at": "2026-12-30T17:40",
-  "seen": "2026-12-30T17:40",
-  "url": "https://kiwi.com/u/kvcgntuv64",
-  "note": "da Bologna (BLQ), 15/09/2027 - 17/09/2027, 1 scalo in tutto, arrivo il 15/09/2027 alle 09:00"
- },
- {
-  "eventId": "santa-rosalia",
-  "kind": "volo",
-  "origin": "Bologna",
-  "amount": 80,
-  "source": "Kiwi.com",
-  "at": "2026-12-30T17:40",
-  "seen": "2026-12-30T17:40",
-  "url": "https://kiwi.com/u/dtduyw8zdf",
-  "note": "da Bologna (BLQ), 14/07/2027 - 16/07/2027, diretto, arrivo il 14/07/2027 alle 19:00"
- },
- {
-  "eventId": "sziget",
-  "kind": "volo",
-  "origin": "Bologna",
-  "amount": 190,
-  "source": "Kiwi.com",
-  "at": "2026-12-30T17:40",
-  "seen": "2026-12-30T17:40",
-  "url": "https://kiwi.com/u/mbgqc7fqwn",
-  "note": "da Bologna (BLQ), 10/08/2027 - 15/08/2027, 1 scalo in tutto, arrivo il 10/08/2027 alle 21:35"
- },
- {
-  "eventId": "documenta",
-  "kind": "volo",
-  "origin": "Bologna",
-  "amount": 312,
-  "source": "Kiwi.com",
-  "at": "2026-12-30T17:39",
-  "seen": "2026-12-30T19:48",
-  "url": "https://kiwi.com/u/snkrq233jj",
-  "note": "da Bologna (BLQ), 02/09/2027 - 05/09/2027, 1 scalo in tutto, arrivo il 02/09/2027 alle 11:05"
- },
- {
-  "eventId": "orso-finlandia",
-  "kind": "volo",
-  "origin": "Bologna",
-  "amount": 462,
-  "source": "Kiwi.com",
-  "at": "2026-12-30T17:39",
-  "seen": "2026-12-30T19:48",
-  "url": "https://kiwi.com/u/t5m5u945rg",
-  "note": "da Bologna (BLQ), 15/06/2027 - 18/06/2027, 5 scali in tutto, arrivo il 17/06/2027 alle 11:50"
  },
  {
   "eventId": "sonar",
@@ -231,26 +264,26 @@
   "note": "da Bologna (BLQ), 17/06/2027 - 19/06/2027, diretto, arrivo il 17/06/2027 alle 21:05"
  },
  {
-  "eventId": "lince-andujar",
+  "eventId": "orso-finlandia",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 219,
+  "amount": 462,
   "source": "Kiwi.com",
-  "at": "2026-12-30T17:38",
-  "seen": "2026-12-30T19:47",
-  "url": "https://kiwi.com/u/tz9hx3vsyu",
-  "note": "da Bologna (BLQ), 27/05/2027 - 30/05/2027, 1 scalo in tutto, arrivo il 28/05/2027 alle 09:10"
+  "at": "2026-12-30T17:39",
+  "seen": "2026-12-30T19:48",
+  "url": "https://kiwi.com/u/t5m5u945rg",
+  "note": "da Bologna (BLQ), 15/06/2027 - 18/06/2027, 5 scali in tutto, arrivo il 17/06/2027 alle 11:50"
  },
  {
-  "eventId": "primavera-sound",
+  "eventId": "documenta",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 68,
+  "amount": 312,
   "source": "Kiwi.com",
-  "at": "2026-12-30T17:38",
+  "at": "2026-12-30T17:39",
   "seen": "2026-12-30T19:48",
-  "url": "https://kiwi.com/u/n2g4q9vcmm",
-  "note": "da Bologna (BLQ), 03/06/2027 - 05/06/2027, diretto, arrivo il 03/06/2027 alle 21:05"
+  "url": "https://kiwi.com/u/snkrq233jj",
+  "note": "da Bologna (BLQ), 02/09/2027 - 05/09/2027, 1 scalo in tutto, arrivo il 02/09/2027 alle 11:05"
  },
  {
   "eventId": "puffin-skomer",
@@ -264,37 +297,26 @@
   "note": "da Bologna (BLQ), 08/06/2027 - 11/06/2027, 2 scali in tutto, arrivo il 08/06/2027 alle 22:45"
  },
  {
-  "eventId": "frida-basilea",
+  "eventId": "primavera-sound",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 176,
+  "amount": 68,
   "source": "Kiwi.com",
-  "at": "2026-12-30T17:37",
-  "seen": "2026-12-30T19:46",
-  "url": "https://kiwi.com/u/u8fmk9tr2b",
-  "note": "da Bologna (BLQ), 16/03/2027 - 17/03/2027, 2 scali in tutto, arrivo il 16/03/2027 alle 17:55"
+  "at": "2026-12-30T17:38",
+  "seen": "2026-12-30T19:48",
+  "url": "https://kiwi.com/u/n2g4q9vcmm",
+  "note": "da Bologna (BLQ), 03/06/2027 - 05/06/2027, diretto, arrivo il 03/06/2027 alle 21:05"
  },
  {
-  "eventId": "misteri-trapani",
+  "eventId": "lince-andujar",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 126,
+  "amount": 219,
   "source": "Kiwi.com",
-  "at": "2026-12-30T17:37",
-  "seen": "2026-12-30T19:46",
-  "url": "https://kiwi.com/u/xmnxphpwbk",
-  "note": "da Bologna (BLQ), 26/03/2027 - 28/03/2027, diretto, arrivo il 26/03/2027 alle 12:30"
- },
- {
-  "eventId": "cranes-hornborga",
-  "kind": "volo",
-  "origin": "Bologna",
-  "amount": 271,
-  "source": "Kiwi.com",
-  "at": "2026-12-30T17:37",
-  "seen": "2026-12-30T17:37",
-  "url": "https://kiwi.com/u/rx6k5ubg7s",
-  "note": "da Bologna (BLQ), 03/04/2027 - 06/04/2027, 2 scali in tutto, arrivo il 04/04/2027 alle 09:30"
+  "at": "2026-12-30T17:38",
+  "seen": "2026-12-30T19:47",
+  "url": "https://kiwi.com/u/tz9hx3vsyu",
+  "note": "da Bologna (BLQ), 27/05/2027 - 30/05/2027, 1 scalo in tutto, arrivo il 28/05/2027 alle 09:10"
  },
  {
   "eventId": "sant-jordi",
@@ -308,26 +330,37 @@
   "note": "da Bologna (BLQ), 23/04/2027 - 25/04/2027, diretto, arrivo il 23/04/2027 alle 15:15"
  },
  {
-  "eventId": "mamuthones",
+  "eventId": "cranes-hornborga",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 118,
+  "amount": 271,
   "source": "Kiwi.com",
-  "at": "2026-12-30T17:36",
-  "seen": "2026-12-30T17:36",
-  "url": "https://kiwi.com/u/mqfqcsk7qf",
-  "note": "da Bologna (BLQ), 16/01/2027 - 18/01/2027, 2 scali in tutto, arrivo il 16/01/2027 alle 11:00"
+  "at": "2026-12-30T17:37",
+  "seen": "2026-12-30T17:37",
+  "url": "https://kiwi.com/u/rx6k5ubg7s",
+  "note": "da Bologna (BLQ), 03/04/2027 - 06/04/2027, 2 scali in tutto, arrivo il 04/04/2027 alle 09:30"
  },
  {
-  "eventId": "up-helly-aa",
+  "eventId": "misteri-trapani",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 853,
+  "amount": 126,
   "source": "Kiwi.com",
-  "at": "2026-12-30T17:36",
+  "at": "2026-12-30T17:37",
   "seen": "2026-12-30T19:46",
-  "url": "https://kiwi.com/u/udtuqgw25g",
-  "note": "da Bologna (BLQ), 25/01/2027 - 28/01/2027, 5 scali in tutto, arrivo il 26/01/2027 alle 18:35"
+  "url": "https://kiwi.com/u/xmnxphpwbk",
+  "note": "da Bologna (BLQ), 26/03/2027 - 28/03/2027, diretto, arrivo il 26/03/2027 alle 12:30"
+ },
+ {
+  "eventId": "frida-basilea",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 176,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T17:37",
+  "seen": "2026-12-30T19:46",
+  "url": "https://kiwi.com/u/u8fmk9tr2b",
+  "note": "da Bologna (BLQ), 16/03/2027 - 17/03/2027, 2 scali in tutto, arrivo il 16/03/2027 alle 17:55"
  },
  {
   "eventId": "ysl-vienna",
@@ -341,15 +374,26 @@
   "note": "da Bologna (BLQ), 26/02/2027 - 28/02/2027, 1 scalo in tutto, arrivo il 26/02/2027 alle 14:10"
  },
  {
-  "eventId": "fallas",
+  "eventId": "up-helly-aa",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 160,
+  "amount": 853,
   "source": "Kiwi.com",
-  "at": "2026-12-30T15:12",
-  "seen": "2026-12-30T15:12",
-  "url": "https://kiwi.com/u/sk2zb97fkv",
-  "note": "da Bologna (BLQ), 17/03/2027 - 20/03/2027, 2 scali in tutto, arrivo il 18/03/2027 alle 09:15"
+  "at": "2026-12-30T17:36",
+  "seen": "2026-12-30T19:46",
+  "url": "https://kiwi.com/u/udtuqgw25g",
+  "note": "da Bologna (BLQ), 25/01/2027 - 28/01/2027, 5 scali in tutto, arrivo il 26/01/2027 alle 18:35"
+ },
+ {
+  "eventId": "mamuthones",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 118,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T17:36",
+  "seen": "2026-12-30T17:36",
+  "url": "https://kiwi.com/u/mqfqcsk7qf",
+  "note": "da Bologna (BLQ), 16/01/2027 - 18/01/2027, 2 scali in tutto, arrivo il 16/01/2027 alle 11:00"
  },
  {
   "eventId": "aurora-tromso",
@@ -363,26 +407,15 @@
   "note": "da Bologna (BLQ), 06/03/2027 - 10/03/2027, 3 scali in tutto, arrivo il 07/03/2027 alle 08:25"
  },
  {
-  "eventId": "grunwald",
+  "eventId": "fallas",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 110,
+  "amount": 160,
   "source": "Kiwi.com",
-  "at": "2026-12-30T11:38",
-  "seen": "2026-12-30T19:44",
-  "url": "https://kiwi.com/u/8k6qb7ympy",
-  "note": "da Bologna (BLQ), 15/07/2027 - 18/07/2027, diretto, arrivo il 15/07/2027 alle 21:55"
- },
- {
-  "eventId": "eclissi-spagna",
-  "kind": "volo",
-  "origin": "Bologna",
-  "amount": 277,
-  "source": "Kiwi.com",
-  "at": "2026-12-30T11:38",
-  "seen": "2026-12-30T19:45",
-  "url": "https://kiwi.com/u/qnf35zgbt3",
-  "note": "da Bologna (BLQ), 31/07/2027 - 03/08/2027, 3 scali in tutto, arrivo il 31/07/2027 alle 23:00"
+  "at": "2026-12-30T15:12",
+  "seen": "2026-12-30T15:12",
+  "url": "https://kiwi.com/u/sk2zb97fkv",
+  "note": "da Bologna (BLQ), 17/03/2027 - 20/03/2027, 2 scali in tutto, arrivo il 18/03/2027 alle 09:15"
  },
  {
   "eventId": "visby",
@@ -391,31 +424,31 @@
   "amount": 412,
   "source": "Kiwi.com",
   "at": "2026-12-30T11:38",
-  "seen": "2026-12-30T19:45",
-  "url": "https://kiwi.com/u/jx596s4c45",
+  "seen": "2026-12-31T01:33",
+  "url": "https://kiwi.com/u/hjfvdbd836",
   "note": "da Bologna (BLQ), 08/08/2027 - 11/08/2027, 4 scali in tutto, arrivo il 08/08/2027 alle 20:40"
  },
  {
-  "eventId": "settimana-santa-siviglia",
+  "eventId": "eclissi-spagna",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 219,
+  "amount": 277,
   "source": "Kiwi.com",
-  "at": "2026-12-30T11:37",
-  "seen": "2026-12-30T19:43",
-  "url": "https://kiwi.com/u/t45vfywmqz",
-  "note": "da Bologna (BLQ), 24/03/2027 - 27/03/2027, diretto, arrivo il 24/03/2027 alle 15:25"
+  "at": "2026-12-30T11:38",
+  "seen": "2026-12-31T01:33",
+  "url": "https://kiwi.com/u/2hgktzjsdk",
+  "note": "da Bologna (BLQ), 31/07/2027 - 03/08/2027, 3 scali in tutto, arrivo il 31/07/2027 alle 23:00"
  },
  {
-  "eventId": "kattenstoet",
+  "eventId": "grunwald",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 133,
+  "amount": 110,
   "source": "Kiwi.com",
-  "at": "2026-12-30T11:37",
-  "seen": "2026-12-30T19:44",
-  "url": "https://kiwi.com/u/tvtftpkx3n",
-  "note": "da Bologna (BLQ), 08/05/2027 - 10/05/2027, diretto, arrivo il 08/05/2027 alle 07:50"
+  "at": "2026-12-30T11:38",
+  "seen": "2026-12-31T01:32",
+  "url": "https://kiwi.com/u/4m68y3mmzq",
+  "note": "da Bologna (BLQ), 15/07/2027 - 18/07/2027, diretto, arrivo il 15/07/2027 alle 21:55"
  },
  {
   "eventId": "landshut",
@@ -429,26 +462,26 @@
   "note": "da Bologna (BLQ), 25/06/2027 - 27/06/2027, 2 scali in tutto, arrivo il 25/06/2027 alle 10:10"
  },
  {
-  "eventId": "busojaras",
+  "eventId": "kattenstoet",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 101,
+  "amount": 133,
   "source": "Kiwi.com",
-  "at": "2026-12-30T11:36",
-  "seen": "2026-12-30T19:43",
-  "url": "https://kiwi.com/u/sc429d9juz",
-  "note": "da Bologna (BLQ), 06/02/2027 - 09/02/2027, 1 scalo in tutto, arrivo il 06/02/2027 alle 13:15"
+  "at": "2026-12-30T11:37",
+  "seen": "2026-12-31T01:31",
+  "url": "https://kiwi.com/u/p9ddvszdbg",
+  "note": "da Bologna (BLQ), 08/05/2027 - 10/05/2027, diretto, arrivo il 08/05/2027 alle 07:50"
  },
  {
-  "eventId": "aurora-tromso",
+  "eventId": "settimana-santa-siviglia",
   "kind": "volo",
   "origin": "Bologna",
-  "amount": 178,
+  "amount": 219,
   "source": "Kiwi.com",
-  "at": "2026-12-30T11:36",
-  "seen": "2026-12-30T11:36",
-  "url": "https://kiwi.com/u/vgdvmz7ubj",
-  "note": "da Bologna (BLQ), 06/03/2027 - 10/03/2027, 2 scali in tutto, arrivo il 07/03/2027 alle 19:40"
+  "at": "2026-12-30T11:37",
+  "seen": "2026-12-31T01:31",
+  "url": "https://kiwi.com/u/j73x2x7cfh",
+  "note": "da Bologna (BLQ), 24/03/2027 - 27/03/2027, diretto, arrivo il 24/03/2027 alle 15:25"
  },
  {
   "eventId": "fallas",
@@ -462,31 +495,35 @@
   "note": "da Bologna (BLQ), 17/03/2027 - 20/03/2027, 2 scali in tutto, arrivo il 18/03/2027 alle 09:15"
  },
  {
-  "eventId": "eclissi-spagna",
-  "kind": "alloggio",
-  "amount": 73,
-  "source": "Booking.com",
-  "url": "https://www.booking.com/hotel/es/bienvenido-a-tu-habitacion.html?checkin=2027-07-31&checkout=2027-08-03&no_rooms=1&group_adults=1&selected_currency=EUR",
-  "at": "2026-12-29T22:25",
-  "note": "Bienvenido a tu habitacion a Calahonda, 219 € per 3 notti. È un ostello senza voto visibile"
- },
- {
-  "eventId": "landshut",
-  "kind": "alloggio",
-  "amount": 109,
-  "source": "Booking.com",
-  "url": "https://www.booking.com/hotel/de/bettstadl.html?checkin=2027-06-25&checkout=2027-06-27&no_rooms=1&group_adults=1&selected_currency=EUR",
-  "at": "2026-12-29T22:25",
-  "note": "Hotel Bettstadl, 218 € per 2 notti"
- },
- {
   "eventId": "aurora-tromso",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 178,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T11:36",
+  "seen": "2026-12-30T11:36",
+  "url": "https://kiwi.com/u/vgdvmz7ubj",
+  "note": "da Bologna (BLQ), 06/03/2027 - 10/03/2027, 2 scali in tutto, arrivo il 07/03/2027 alle 19:40"
+ },
+ {
+  "eventId": "busojaras",
+  "kind": "volo",
+  "origin": "Bologna",
+  "amount": 101,
+  "source": "Kiwi.com",
+  "at": "2026-12-30T11:36",
+  "seen": "2026-12-31T01:30",
+  "url": "https://kiwi.com/u/yykm2kbjb9",
+  "note": "da Bologna (BLQ), 06/02/2027 - 09/02/2027, 1 scalo in tutto, arrivo il 06/02/2027 alle 13:15"
+ },
+ {
+  "eventId": "fallas",
   "kind": "alloggio",
-  "amount": 137.7,
+  "amount": 42.07,
   "source": "Booking.com",
-  "url": "https://www.booking.com/hotel/no/citycamp-tromso.html?checkin=2027-03-06&checkout=2027-03-10&no_rooms=1&group_adults=1&selected_currency=EUR",
+  "url": "https://www.booking.com/hotel/es/nest-youth-hostel.html?checkin=2027-03-17&checkout=2027-03-20&no_rooms=1&group_adults=1&selected_currency=EUR",
   "at": "2026-12-29T22:25",
-  "note": "The Tromso Hostel, 551 € per 4 notti, voto 8. Controlla se la camera è condivisa"
+  "note": "Red Nest Hostel, 126 € per 3 notti. È un ostello: controlla se la camera è condivisa"
  },
  {
   "eventId": "settimana-santa-siviglia",
@@ -498,12 +535,30 @@
   "note": "JOY Setas Coworking, 157 € per 3 notti in centro. È un ostello: controlla se la camera è condivisa"
  },
  {
-  "eventId": "fallas",
+  "eventId": "aurora-tromso",
   "kind": "alloggio",
-  "amount": 42.07,
+  "amount": 137.7,
   "source": "Booking.com",
-  "url": "https://www.booking.com/hotel/es/nest-youth-hostel.html?checkin=2027-03-17&checkout=2027-03-20&no_rooms=1&group_adults=1&selected_currency=EUR",
+  "url": "https://www.booking.com/hotel/no/citycamp-tromso.html?checkin=2027-03-06&checkout=2027-03-10&no_rooms=1&group_adults=1&selected_currency=EUR",
   "at": "2026-12-29T22:25",
-  "note": "Red Nest Hostel, 126 € per 3 notti. È un ostello: controlla se la camera è condivisa"
+  "note": "The Tromso Hostel, 551 € per 4 notti, voto 8. Controlla se la camera è condivisa"
+ },
+ {
+  "eventId": "landshut",
+  "kind": "alloggio",
+  "amount": 109,
+  "source": "Booking.com",
+  "url": "https://www.booking.com/hotel/de/bettstadl.html?checkin=2027-06-25&checkout=2027-06-27&no_rooms=1&group_adults=1&selected_currency=EUR",
+  "at": "2026-12-29T22:25",
+  "note": "Hotel Bettstadl, 218 € per 2 notti"
+ },
+ {
+  "eventId": "eclissi-spagna",
+  "kind": "alloggio",
+  "amount": 73,
+  "source": "Booking.com",
+  "url": "https://www.booking.com/hotel/es/bienvenido-a-tu-habitacion.html?checkin=2027-07-31&checkout=2027-08-03&no_rooms=1&group_adults=1&selected_currency=EUR",
+  "at": "2026-12-29T22:25",
+  "note": "Bienvenido a tu habitacion a Calahonda, 219 € per 3 notti. È un ostello senza voto visibile"
  }
 ]
