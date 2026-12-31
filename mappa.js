@@ -1,5 +1,5 @@
 // Pagina Cerca: mappamondo con i volo + hotel: voli da Kiwi.com, hotel solo di Booking.com (letti tramite trivago), cercati dal telefono.
-import { cerca, plus, wait, it, origini, adesso } from './voli.js';
+import { cerca, plus, wait, it, origini, adesso, filtri, rispetta, elenco, bkF } from './voli.js?v=pref1';
 const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const CONT = { EU: ['Europa', 'Europe', 50, 15], AF: ['Africa', 'Africa', 4, 20], AS: ['Asia', 'Asia', 38, 88], NA: ['Nord America', 'North America', 42, -100], SA: ['Sud America', 'South America', -14, -58], OC: ['Oceania', 'Oceania', -25, 136] };
 const DA = { Bologna: 'Bologna', Milano: 'Milan', Roma: 'Rome', Bari: 'Bari', Cagliari: 'Cagliari', Catania: 'Catania', Firenze: 'Florence', Genova: 'Genoa', Napoli: 'Naples', Palermo: 'Palermo', Pisa: 'Pisa', Torino: 'Turin', Venezia: 'Venice', Verona: 'Verona' };
@@ -11,6 +11,7 @@ const data = (s, o) => new Date(s + 'T12:00').toLocaleDateString('it-IT', o), no
 const oggi = () => adesso().slice(0, 10), eur = v => Math.round(v).toLocaleString('it-IT', { useGrouping: true }) + ' €';
 const livello = () => { const z = map.getZoom(); return z < 2.3 ? 0 : z < 4.4 ? 1 : z < 9.5 ? 2 : 3; };
 const NOMI = ['Volo + hotel più economico', 'Capitale, e sotto la città più economica', 'Capitali e altre città', 'Hotel con il volo'];
+const pref = () => api.pref() || {}, lontano = cc => (geo.c[cc]?.[0] || cc) !== 'EU';
 const quanti = () => api.ppl(), dentro = p => !budget || p == null || p === Infinity || p <= budget;
 
 const col = { spazio: '#0a2630', mare: '#1c6271', terra: '#f0dfbe', bordo: '#a8674f', testo: '#143b45' };
@@ -45,7 +46,10 @@ async function lavora(g) {
   while (coda.length && g === giro && errori < 5) {
     const j = coda.shift(); fatti.add(j.k); stato();
     try {
-      const r = await cerca({ flyFrom: DA[da] || da, flyTo: j.a, departureDate: it(going), returnDate: it(back), adults: 1, currency: 'EUR', locale: 'it', one_for_city: true });
+      const F = pref(), uno = /^[*@]/.test(j.k), cc = uno ? APT.get(j.a.split(',')[0])?.cc : j.k, args = { flyFrom: DA[da] || da, flyTo: j.a, departureDate: it(going), returnDate: it(back), adults: 1, currency: 'EUR', locale: 'it', ...filtri(F, lontano(cc)) };
+      const bene = x => x.outbound && rispetta(F, x, lontano(APT.get(x.outbound.to)?.cc));
+      const tutti = await cerca({ ...args, one_for_city: true }); let r = tutti.filter(bene);
+      if (uno && !r.length && tutti.length && g === giro) { await wait(500); r = (await cerca(args)).filter(bene); } // il primo non va bene: guardo anche gli altri orari
       if (g !== giro) break; errori = 0;
       for (const x of r) {
         const a = APT.get(x.outbound?.to), s = x.outbound?.segments?.at(-1); if (!a || !(x.price > 0)) continue;
@@ -88,18 +92,25 @@ function visibile(lo, la) {
 }
 
 // ---- hotel
+// Il tipo di alloggio si legge dall'indirizzo di trivago (ostello-…, bed-breakfast-…); stelle, voto e servizi si chiedono già nella ricerca.
+const filtriH = F => ({
+  ...(F.tipo === 'hotel' || F.stelle ? { hotel_rating: Object.fromEntries([1, 2, 3, 4, 5].filter(s => s >= (F.stelle || 1)).map(s => [s + 'star', true])) } : {}),
+  ...(F.voto ? { review_rating: { ['rating' + F.voto * 10]: true } } : {}),
+  ...(F.colazione || F.cancella ? { filters: { ...(F.colazione ? { breakfastIncluded: true } : {}), ...(F.cancella ? { freeCancellation: true } : {}) } } : {})
+});
+const tipoOk = (F, n, u) => { const t = (u.match(/\/lm\/([^?]*)/) || [])[1] || ''; return !F.tipo || !(/^(ostello|hostel)-/.test(t) || /hostel|ostello|albergue|auberge de jeunesse/i.test(n)) && (F.tipo !== 'hotel' || !/\b(hostal|pensi[oó]n|pensione|guest ?house|b&b|bed (and|&) breakfast|apartments?|appartament\w+)\b/i.test(n) && !/^(bed-breakfast|guest-house|hostal|pensione|aparthotel|intera-casa|appartament|casa|villa|agriturismo|campeggio|affittacamere)/.test(t)); };
 async function trivago(lat, lon, max) {
-  const P = quanti(), r = await fetch('https://mcp.trivago.com/mcp', {
+  const F = pref(), P = quanti(), r = await fetch('https://mcp.trivago.com/mcp', {
     method: 'POST', signal: AbortSignal.timeout(45000), headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'trivago-accommodation-radius-search', arguments: { latitude: lat, longitude: lon, arrival: going, departure: back, adults: P, rooms: Math.ceil(P / 2), country: 'IT', currency: 'EUR', language: 'IT_IT', ...(max > 0 ? { price_range: { maxPrice: max, budgetType: 'PRICE_PER_STAY' } } : {}) } } })
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'trivago-accommodation-radius-search', arguments: { latitude: lat, longitude: lon, arrival: going, departure: back, adults: P, rooms: Math.ceil(P / 2), country: 'IT', currency: 'EUR', language: 'IT_IT', ...filtriH(F), ...(max > 0 ? { price_range: { maxPrice: max, budgetType: 'PRICE_PER_STAY' } } : {}) } } })
   });
   if (!r.ok) throw Error(r.status);
   const t = await r.text(), q = t.split('\n').filter(l => l.startsWith('data:')).pop(), m = JSON.parse(q ? q.slice(5) : t);
   if (m.error || m.result?.isError) throw Error('trivago');
   const s = m.result.structuredContent || JSON.parse(m.result.content[0].text), num = v => +String(v).replace(/[^\d]/g, '');
   const l = (s.accommodations || []).map(h => {
-    const d = (h.deals || []).filter(d => d.currency === 'EUR' && /^booking\.com$/i.test(d.advertiser) && num(d.price_per_stay) > 0).sort((a, b) => num(a.price_per_stay) - num(b.price_per_stay))[0];
-    return d && { id: h.accommodation_id, n: h.accommodation_name, la: h.latitude, lo: h.longitude, v: h.review_rating, vn: h.review_count, dove: h.distance, p: num(d.price_per_stay), pn: num(d.price_per_night), chi: d.advertiser, u: /^https:\/\/www\.trivago\.it\//.test(d.deal_url) ? d.deal_url : '' };
+    const d = (h.deals || []).filter(d => d.currency === 'EUR' && /^booking\.com$/i.test(d.advertiser) && num(d.price_per_stay) > 0 && tipoOk(F, h.accommodation_name, d.deal_url || '') && [['colazione', 'breakfastIncluded'], ['cancella', 'freeCancellation']].every(([k, id]) => !F[k] || (d.price_attributes || []).some(a => a.id === id))).sort((a, b) => num(a.price_per_stay) - num(b.price_per_stay))[0];
+    return d && !(F.stelle && h.hotel_rating < F.stelle) && !(F.voto && +h.review_rating < F.voto) && !(F.centro && km(lat, lon, h.latitude, h.longitude) > F.centro) && { id: h.accommodation_id, n: h.accommodation_name, la: h.latitude, lo: h.longitude, v: h.review_rating, vn: h.review_count, dove: h.distance, p: num(d.price_per_stay), pn: num(d.price_per_night), chi: d.advertiser, u: /^https:\/\/www\.trivago\.it\//.test(d.deal_url) ? d.deal_url : '' };
   }).filter(Boolean);
   l.pieno = (s.accommodations || []).length >= 25; return l;
 }
@@ -110,7 +121,8 @@ let alb = new Map(), codaH = [], attiveH = 0, errH = 0;
 const tot = c => { const h = alb.get(c.k); return h ? c.p * quanti() + h.p : h; }; // undefined: da cercare, null: nessun hotel
 async function albergo(c) {
   const N = notti(), R = Math.ceil(quanti() / 2), basso = l => l.reduce((a, h) => !a || h.p < a.p ? h : a, null);
-  for (const notte of [60, 140, 0]) {
+  const severi = Object.keys(filtriH(pref())).length || pref().tipo || pref().centro;
+  for (const notte of severi ? [60, 100, 160, 260, 0] : [60, 140, 0]) {
     const l = await trivago(c.a.la, c.a.lo, notte * N * R); let h = basso(l);
     if (h && l.pieno && h.p > 40) { await wait(300); const k = basso(await trivago(c.a.la, c.a.lo, h.p - 1)); if (k && k.p < h.p) h = k; }
     if (h) return h; await wait(300);
@@ -144,7 +156,7 @@ async function cercaHotel() {
   try {
     const metti = l => { if (q !== hotelDi || g !== giro) return false; const m = new Map([...hotel, ...l].map(h => [h.id, h])); hotel = [...m.values()].filter(h => km(h.la, h.lo, c.lat, c.lng) < 25).sort((a, b) => a.p - b.p).slice(0, 80); disegna(); return true; };
     const f = voloVicino(c.lat, c.lng), tetto = budget ? Math.max(1, Math.round(budget - (f ? f.p * quanti() : 0))) : 0;
-    const base = 60 * notti() * Math.ceil(quanti() / 2), noto = f && alb.get(f.k); if (noto && (!budget || noto.p <= tetto) && !metti([noto])) return;
+    const base = (pref().stelle > 3 ? 130 : pref().stelle || pref().voto || pref().tipo === 'hotel' || pref().colazione ? 100 : 60) * notti() * Math.ceil(quanti() / 2), noto = f && alb.get(f.k); if (noto && (!budget || noto.p <= tetto) && !metti([noto])) return;
     const L = await Promise.all([trivago(c.lat, c.lng, tetto), trivago(c.lat, c.lng, tetto ? Math.min(tetto, base) : base)]); metti(L.flat());
   } catch { if (q === hotelDi) { q.errore = true; } }
   q.corso = false; if (q === hotelDi) stato();
@@ -167,7 +179,7 @@ const punti = () => {
 const SPOSTA = [0, 15, -15, 30, -30, 45, -45, 60, -60].flatMap(x => [0, 14, -14, 28, -28].map(y => [x, y])).sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
 function disegna() {
   segni.forEach(s => s.remove()); segni = []; if (!map) return;
-  const l = livello(), e = map.getContainer(), W = e.clientWidth, H = e.clientHeight, pieni = [{ x: 105, y: 38, w: 210, h: 66 }, { x: W - 32, y: 54, w: 64, h: 108 }], peso = p => p.m ?? p.p ?? 1e9;
+  const l = livello(), e = map.getContainer(), W = e.clientWidth, H = e.clientHeight, pieni = [{ x: 105, y: 38, w: 210, h: 66 }, { x: W - 32, y: 54, w: 64, h: 108 }, { x: 95, y: H - 32, w: 190, h: 56 }], peso = p => p.m ?? p.p ?? 1e9;
   const tutti = punti().filter(p => (dentro(peso(p)) || p.resta) && (visibile(p.lo, p.la) || (p.qui && l === 2))).sort((a, b) => (b.t === 'p') - (a.t === 'p') || peso(a) - peso(b)), fatte = [];
   if (l === 1) { const [q, ...z] = tutti; tutti.splice(0, tutti.length, ...(q ? [q] : []), ...z.sort((a, b) => geo.c[b.k][3] - geo.c[a.k][3])); } // il più economico, poi i paesi più grandi
   const libero = (x, y, w, h) => !pieni.some(q => Math.abs(q.x - x) < (q.w + w) / 2 && Math.abs(q.y - y) < (q.h + h) / 2);
@@ -201,24 +213,24 @@ function tocca(p) {
   scheda(p);
 }
 function scheda(p) {
-  scelto = p; const P = quanti(), N = notti(), f = p.t !== 'h' ? p.c : p.f, h = p.t === 'h' ? p.h : f && alb.get(f.k), o = f?.x.outbound, r = f?.x.inbound, ora = s => `${data(s.slice(0, 10), { day: 'numeric', month: 'short' })}, ${s.slice(11, 16)}`, sc = n => n ? n + (n > 1 ? ' scali' : ' scalo') : 'diretto';
+  scelto = p; const P = quanti(), N = notti(), f = p.t !== 'h' ? p.c : p.f, h = p.t === 'h' ? p.h : f && alb.get(f.k), o = f?.x.outbound, r = f?.x.inbound, ora = s => `${data(s.slice(0, 10), { day: 'numeric', month: 'short' })}, ${s.slice(11, 16)}`, viaggio = l => `${ora(l.departureTime)}, arrivo ${l.arrivalTime.slice(0, 10) === l.departureTime.slice(0, 10) ? 'alle ' + l.arrivalTime.slice(11, 16) : 'il ' + ora(l.arrivalTime)}, ${sc(l.stops)}`, sc = n => n ? n + (n > 1 ? ' scali' : ' scalo') : 'diretto';
   const vu = f && /^https:\/\/(www\.)?kiwi\.com\//.test(f.x.bookingUrl) ? f.x.bookingUrl : '', g6 = g => g.slice(2).replace(/-/g, '');
-  const sky = f && /^[A-Z]{3}$/.test(o.from) ? `https://www.skyscanner.it/trasporti/voli/${o.from.toLowerCase()}/${o.to.toLowerCase()}/${g6(going)}/${g6(back)}/` : '';
-  const bk = h ? `https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(h.n + (f ? ', ' + f.n : ''))}&checkin=${going}&checkout=${back}&group_adults=${P}&no_rooms=${Math.ceil(P / 2)}` : '', A = (u, t, c = ' alt') => u ? `<a class="btn${c}" target="_blank" rel="noopener" href="${esc(u)}">${t}</a>` : '';
-  const volo = f ? `<div class="row"><span>Volo ${esc(da)} – ${esc(f.n)}<br><span class="muted">Andata ${ora(o.departureTime)}, ${sc(o.stops)}. Ritorno ${r ? ora(r.departureTime) + ', ' + sc(r.stops) : '-'}. Prezzo di Kiwi.com.</span></span><b>${eur(f.p * P)}</b></div>` : `<p class="muted">${p.cerca ? 'Sto ancora cercando il volo.' : 'Nessun volo trovato per queste date.'}</p>`;
+  const sky = f && /^[A-Z]{3}$/.test(o.from) ? `https://www.skyscanner.it/trasporti/voli/${o.from.toLowerCase()}/${o.to.toLowerCase()}/${g6(going)}/${g6(back)}/${pref().scali === 'diretti' ? '?preferdirects=true' : ''}` : '';
+  const bk = h ? `https://www.booking.com/searchresults.it.html?ss=${encodeURIComponent(h.n + (f ? ', ' + f.n : ''))}&checkin=${going}&checkout=${back}&group_adults=${P}&no_rooms=${Math.ceil(P / 2)}${bkF(pref())}` : '', A = (u, t, c = ' alt') => u ? `<a class="btn${c}" target="_blank" rel="noopener" href="${esc(u)}">${t}</a>` : '';
+  const volo = f ? `<div class="row"><span>Volo ${esc(da)} – ${esc(f.n)}<br><span class="muted">Andata ${viaggio(o)}. Ritorno ${r ? viaggio(r) : '-'}. Prezzo di Kiwi.com.</span></span><b>${eur(f.p * P)}</b></div>` : `<p class="muted">${p.cerca ? 'Sto ancora cercando il volo.' : 'Nessun volo trovato per queste date.'}</p>`;
   const letto = h ? `<div class="row"><span>${p.t === 'h' ? 'Hotel' : esc(h.n)}, ${N} ${N === 1 ? 'notte' : 'notti'}<br><span class="muted">${+h.v ? `Voto ${esc(String(h.v).replace('.', ','))}, ${(+String(h.vn).replace(/\D/g, '') || 0).toLocaleString('it-IT')} recensioni. ` : ''}${esc(String(h.dove || '').replace(' da: ', ' da '))}. Prezzo di Booking.com, ${eur(h.pn)} a notte.</span></span><b>${eur(h.p)}</b></div>` : f ? `<p class="muted">${alb.has(f.k) ? 'Nessun hotel di Booking.com trovato per queste date.' : "Sto ancora cercando l'hotel."}</p>` : '';
   $('sch').innerHTML = `<button class="x" data-m="chiudi" aria-label="Chiudi">×</button><h3>${esc(p.t !== 'h' ? p.n : p.h.n)}</h3>${volo}${letto}${f && h ? `<div class="row tot"><b>Volo + hotel</b><b>${eur(f.p * P + h.p)}</b></div>` : ''}`
     + (p.t === 'p' && p.mc && p.mc !== p.c ? `<div class="acts"><button class="alt" data-m="min">Più economica: ${esc(p.mc.n)}, ${eur(p.m)}</button></div>` : '')
-    + `<p class="muted">Per ${P} ${P > 1 ? 'persone' : 'persona'}. ${f && !f.x.baggage?.cabinBag ? 'Bagaglio a mano grande escluso. ' : ''}Controlla il prezzo sul sito prima di comprare.</p><div class="acts">${p.t !== 'h' ? '<button data-m="hotel">Vedi gli hotel</button>' : ''}${A(bk, 'Hotel su Booking', p.t === 'h' ? '' : ' alt')}${A(vu, 'Volo su Kiwi.com')}${A(sky, 'Cerca su Skyscanner')}<button class="alt" data-m="viaggio">Aggiungi ai viaggi</button></div>`;
+    + `<p class="muted">Per ${P} ${P > 1 ? 'persone' : 'persona'}. ${f ? (f.x.baggage?.checkedBag ? 'Valigia in stiva compresa. ' : '') + (f.x.baggage?.cabinBag ? 'Bagaglio a mano grande compreso. ' : 'Bagaglio a mano grande escluso. ') : ''}Controlla il prezzo sul sito prima di comprare.</p><div class="acts">${p.t !== 'h' ? '<button data-m="hotel">Vedi gli hotel</button>' : ''}${A(bk, 'Hotel su Booking', p.t === 'h' ? '' : ' alt')}${A(vu, 'Volo su Kiwi.com')}${A(sky, 'Cerca su Skyscanner')}<button class="alt" data-m="viaggio">Aggiungi ai viaggi</button></div>`;
   $('sch').hidden = false;
 }
 const chiudi = () => { $('sch').hidden = true; scelto = null; };
 function stato() {
   if (!map) return; const l = livello(), corso = l === 3 ? hotelDi?.corso : attive + attiveH, T = punti(), n = T.filter(p => !dentro(p.m ?? p.p)).length;
-  $('liv').textContent = NOMI[l];
+  $('liv').textContent = NOMI[l]; const q = elenco(pref()).length; $('mpref').textContent = q ? `Preferenze: ${q} ${q > 1 ? 'attive' : 'attiva'}` : 'Preferenze';
   const cosa = `Volo (Kiwi.com) + hotel (Booking.com), ${notti()} ${notti() === 1 ? 'notte' : 'notti'}, ${quanti()} ${quanti() > 1 ? 'persone' : 'persona'}`;
   $('mst').textContent = l < 3 && errori >= 5 ? 'Kiwi.com ora non risponde. Riprova tra qualche minuto.' : l === 3 && hotelDi?.errore ? 'trivago ora non risponde. Sposta la mappa per riprovare.'
-    : corso ? 'Cerco i prezzi…' : !T.length ? (l === 3 ? 'Nessun hotel trovato qui.' : 'Nessun prezzo trovato in questa zona.') : segni.length ? cosa + (n ? `. ${n} oltre il budget` : '') : n ? 'Tutto oltre il budget in questa zona.' : '';
+    : corso ? 'Cerco i prezzi…' : !T.length ? (l === 3 ? 'Nessun hotel trovato qui' : 'Nessun prezzo trovato in questa zona') + (elenco(pref()).length ? ' con le tue preferenze.' : '.') : segni.length ? cosa + (n ? `. ${n} oltre il budget` : '') : n ? 'Tutto oltre il budget in questa zona.' : '';
 }
 // ---- date
 function giorni() {
@@ -264,4 +276,5 @@ export async function avvia(a) {
   map.once('load', () => { const a = e.querySelector('.maplibregl-ctrl-attrib'); a?.removeAttribute('open'); a?.classList.remove('maplibregl-compact-show'); });
   map.on('moveend', muove); map.on('click', chiudi); new ResizeObserver(() => map.resize()).observe(e); muove();
 }
+export const rifai = () => { if (map) daCapo(); };
 export const rivedi = () => { if (map) { map.resize(); disegna(); } };
