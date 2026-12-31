@@ -274,7 +274,7 @@
    3,
    3
   ],
-  "tip": "Il giorno principale è domenica 7 febbraio. Si arriva da Budapest in autobus in circa 3 ore, con biglietto da comprare prima.",
+  "tip": "Il giorno principale è domenica 7 febbraio. A Mohács su Booking il 31 dicembre restava solo una casa intera a 280 € a notte: conviene dormire a Pécs e raggiungere Mohács in autobus. Controlla gli orari prima di prenotare.",
   "cost": {
    "travel": 80,
    "night": 60,
@@ -287,7 +287,7 @@
   "url": "https://pixidia.com/it/busojaras-mohacs-2027-carnevale-maschere-ungheria/",
   "iata": "BUD",
   "before": -2,
-  "sleep": "Mohács",
+  "sleep": "Pécs",
   "in": [
    "Fotografia",
    "Riti e tradizioni"
@@ -2381,5 +2381,158 @@
   "how": "Volo per Londra Stansted e auto a noleggio, circa tre ore. Il parcheggio principale è in Marsh Lane, vicino a North Somercotes.",
   "rules": "Resta dietro la recinzione, senza cani. Non entrare nella zona militare con le bandiere rosse.",
   "dest": "Donna Nook National Nature Reserve"
+ },
+ {
+  "id": "ivrea-arance",
+  "title": "Battaglia delle Arance di Ivrea",
+  "place": "Ivrea, Piemonte",
+  "kind": "Tradizioni",
+  "in": [
+   "Riti e tradizioni",
+   "Fotografia",
+   "Storia"
+  ],
+  "start": "2027-02-07",
+  "end": "2027-02-09",
+  "sure": true,
+  "why": "Squadre a piedi e carri trainati da cavalli si affrontano a colpi di arance, tra costumi e corteo storico. I giorni centrali del carnevale vanno dal 4 al 9 febbraio.",
+  "shots": [
+   "I lanci di arance congelati a 1/1000",
+   "I volti dei tiratori coperti di succo",
+   "Il corteo storico in costume"
+  ],
+  "tip": "Domenica 7 si paga per entrare in città: controlla prezzo e orari della battaglia sul sito ufficiale. Proteggi la macchina fotografica e porta un berretto rosso, che per tradizione segnala chi non tira. Costi stimati.",
+  "cost": {
+   "travel": 70,
+   "night": 75,
+   "nights": 1,
+   "day": 35,
+   "local": 15,
+   "extra": 20
+  },
+  "buyBy": "2027-01-20",
+  "url": "https://turismotorino.org/en/visita/territorio/ivrea-e-canavese/ivrea/storico-carnevale-di-ivrea",
+  "iata": "",
+  "before": 0,
+  "sleep": "Ivrea",
+  "shotDays": [
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "binche-gilles",
+  "title": "Carnevale di Binche, i Gilles",
+  "place": "Binche, Belgio",
+  "kind": "Tradizioni",
+  "in": [
+   "Riti e tradizioni",
+   "Fotografia"
+  ],
+  "start": "2027-02-07",
+  "end": "2027-02-09",
+  "sure": true,
+  "why": "Il martedì oltre mille Gilles sfilano in costume e lanciano arance al pubblico. Al mattino portano le maschere di cera. È patrimonio UNESCO.",
+  "shots": [
+   "Le maschere di cera, martedì dalle 8:30",
+   "Il grande corteo, martedì alle 15",
+   "Il rondò illuminato sulla Grand-Place, martedì alle 20"
+  ],
+  "shotDays": [
+   2,
+   2,
+   2
+  ],
+  "tip": "Il giorno da non perdere è martedì 9 febbraio. Dormi a Charleroi o a Binche e controlla sul sito delle ferrovie belghe i treni speciali. Costi stimati.",
+  "cost": {
+   "travel": 70,
+   "night": 80,
+   "nights": 2,
+   "day": 40,
+   "local": 30,
+   "extra": 0
+  },
+  "buyBy": "2027-01-12",
+  "url": "https://visitwallonia.be/fr-be/3/que-faire/agenda/carnaval-de-binche-les-gilles-de-binche/3241",
+  "iata": "CRL",
+  "before": -1,
+  "sleep": "Charleroi"
+ },
+ {
+  "id": "padova-classics",
+  "title": "Padova Only Classics",
+  "place": "Padova, Fiera",
+  "kind": "Fiera",
+  "in": [
+   "Motori e bici",
+   "Storia"
+  ],
+  "start": "2027-02-26",
+  "end": "2027-02-28",
+  "sure": true,
+  "why": "Prima edizione di un salone con auto e moto costruite dal 1886 al 1977, vicino a casa e fattibile in giornata.",
+  "shots": [
+   "I dettagli di cromature e strumenti",
+   "Le moto più antiche",
+   "Il mercato dei ricambi"
+  ],
+  "tip": "Il prezzo del biglietto è stimato: controlla sul sito della fiera prima di partire.",
+  "cost": {
+   "travel": 25,
+   "night": 0,
+   "nights": 0,
+   "day": 20,
+   "local": 5,
+   "extra": 25
+  },
+  "buyBy": "2027-02-20",
+  "url": "https://motori.quotidiano.net/news/padova-only-classics-2027.htm",
+  "iata": "",
+  "before": 0,
+  "sleep": "Padova",
+  "shotDays": [
+   null,
+   null,
+   null
+  ]
+ },
+ {
+  "id": "auto-moto-epoca",
+  "title": "Auto e Moto d'Epoca",
+  "place": "Bologna, BolognaFiere",
+  "kind": "Fiera",
+  "in": [
+   "Motori e bici",
+   "Storia"
+  ],
+  "start": "2027-10-21",
+  "end": "2027-10-24",
+  "sure": true,
+  "why": "La grande fiera del motorismo storico, arrivata alla quarantaquattresima edizione, a casa tua.",
+  "shots": [
+   "Le auto da corsa",
+   "I ritratti dei collezionisti",
+   "I dettagli delle carrozzerie"
+  ],
+  "tip": "Il prezzo del biglietto è stimato. In genere conviene comprarlo online.",
+  "cost": {
+   "travel": 0,
+   "night": 0,
+   "nights": 0,
+   "day": 15,
+   "local": 5,
+   "extra": 35
+  },
+  "buyBy": "2027-10-10",
+  "url": "https://www.tomshw.it/automotive/auto-e-moto-d-epoca-2027-21-24-10-padova-only-classics",
+  "iata": "",
+  "before": 0,
+  "sleep": "Bologna",
+  "shotDays": [
+   null,
+   null,
+   null
+  ]
  }
 ]
